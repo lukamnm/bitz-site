@@ -1,90 +1,5 @@
 [
  {
-  "slug": "exobiopharma",
-  "title": "Exobiopharma",
-  "featured": true,
-  "year": "2026",
-  "client": "Exobiopharma",
-  "cats": [
-   "Branding",
-   "3D Design",
-   "Motion Graphic"
-  ],
-  "link": null,
-  "blurb": "A visual identity that carries a biopharmaceutical brand from the lab bench to the shelf - wordmark, palette and type system built to stay scientific without going sterile.",
-  "cover": "assets/img/exobiopharmaa-cover.webp?v=c8250fcc",
-  "coverVideo": {
-   "video": "assets/video/projects/exobiopharmaa.mp4?v=6611180f"
-  },
-  "gallery": [
-   {
-    "video": "assets/video/projects/exobiopharma-logo-grid.mp4?v=2352d1ac",
-    "poster": "assets/video/projects/exobiopharma-logo-grid.webp?v=825cb5f7"
-   },
-   "assets/img/exobiopharma-logo-colors.webp?v=f7022b49",
-   "assets/img/exobiopharma-logo-guidelines.webp?v=36e2ee8e",
-   "assets/img/exobiopharma-outdor-banner.webp?v=e318f320",
-   "assets/img/exobiopharma-color-pallete.webp?v=4042477b",
-   "assets/img/exobiopharma-app-icon.webp?v=61c73d7a",
-   "assets/img/exobiopharma-typographt.webp?v=d526ce15",
-   "assets/img/exobiopharma-badge.webp?v=e79f8437",
-   "assets/img/exobiopharma-post-template.webp?v=5f09b5d8",
-   "assets/img/exobiopharma-outdoor-promo.webp?v=14137cf1"
-  ],
-  "sections": [
-   {
-    "h": "About the project",
-    "t": [
-     "Exobiopharma came to Bitz for a visual identity that could carry a biopharmaceutical brand from the lab bench to the pharmacy shelf. The brief asked for a system that reads as scientific and trustworthy without slipping into the sterile, interchangeable look so much of the pharma category defaults to.",
-     "The identity is built around a bold, all-caps wordmark set in Poppins Bold, paired with a palette that moves between clinical blue and higher-energy accent tones. Poppins Regular carries the longer scientific and regulatory copy. Logo construction, packaging and the app icon were worked through together, so the brand holds up at shelf scale and on a screen."
-    ],
-    "rich": true
-   }
-  ],
-  "credits": [],
-  "home": {
-   "video": "assets/home/exobiopharmaa.mp4?v=6611180f"
-  },
-  "seo": {
-   "title": "Exobiopharma - Biopharma Brand Identity | Bitz Portfolio",
-   "description": "Brand identity for Exobiopharma - logo, color system and typography for a biopharmaceutical company.",
-   "image": "https://bitz.ge/wp-content/uploads/2026/08/logo-usage.webp"
-  },
-  "url": {
-   "en": "portfolio/exobiopharma/",
-   "ge": "ge/portfolio/exobiopharma/"
-  },
-  "i18n": {
-   "ge": {
-    "title": "Exobiopharma",
-    "blurb": "Exobiopharma-ს ისეთი ვიზუალური იდენტობა სჭირდებოდა, რომელიც ბიოფარმაცევტულ ბრენდს ლაბორატორიიდან აფთიაქის თარომდე გაჰყვებოდა. ბრიფის მთავარი მოთხოვნა იყო სისტემა, რომელიც მეცნიერულად და სანდოდ აღიქმება, მაგრამ არ იხარშება იმ სტერილურ და ერთმანეთისგან განურჩეველ ვიზუალურ ენაში, რომელსაც ფარმაცევტული კატეგორიის დიდი ნაწილი მისდევს. ლოგოტიპი, პალიტრა და ტიპოგრაფიული სისტემა, საკმარისად თავდაჯერებულია იმისთვის, რომ გადატვირთულ და მკაცრად რეგულირებულ ბაზარზე საკუთარი ადგილი დაიმკვიდროს.",
-    "sections": [
-     {
-      "h": "პროექტის მიმოხილვა",
-      "t": "იდენტობა ავაგეთ თამამ ლოგოტიპზე, რომელიც Poppins Bold-ით, მთლიანად მთავრული ასოებითაა აწყობილი. მას თან ახლავს პალიტრა, რომელიც კლინიკურ ლურჯსა და უფრო ენერგიულ აქცენტურ ტონებს შორის მოძრაობს. ბალანსი, რომელიც ერთდროულად ამბობს „მეცნიერებას“ და „თავდაჯერებულობას“. ყველა შეხების წერტილი, ლოგოს კონსტრუქციიდან შეფუთვამდე და აპლიკაციის ხატულამდე ისეა გააზრებული, რომ თანაბრად კარგად იმუშაოს როგორც აფთიაქის თაროზე, ისე ეკრანზე."
-     },
-     {
-      "h": "დიზაინ სისტემა",
-      "t": "ლოგოს არქიტექტურის, ფერებისა და ტიპოგრაფიის დეტალური მიმოხილვა. ელემენტები, რომლებიც ბრენდის იდენტობას აყალიბებს"
-     },
-     {
-      "h": "EXOBIOPHARMA",
-      "t": "Poppins Bold, მთავრული ასოებით, თან ერთვის ყველა სათაურს და თავად ლოგოტიპსაც. პირდაპირი და კლინიკურად ზუსტი. Poppins Regular კი ძირითად ტექსტს ემსახურება და სამეცნიერო თუ მარეგულირებელი ტექსტის სიგრძე-სიგანესაც ნებისმიერ ზომაზე ადვილად წასაკითხს ხდის."
-     },
-     {
-      "h": "დიზაინს მიღმა",
-      "t": "Exobiopharma-ზე მუშაობა ნიშნავდა, რომ მეცნიერებაზე დაფუძნებული ბრენდისთვის ისეთი სახე შეგვექმნა, რომლის ნდობაც შესაძლებელია. საკმარისად მკაფიო აფთიაქის თაროსთვის და საკმარისად სანდო კლინიკური გარემოსთვის. გაქვთ შეკითხვები ან გსურთ მეტის გაგება?"
-     }
-    ],
-    "seo": {
-     "title": "Exobiopharma - ბიოფარმის ბრენდის იდენტობა | Bitz პორტფოლიო",
-     "description": "Exobiopharma-ს ბრენდის იდენტობა - ლოგო, ფერთა სისტემა და ტიპოგრაფია ბიოფარმაცევტული კომპანიისთვის.",
-     "image": null
-    }
-   }
-  }
- },
- {
   "slug": "marsleaders",
   "title": "Marsleaders",
   "featured": true,
@@ -240,8 +155,8 @@
     "poster": "assets/video/projects/brace-08-charger.webp?v=3a1c9346"
    },
    {
-    "video": "assets/video/projects/brace-09-stills.mp4?v=c7323d56",
-    "poster": "assets/video/projects/brace-09-stills.webp?v=2dcd7d6e"
+    "video": "assets/video/projects/brace-09-stills.mp4?v=79007d95",
+    "poster": "assets/video/projects/brace-09-stills.webp?v=893aff0d"
    },
    {
     "video": "assets/video/projects/brace-10-posts.mp4?v=5c438e07",
@@ -252,8 +167,8 @@
     "video": "assets/video/projects/brace-12-hoodie.mp4?v=92830b7c",
     "poster": "assets/video/projects/brace-12-hoodie.webp?v=e73fc1cd"
    },
-   "assets/img/brace-13a-billboard.webp?v=09b436d7",
-   "assets/img/brace-13b-event-hall.webp?v=805c52e4",
+   "assets/img/brace-13a-billboard.webp?v=1f6c596e",
+   "assets/img/brace-13b-event-hall.webp?v=8da3dbef",
    {
     "video": "assets/video/projects/brace-14-outro.mp4?v=1364313b",
     "poster": "assets/video/projects/brace-14-outro.webp?v=92174bc0"
@@ -333,6 +248,91 @@
     "seo": {
      "title": "ბრეისი | bitz",
      "description": "მსოფლიოს მასშტაბით ელექტრომობილების (EV) სატენების ინფრასტრუქტურის მოწყობა უმნიშვნელოვანესია, ელექტრომობილების პოპულარიზაციის მიზნით.",
+     "image": null
+    }
+   }
+  }
+ },
+ {
+  "slug": "exobiopharma",
+  "title": "Exobiopharma",
+  "featured": true,
+  "year": "2026",
+  "client": "Exobiopharma",
+  "cats": [
+   "Branding",
+   "3D Design",
+   "Motion Graphic"
+  ],
+  "link": null,
+  "blurb": "A visual identity that carries a biopharmaceutical brand from the lab bench to the shelf - wordmark, palette and type system built to stay scientific without going sterile.",
+  "cover": "assets/img/exobiopharmaa-cover.webp?v=c8250fcc",
+  "coverVideo": {
+   "video": "assets/video/projects/exobiopharmaa.mp4?v=6611180f"
+  },
+  "gallery": [
+   {
+    "video": "assets/video/projects/exobiopharma-logo-grid.mp4?v=2352d1ac",
+    "poster": "assets/video/projects/exobiopharma-logo-grid.webp?v=825cb5f7"
+   },
+   "assets/img/exobiopharma-logo-colors.webp?v=f7022b49",
+   "assets/img/exobiopharma-logo-guidelines.webp?v=36e2ee8e",
+   "assets/img/exobiopharma-outdor-banner.webp?v=e318f320",
+   "assets/img/exobiopharma-color-pallete.webp?v=4042477b",
+   "assets/img/exobiopharma-app-icon.webp?v=61c73d7a",
+   "assets/img/exobiopharma-typographt.webp?v=d526ce15",
+   "assets/img/exobiopharma-badge.webp?v=e79f8437",
+   "assets/img/exobiopharma-post-template.webp?v=5f09b5d8",
+   "assets/img/exobiopharma-outdoor-promo.webp?v=14137cf1"
+  ],
+  "sections": [
+   {
+    "h": "About the project",
+    "t": [
+     "Exobiopharma came to Bitz for a visual identity that could carry a biopharmaceutical brand from the lab bench to the pharmacy shelf. The brief asked for a system that reads as scientific and trustworthy without slipping into the sterile, interchangeable look so much of the pharma category defaults to.",
+     "The identity is built around a bold, all-caps wordmark set in Poppins Bold, paired with a palette that moves between clinical blue and higher-energy accent tones. Poppins Regular carries the longer scientific and regulatory copy. Logo construction, packaging and the app icon were worked through together, so the brand holds up at shelf scale and on a screen."
+    ],
+    "rich": true
+   }
+  ],
+  "credits": [],
+  "home": {
+   "video": "assets/home/exobiopharmaa.mp4?v=6611180f"
+  },
+  "seo": {
+   "title": "Exobiopharma - Biopharma Brand Identity | Bitz Portfolio",
+   "description": "Brand identity for Exobiopharma - logo, color system and typography for a biopharmaceutical company.",
+   "image": "https://bitz.ge/wp-content/uploads/2026/08/logo-usage.webp"
+  },
+  "url": {
+   "en": "portfolio/exobiopharma/",
+   "ge": "ge/portfolio/exobiopharma/"
+  },
+  "i18n": {
+   "ge": {
+    "title": "Exobiopharma",
+    "blurb": "Exobiopharma-ს ისეთი ვიზუალური იდენტობა სჭირდებოდა, რომელიც ბიოფარმაცევტულ ბრენდს ლაბორატორიიდან აფთიაქის თარომდე გაჰყვებოდა. ბრიფის მთავარი მოთხოვნა იყო სისტემა, რომელიც მეცნიერულად და სანდოდ აღიქმება, მაგრამ არ იხარშება იმ სტერილურ და ერთმანეთისგან განურჩეველ ვიზუალურ ენაში, რომელსაც ფარმაცევტული კატეგორიის დიდი ნაწილი მისდევს. ლოგოტიპი, პალიტრა და ტიპოგრაფიული სისტემა, საკმარისად თავდაჯერებულია იმისთვის, რომ გადატვირთულ და მკაცრად რეგულირებულ ბაზარზე საკუთარი ადგილი დაიმკვიდროს.",
+    "sections": [
+     {
+      "h": "პროექტის მიმოხილვა",
+      "t": "იდენტობა ავაგეთ თამამ ლოგოტიპზე, რომელიც Poppins Bold-ით, მთლიანად მთავრული ასოებითაა აწყობილი. მას თან ახლავს პალიტრა, რომელიც კლინიკურ ლურჯსა და უფრო ენერგიულ აქცენტურ ტონებს შორის მოძრაობს. ბალანსი, რომელიც ერთდროულად ამბობს „მეცნიერებას“ და „თავდაჯერებულობას“. ყველა შეხების წერტილი, ლოგოს კონსტრუქციიდან შეფუთვამდე და აპლიკაციის ხატულამდე ისეა გააზრებული, რომ თანაბრად კარგად იმუშაოს როგორც აფთიაქის თაროზე, ისე ეკრანზე."
+     },
+     {
+      "h": "დიზაინ სისტემა",
+      "t": "ლოგოს არქიტექტურის, ფერებისა და ტიპოგრაფიის დეტალური მიმოხილვა. ელემენტები, რომლებიც ბრენდის იდენტობას აყალიბებს"
+     },
+     {
+      "h": "EXOBIOPHARMA",
+      "t": "Poppins Bold, მთავრული ასოებით, თან ერთვის ყველა სათაურს და თავად ლოგოტიპსაც. პირდაპირი და კლინიკურად ზუსტი. Poppins Regular კი ძირითად ტექსტს ემსახურება და სამეცნიერო თუ მარეგულირებელი ტექსტის სიგრძე-სიგანესაც ნებისმიერ ზომაზე ადვილად წასაკითხს ხდის."
+     },
+     {
+      "h": "დიზაინს მიღმა",
+      "t": "Exobiopharma-ზე მუშაობა ნიშნავდა, რომ მეცნიერებაზე დაფუძნებული ბრენდისთვის ისეთი სახე შეგვექმნა, რომლის ნდობაც შესაძლებელია. საკმარისად მკაფიო აფთიაქის თაროსთვის და საკმარისად სანდო კლინიკური გარემოსთვის. გაქვთ შეკითხვები ან გსურთ მეტის გაგება?"
+     }
+    ],
+    "seo": {
+     "title": "Exobiopharma - ბიოფარმის ბრენდის იდენტობა | Bitz პორტფოლიო",
+     "description": "Exobiopharma-ს ბრენდის იდენტობა - ლოგო, ფერთა სისტემა და ტიპოგრაფია ბიოფარმაცევტული კომპანიისთვის.",
      "image": null
     }
    }
