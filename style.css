@@ -184,6 +184,10 @@ a{color:inherit;text-decoration:none}
 }
 .pr figure.in{opacity:1}
 .pr figure{position:relative}
+/* phones (no WebGL panel): image heights are fractional there, so a hairline of the white panel showed between touching images;
+   each image now overlaps the one above by a pixel */
+#panel:not(.gl) .pr figure + figure{margin-top:-1px}
+#panel:not(.gl) .pr figure{background:transparent}   /* the grey placeholder also bled through the soft edge of each image */
 /* desktop: the panel is drawn in WebGL (white card + image and text planes) so the cursor trail touches all of it;
    the DOM stays for layout, scrolling and hit areas but is invisible */
 #panel.gl{background:transparent}

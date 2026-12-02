@@ -95,7 +95,9 @@
       }
     ],
     "home": {
-      "img": "/assets/home/brace.webp"
+      "img": "/assets/home/brace-home.webp",
+      "video": "/assets/home/brace-home.mp4",
+      "webm": ""
     },
     "seo": {
       "title": "BRACE - EV Charger Branding & 3D Design | Bitz Portfolio",
