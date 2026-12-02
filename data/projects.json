@@ -215,45 +215,45 @@
   ],
   "link": "https://www.behance.net/gallery/216700333/BRACE",
   "blurb": "Complete branding for BRACE, an EV charging brand - identity, 3D, motion and print that give form to energy, movement and cleaner roads ahead.",
-  "cover": "assets/img/brace.webp?v=de4b66bd",
+  "cover": "assets/img/brace-cover.webp?v=40a217bd",
+  "coverVideo": {
+   "video": "assets/video/projects/brace-01-hero.mp4?v=63922a36"
+  },
   "gallery": [
-   {
-    "video": "assets/video/projects/brace-01-hero.mp4?v=63922a36",
-    "poster": "assets/video/projects/brace-01-hero.webp?v=caa96dd3"
-   },
-   "assets/img/brace-02-intro.webp?v=afccebc6",
+   "assets/img/brace-02-intro.webp?v=4aada580",
    {
     "video": "assets/video/projects/brace-03-idea.mp4?v=818aac87",
-    "poster": "assets/video/projects/brace-03-idea.webp?v=a8ccaa65"
+    "poster": "assets/video/projects/brace-03-idea.webp?v=f5eb4899"
    },
    {
     "video": "assets/video/projects/brace-04-logo.mp4?v=374c6d64",
     "poster": "assets/video/projects/brace-04-logo.webp?v=9b75f0fb"
    },
-   "assets/img/brace-05-logo-grid.webp?v=c7106ba7",
+   "assets/img/brace-05-logo-grid.webp?v=5e696af1",
    {
     "video": "assets/video/projects/brace-06-colours.mp4?v=98f299bb",
-    "poster": "assets/video/projects/brace-06-colours.webp?v=79b1b517"
+    "poster": "assets/video/projects/brace-06-colours.webp?v=e37b5732"
    },
-   "assets/img/brace-07-typography.webp?v=f440f22f",
+   "assets/img/brace-07-typography.webp?v=379b376f",
    {
     "video": "assets/video/projects/brace-08-charger.mp4?v=add87413",
     "poster": "assets/video/projects/brace-08-charger.webp?v=3a1c9346"
    },
    {
-    "video": "assets/video/projects/brace-09-stills.mp4?v=bcfc33fa",
-    "poster": "assets/video/projects/brace-09-stills.webp?v=67932062"
+    "video": "assets/video/projects/brace-09-stills.mp4?v=c7323d56",
+    "poster": "assets/video/projects/brace-09-stills.webp?v=2dcd7d6e"
    },
    {
     "video": "assets/video/projects/brace-10-posts.mp4?v=5c438e07",
-    "poster": "assets/video/projects/brace-10-posts.webp?v=0b9b9854"
+    "poster": "assets/video/projects/brace-10-posts.webp?v=b2f49ae7"
    },
-   "assets/img/brace-11-stationery.webp?v=57fc6d9b",
+   "assets/img/brace-11-stationery.webp?v=26a78ba2",
    {
-    "video": "assets/video/projects/brace-12-hoodie.mp4?v=85157332",
-    "poster": "assets/video/projects/brace-12-hoodie.webp?v=23cf2991"
+    "video": "assets/video/projects/brace-12-hoodie.mp4?v=92830b7c",
+    "poster": "assets/video/projects/brace-12-hoodie.webp?v=e73fc1cd"
    },
-   "assets/img/brace-13-environment.webp?v=4bbbdd5a",
+   "assets/img/brace-13a-billboard.webp?v=09b436d7",
+   "assets/img/brace-13b-event-hall.webp?v=805c52e4",
    {
     "video": "assets/video/projects/brace-14-outro.mp4?v=1364313b",
     "poster": "assets/video/projects/brace-14-outro.webp?v=92174bc0"

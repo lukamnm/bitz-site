@@ -30,12 +30,13 @@
         "link": ""
       }
     ],
-    "cover": "/assets/img/brace.webp",
+    "cover": "/assets/img/brace-cover.webp",
+    "coverVideo": {
+      "video": "/assets/video/projects/brace-01-hero.mp4",
+      "webm": "",
+      "sound": false
+    },
     "gallery": [
-      {
-        "type": "video",
-        "video": "/assets/video/projects/brace-01-hero.mp4"
-      },
       {
         "type": "image",
         "image": "/assets/img/brace-02-intro.webp"
@@ -82,7 +83,11 @@
       },
       {
         "type": "image",
-        "image": "/assets/img/brace-13-environment.webp"
+        "image": "/assets/img/brace-13a-billboard.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/brace-13b-event-hall.webp"
       },
       {
         "type": "video",
