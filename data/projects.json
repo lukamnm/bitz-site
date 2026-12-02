@@ -96,50 +96,38 @@
   ],
   "link": "https://marsleaders.netlify.app/",
   "blurb": "Identity, NFT artwork direction and website for Marsleaders - a virtual world where political figures compete, with a mark that is solid and authoritative yet playful and planetary.",
-  "cover": "assets/img/marsleaders.webp?v=e10889ca",
+  "cover": "assets/img/coer.jpg?v=65b39da8",
+  "coverVideo": {
+   "video": "assets/video/projects/04-first-screen.mp4?v=32f0122e"
+  },
   "gallery": [
+   "assets/img/marsleaders-logos.jpg?v=3c527334",
    {
-    "video": "assets/video/projects/marsleaders-marsleaders-unrevealed.mp4?v=5a80fe3f",
-    "poster": "assets/video/projects/marsleaders-marsleaders-unrevealed.webp?v=72ec6b1d"
+    "video": "assets/video/projects/marsleaders-main-logo-grid.mp4?v=7e57cd04",
+    "poster": "assets/video/projects/marsleaders-main-logo-grid.webp?v=e34b2ffc"
    },
-   "assets/img/marsleaders-1.webp?v=cabb18b6",
-   "assets/img/marsleaders-2.webp?v=e10889ca",
-   "assets/img/marsleaders-3.webp?v=ef8e4915",
-   "assets/img/marsleaders-4.webp?v=3a5afea2",
-   "assets/img/marsleaders-5.webp?v=79fd0630",
+   "assets/img/logos.jpg?v=4fe297c0",
    {
-    "video": "assets/video/projects/marsleaders-marsleaders-main-logo-grid.mp4?v=84a59b86",
-    "poster": "assets/video/projects/marsleaders-marsleaders-main-logo-grid.webp?v=e34b2ffc"
+    "video": "assets/video/projects/marsleaders-color-palete.mp4?v=95800ddf",
+    "poster": "assets/video/projects/marsleaders-color-palete.webp?v=e2d456cd"
    },
-   "assets/img/marsleaders-6.webp?v=a4cb2777",
+   "assets/img/marsleaders-typography.jpg?v=2e1ab8c4",
    {
-    "video": "assets/video/projects/marsleaders-marsleaders-color-palete.mp4?v=33e25152",
-    "poster": "assets/video/projects/marsleaders-marsleaders-color-palete.webp?v=0a3a4196"
+    "video": "assets/video/projects/01-cards-carousel.mp4?v=a28d1bf4",
+    "poster": "assets/video/projects/01-cards-carousel.webp?v=eb5af715"
    },
-   "assets/img/marsleaders-7.webp?v=ba958454",
-   "assets/img/marsleaders-8.webp?v=6dd2f999",
-   "assets/img/marsleaders-9.webp?v=c9030c3c",
-   "assets/img/marsleaders-10.webp?v=c363ec57",
-   "assets/img/marsleaders-11.webp?v=d748ce9c",
-   "assets/img/marsleaders-12.webp?v=6a59cf16",
-   "assets/img/marsleaders-13.webp?v=b7388648",
-   "assets/img/marsleaders-14.webp?v=6c055a6e",
-   "assets/img/marsleaders-15.webp?v=a59ae13a",
-   "assets/img/marsleaders-16.webp?v=2124619b",
-   "assets/img/marsleaders-17.webp?v=ec0d39e0",
-   "assets/img/marsleaders-18.webp?v=67cb5db4",
-   "assets/img/marsleaders-19.webp?v=6756cf2e",
-   "assets/img/marsleaders-20.webp?v=8f3d7485",
-   "assets/img/marsleaders-21.webp?v=8c80199a",
-   "assets/img/marsleaders-22.webp?v=989c7023",
-   "assets/img/marsleaders-23.webp?v=543fea20",
-   "assets/img/marsleaders-24.webp?v=ba51efb1",
-   "assets/img/marsleaders-25.webp?v=a3881d91",
-   "assets/img/marsleaders-26.webp?v=ed87dd53",
-   "assets/img/marsleaders-27.webp?v=c60f0af7",
+   "assets/img/rare-nft.jpg?v=902d4399",
    {
-    "video": "assets/video/projects/marsleaders-web-showcase.mp4?v=4b53715b",
-    "poster": "assets/video/projects/marsleaders-web-showcase.webp?v=8a0b4f66"
+    "video": "assets/video/projects/05-discord-emojis.mp4?v=07dfdbc5",
+    "poster": "assets/video/projects/05-discord-emojis.webp?v=f5282839"
+   },
+   {
+    "video": "assets/video/projects/02-traits-swap.mp4?v=10fd8b77",
+    "poster": "assets/video/projects/02-traits-swap.webp?v=8da0335c"
+   },
+   {
+    "video": "assets/video/projects/03-social-posts.mp4?v=225f2aaf",
+    "poster": "assets/video/projects/03-social-posts.webp?v=b22e222d"
    }
   ],
   "sections": [
@@ -230,37 +218,46 @@
   "cover": "assets/img/brace.webp?v=de4b66bd",
   "gallery": [
    {
-    "video": "assets/video/projects/brace-brace.mp4?v=0116c7b0",
-    "poster": "assets/video/projects/brace-brace.webp?v=2c631599"
+    "video": "assets/video/projects/brace-01-hero.mp4?v=63922a36",
+    "poster": "assets/video/projects/brace-01-hero.webp?v=caa96dd3"
    },
-   "assets/img/brace-1.webp?v=e3e2bcb8",
-   "assets/img/brace-2.webp?v=dea9b5a6",
-   "assets/img/brace-3.webp?v=04f4131a",
+   "assets/img/brace-02-intro.webp?v=afccebc6",
    {
-    "video": "assets/video/projects/brace-logo-video.mp4?v=04215025",
-    "poster": "assets/video/projects/brace-logo-video.webp?v=46803652"
+    "video": "assets/video/projects/brace-03-idea.mp4?v=818aac87",
+    "poster": "assets/video/projects/brace-03-idea.webp?v=a8ccaa65"
    },
-   "assets/img/brace-4.webp?v=dda49dcb",
-   "assets/img/brace-5.webp?v=74ab487a",
-   "assets/img/brace-6.webp?v=8a6795d1",
-   "assets/img/brace-7.webp?v=3a30f164",
-   "assets/img/brace-8.webp?v=f8e1019c",
-   "assets/img/brace-9.webp?v=1bc53ed7",
-   "assets/img/brace-10.webp?v=d9e84389",
    {
-    "video": "assets/video/projects/brace-hoodie.mp4?v=56767fe8",
-    "poster": "assets/video/projects/brace-hoodie.webp?v=6f35972f"
+    "video": "assets/video/projects/brace-04-logo.mp4?v=374c6d64",
+    "poster": "assets/video/projects/brace-04-logo.webp?v=9b75f0fb"
    },
-   "assets/img/brace-11.webp?v=907b90e1",
-   "assets/img/brace-12.webp?v=acfac054",
-   "assets/img/brace-13.webp?v=a5c748e9",
-   "assets/img/brace-14.webp?v=d3bc8dc6",
+   "assets/img/brace-05-logo-grid.webp?v=c7106ba7",
    {
-    "video": "assets/video/projects/brace-brace-car-2.mp4?v=f6c387c1",
-    "poster": "assets/video/projects/brace-brace-car-2.webp?v=c68be803"
+    "video": "assets/video/projects/brace-06-colours.mp4?v=98f299bb",
+    "poster": "assets/video/projects/brace-06-colours.webp?v=79b1b517"
    },
-   "assets/img/brace-15.webp?v=65a2f7c2",
-   "assets/img/brace-16.webp?v=effaea2c"
+   "assets/img/brace-07-typography.webp?v=f440f22f",
+   {
+    "video": "assets/video/projects/brace-08-charger.mp4?v=add87413",
+    "poster": "assets/video/projects/brace-08-charger.webp?v=3a1c9346"
+   },
+   {
+    "video": "assets/video/projects/brace-09-stills.mp4?v=bcfc33fa",
+    "poster": "assets/video/projects/brace-09-stills.webp?v=67932062"
+   },
+   {
+    "video": "assets/video/projects/brace-10-posts.mp4?v=5c438e07",
+    "poster": "assets/video/projects/brace-10-posts.webp?v=0b9b9854"
+   },
+   "assets/img/brace-11-stationery.webp?v=57fc6d9b",
+   {
+    "video": "assets/video/projects/brace-12-hoodie.mp4?v=85157332",
+    "poster": "assets/video/projects/brace-12-hoodie.webp?v=23cf2991"
+   },
+   "assets/img/brace-13-environment.webp?v=4bbbdd5a",
+   {
+    "video": "assets/video/projects/brace-14-outro.mp4?v=1364313b",
+    "poster": "assets/video/projects/brace-14-outro.webp?v=92174bc0"
+   }
   ],
   "sections": [
    {
