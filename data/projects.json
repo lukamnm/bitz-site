@@ -497,20 +497,31 @@
   ],
   "link": "https://www.facebook.com/postero.georgia",
   "blurb": "Posters, photography and logo for Postero, alongside Otar Jishkariani's Anbantkeba series - all three Georgian scripts across 36 compositions.",
-  "cover": "assets/img/anbanthqeba.webp?v=a6b9248c",
+  "cover": "assets/img/anbanthqeba-cover.webp?v=e40b3148",
+  "coverVideo": {
+   "video": "assets/video/projects/anbanthqeba-01-hero.mp4?v=2573e47b"
+  },
   "gallery": [
-   "assets/img/anbanthqeba-1.webp?v=a6b9248c",
-   "assets/img/anbanthqeba-2.webp?v=7c0ce564",
-   "assets/img/anbanthqeba-3.webp?v=7bd3ecbd",
-   "assets/img/anbanthqeba-4.webp?v=94add5a5",
-   "assets/img/anbanthqeba-5.webp?v=2a65c01a",
-   "assets/img/anbanthqeba-6.webp?v=81e3727e",
-   "assets/img/anbanthqeba-7.webp?v=4a31eab1",
-   "assets/img/anbanthqeba-8.webp?v=980ea960",
-   "assets/img/anbanthqeba-9.webp?v=5ba00745",
-   "assets/img/anbanthqeba-10.webp?v=eb98a741",
-   "assets/img/anbanthqeba-11.webp?v=bfcc1935",
-   "assets/img/anbanthqeba-12.webp?v=f985305f"
+   "assets/img/anbanthqeba-02-about.webp?v=e0243fbe",
+   "assets/img/anbanthqeba-03-idea.webp?v=03c6e5b7",
+   {
+    "video": "assets/video/projects/anbanthqeba-04-grid.mp4?v=a783aa4d",
+    "poster": "assets/video/projects/anbanthqeba-04-grid.webp?v=68dfbd96"
+   },
+   "assets/img/anbanthqeba-05-logo.webp?v=66b2a360",
+   "assets/img/anbanthqeba-06-colours.webp?v=da80087c",
+   {
+    "video": "assets/video/projects/anbanthqeba-07-typography.mp4?v=403bf332",
+    "poster": "assets/video/projects/anbanthqeba-07-typography.webp?v=2ebefa11"
+   },
+   {
+    "video": "assets/video/projects/anbanthqeba-08-posters.mp4?v=9d6558c7",
+    "poster": "assets/video/projects/anbanthqeba-08-posters.webp?v=2039dd1d"
+   },
+   "assets/img/anbanthqeba-09-facebook.webp?v=b29af460",
+   "assets/img/anbanthqeba-10-letterhead.webp?v=1399e886",
+   "assets/img/anbanthqeba-11-posters.webp?v=f43f1804",
+   "assets/img/anbanthqeba-12-credits.webp?v=729a6432"
   ],
   "sections": [
    {
@@ -533,7 +544,8 @@
    }
   ],
   "home": {
-   "img": "assets/home/anbanthqeba.jpg?v=9b0062c2"
+   "img": "assets/home/anbanthqeba-home.webp?v=9b365181",
+   "video": "assets/home/anbanthqeba-home.mp4?v=f0a8d267"
   },
   "seo": {
    "title": "ANBANTKEBA - Graphic Design Series | Bitz Portfolio",

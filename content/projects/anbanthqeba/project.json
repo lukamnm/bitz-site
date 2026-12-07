@@ -18,59 +18,71 @@
     "link": "https://art.gov.ge/en/portfolio/jishkariani-otar/"
    }
   ],
-  "cover": "/assets/img/anbanthqeba.webp",
+  "cover": "/assets/img/anbanthqeba-cover.webp",
+  "coverVideo": {
+   "video": "/assets/video/projects/anbanthqeba-01-hero.mp4",
+   "webm": "",
+   "sound": false
+  },
   "gallery": [
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-1.webp"
+    "image": "/assets/img/anbanthqeba-02-about.webp"
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-2.webp"
+    "image": "/assets/img/anbanthqeba-03-idea.webp"
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/anbanthqeba-04-grid.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-3.webp"
+    "image": "/assets/img/anbanthqeba-05-logo.webp"
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-4.webp"
+    "image": "/assets/img/anbanthqeba-06-colours.webp"
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/anbanthqeba-07-typography.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/anbanthqeba-08-posters.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-5.webp"
+    "image": "/assets/img/anbanthqeba-09-facebook.webp"
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-6.webp"
+    "image": "/assets/img/anbanthqeba-10-letterhead.webp"
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-7.webp"
+    "image": "/assets/img/anbanthqeba-11-posters.webp"
    },
    {
     "type": "image",
-    "image": "/assets/img/anbanthqeba-8.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/anbanthqeba-9.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/anbanthqeba-10.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/anbanthqeba-11.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/anbanthqeba-12.webp"
+    "image": "/assets/img/anbanthqeba-12-credits.webp"
    }
   ],
   "home": {
-   "img": "/assets/home/anbanthqeba.jpg"
+   "img": "/assets/home/anbanthqeba-home.webp",
+   "video": "/assets/home/anbanthqeba-home.mp4",
+   "webm": ""
   },
   "seo": {
    "title": "ANBANTKEBA - Graphic Design Series | Bitz Portfolio",
