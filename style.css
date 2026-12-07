@@ -291,7 +291,8 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   #stack::after{bottom:0;height:120px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.5) 40%,rgba(0,0,0,.88) 72%,#000)}
   .sc{position:relative;display:block;width:100%;aspect-ratio:350/205;border:0;padding:0;border-radius:20px;overflow:hidden;background:#111;
     cursor:pointer;text-align:left;color:#fff;-webkit-tap-highlight-color:transparent;transform:translateZ(0)}
-  .sc img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;display:block;will-change:transform}   /* overscan for the parallax */
+  .sc img,.sc video{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;display:block;will-change:transform}
+  .sc video{opacity:0;transition:opacity .4s;pointer-events:none}.sc video.on{opacity:1}   /* overscan for the parallax */
   .sc .nm{position:absolute;left:10px;bottom:12px;right:50px;font-size:16px;letter-spacing:-.05em;line-height:1.4;text-shadow:0 1px 14px rgba(0,0,0,.45)}
   .sc .nm b{font-weight:400;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .sc i{position:absolute;right:10px;bottom:11px;width:25px;height:25px;border-radius:50%;background:#000;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}

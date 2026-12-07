@@ -847,11 +847,17 @@ const MGAP = 20, MTOP = 58;                          // gap between items; the l
 function buildStack() {
   const ul = $('#stack'), nav = $('#shotsNav');
   nav.remove(); ul.innerHTML = '';
+  M.vio?.disconnect();
+  M.vio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) en.target.play().catch(() => {}); else en.target.pause(); }), { rootMargin: '10% 0px' });
   const row = document.createElement('li'); row.className = 'srow'; row.append(nav); ul.append(row);
   const list = items();
   const card = (p, i) => {
     const li = document.createElement('li'); li.className = 'mc'; li.dataset.i = i;
-    li.innerHTML = `<button class="sc" type="button"><img src="${(p.home && p.home.img) || p.cover}" alt="" decoding="async" onerror="this.remove()"><span class="nm"><b>${T(p).title}</b></span><i>&rarr;</i></button>`;
+    // a card with a loop plays it over its image (the image stays as the poster until the first frame), only while the card is on screen
+    const hm = p.home || {}, loop = hm.video || hm.webm ? `<video muted loop playsinline preload="none">${hm.video ? `<source src="${hm.video}" type="video/mp4">` : ''}${hm.webm ? `<source src="${hm.webm}" type="video/webm">` : ''}</video>` : '';
+    li.innerHTML = `<button class="sc" type="button"><img src="${hm.img || p.cover}" alt="" decoding="async" onerror="this.remove()">${loop}<span class="nm"><b>${T(p).title}</b></span><i>&rarr;</i></button>`;
+    const lv = li.querySelector('video');
+    if (lv && !RM) { lv.addEventListener('playing', () => lv.classList.add('on'), { once: true }); M.vio.observe(lv); }
     li.firstElementChild.addEventListener('click', e => { if (M.moved > 8 || S.open !== null || hole.open || story.open) return; openProject(i, e.currentTarget.getBoundingClientRect()); });
     ul.append(li);
   };
@@ -865,7 +871,7 @@ function buildStack() {
 function layoutStack() {
   let y = MTOP, H0 = 0;
   M.els = [...$('#stack').children].map(li => {
-    const h = li.offsetHeight, e = { li, img: li.querySelector('.sc img'), y0: y, h };
+    const h = li.offsetHeight, e = { li, img: li.querySelector('.sc img'), vid: li.querySelector('.sc video'), y0: y, h };
     y += h + MGAP; H0 = Math.max(H0, h + MGAP); return e;
   });
   M.L = Math.max(1, y - MTOP); M.H0 = H0; M.dirty = true;
@@ -893,7 +899,9 @@ function stackFrame(now) {
     const z = Z * Math.cos(Math.PI * Math.max(-0.5, Math.min(0.5, u)));
     const tilt = Math.abs(u) < 0.5 ? Math.atan(-Z * Math.PI / vh * Math.sin(Math.PI * u)) * 180 / Math.PI : 0;   // follow the curve: top edge away near the top, bottom edge away near the bottom
     e.li.style.transform = Z ? `translate3d(0,${y.toFixed(2)}px,${z.toFixed(2)}px) rotateX(${tilt.toFixed(3)}deg)` : `translate3d(0,${y.toFixed(2)}px,0)`;
-    if (e.img) e.img.style.transform = `translate3d(0,${(((y + e.h / 2) - vh / 2) * -0.06).toFixed(2)}px,0)`;   // slow image parallax inside the card
+    const par = `translate3d(0,${(((y + e.h / 2) - vh / 2) * -0.06).toFixed(2)}px,0)`;   // slow image parallax inside the card (its loop moves with it)
+    if (e.img) e.img.style.transform = par;
+    if (e.vid) e.vid.style.transform = par;
   }
   requestAnimationFrame(stackFrame);
 }
