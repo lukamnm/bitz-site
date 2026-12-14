@@ -339,153 +339,6 @@
   }
  },
  {
-  "slug": "kredo-banki",
-  "title": "Credo Bank",
-  "featured": true,
-  "year": "2021",
-  "client": "Credo Bank",
-  "cats": [
-   "Web Design",
-   "UI/UX"
-  ],
-  "link": "https://credobank.ge/products/%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98-smart-%e1%83%90%e1%83%9c%e1%83%90%e1%83%91%e1%83%90%e1%83%a0%e1%83%98/",
-  "blurb": "UI/UX for Credo Bank's Decreasing SMART Deposit calculator - a 3-step flow for desktop and mobile that lets users customise and see their result instantly.",
-  "cover": "assets/img/kredo-banki.webp?v=fa6df584",
-  "gallery": [
-   "assets/img/kredo-banki-1.webp?v=3172b315",
-   "assets/img/kredo-banki-2.webp?v=253b308a",
-   "assets/img/kredo-banki-3.webp?v=064f574f",
-   "assets/img/kredo-banki-4.webp?v=52792109"
-  ],
-  "sections": [
-   {
-    "h": "About the project",
-    "t": [
-     "Credo Bank needed a calculator for its Decreasing SMART Deposit: a 3-step flow for desktop and mobile where users enter an amount, adjust the table and see their result instantly. Bitz designed the UI/UX, from the intuitive step sequence to the customisable table. The calculator is live on <a href=\"https://credobank.ge/products/%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98-smart-%e1%83%90%e1%83%9c%e1%83%90%e1%83%91%e1%83%90%e1%83%a0%e1%83%98/\" target=\"_blank\" rel=\"noopener\">credobank.ge</a>.",
-     "The work continued with the bank's Internet Banking login for individuals and legal entities, redesigned in the shapes and colours of Credo Bank's brand guidelines."
-    ],
-    "rich": true
-   }
-  ],
-  "credits": [],
-  "home": {
-   "img": "assets/home/kredo-banki.jpg?v=fdaf63ae"
-  },
-  "seo": {
-   "title": "Credo Bank - UI/UX Design | Bitz Portfolio",
-   "description": "UI/UX design for Credo Bank's SMART Deposit calculator - intuitive 3-step interface with data table and animations.",
-   "image": "https://bitz.ge/wp-content/uploads/2021/11/Credo-mobile-pic.jpg"
-  },
-  "url": {
-   "en": "portfolio/kredo-banki/",
-   "ge": "ge/portfolio/kredo-banki/"
-  },
-  "i18n": {
-   "ge": {
-    "title": "კრედო ბანკი",
-    "blurb": "კრედო ბანკის ვებ-გვერდზე განსათავსებლად, შემუშავდა \"კ ლებადი SMART ანაბრისთვის \" კალკულატორის UI/UX დიზაინი. მომხმარებლისთვის მარტივი უნდა ყოფილიყო, კალკულატორში ცვლილებების შეტანა, საკუთარ თავზე მორგება და შედეგის ნახვა",
-    "sections": [
-     {
-      "h": "კალკულატორი",
-      "t": "შეიქმნა 3 ნაბიჯში გასავლელი კალკულატორი. ყოველ ნაბიჯზე მომხმარებელი უთითებს იმ ინფორმაციას, რომელიც კალკულატორს დასჭირდება თანხის გამოსათვლელად"
-     },
-     {
-      "h": "ცხრილის ჩანართი",
-      "t": "ბოლო ეტაპზე, მომხმარებელი ხედავს ცხრილს, სადაც თავად შეუძლია სასურველი თანხის მითითება და ანაბრის საკუთარ თავზე მორგება დახატულია დიზაინის დესტკოპ და მობაილ ვერსია. გამოყენებული ელემენტების ფორმები და ფერები შეესაბამება კრედო ბანკის გაიდლაინებს."
-     },
-     {
-      "h": "აპლიკაცია და ლენდინგ ფეიჯი",
-      "t": "ვებ-გვერდზე ასევე შეიცვალა კრედო-ს ინტერნეტბანკში შესვლის ღილაკი , ფიზიკური და იურიდიული პირებისთვის."
-     }
-    ],
-    "seo": {
-     "title": "კრედო ბანკი | bitz",
-     "description": "კრედო ბანკისთვის შექმნილი სმარტ-ანაბრის, კალკულატორის, UX დიზაინი. ინტერნეტბანკში შესასვლელი ღილაკების რედიზაინი.",
-     "image": null
-    }
-   }
-  }
- },
- {
-  "slug": "royalpixels",
-  "title": "RoyalPixels",
-  "featured": true,
-  "year": "2021",
-  "client": "RoyalPixels",
-  "cats": [
-   "Motion Graphic",
-   "Graphic Design"
-  ],
-  "link": "https://videohive.net/item/glitch-transitions/32520300",
-  "blurb": "Ten static designs turned into animated Glitch Transitions for RoyalPixels - video effect templates for After Effects and Premiere Pro.",
-  "cover": "assets/img/royalpixels.webp?v=ef60b3c8",
-  "gallery": [
-   "assets/img/royalpixels-1.webp?v=547e103e",
-   "assets/img/royalpixels-2.webp?v=100db091",
-   "assets/img/royalpixels-3.webp?v=df97f8f4",
-   "assets/img/royalpixels-4.webp?v=a469eb23",
-   "assets/img/royalpixels-5.webp?v=c629bfe5",
-   "assets/img/royalpixels-6.webp?v=beaced6a",
-   "assets/img/royalpixels-7.webp?v=d92f1ae4",
-   "assets/img/royalpixels-8.webp?v=65e6ce61",
-   "assets/img/royalpixels-9.webp?v=f5dae464",
-   "assets/img/royalpixels-10.webp?v=287b8833",
-   "assets/img/royalpixels-11.webp?v=4b96238c",
-   "assets/img/royalpixels-12.webp?v=31a22f23"
-  ],
-  "sections": [
-   {
-    "h": "About the project",
-    "t": [
-     "RoyalPixels asked for ten static designs turned into animated Glitch Transitions - video effect templates for After Effects and Premiere Pro, built for beginners and professional motion designers alike. The style is neo-futuristic: viewfinders, HUD interfaces and tech vectors, with a set of symbols and compositions in diverse futuristic styles. The pack is on <a href=\"https://videohive.net/item/glitch-transitions/32520300\" target=\"_blank\" rel=\"noopener\">VideoHive</a>."
-    ],
-    "rich": true
-   }
-  ],
-  "credits": [],
-  "home": {
-   "img": "assets/home/royalpixels.jpg?v=58c418c3"
-  },
-  "seo": {
-   "title": "RoyalPixels - Motion Graphics Transitions | Bitz Portfolio",
-   "description": "Glitch transition templates for After Effects and Premiere Pro - neo futuristic design with HUD elements and motion assets.",
-   "image": "https://bitz.ge/wp-content/uploads/2021/10/Royal1-1.jpg"
-  },
-  "url": {
-   "en": "portfolio/royalpixels/",
-   "ge": "ge/portfolio/royalpixels/"
-  },
-  "i18n": {
-   "ge": {
-    "title": "RoyalPixels",
-    "blurb": "ROYALPIXELS ამზადებს ვიდეო ეფექტების და გადასვლების (Video Transitions) შაბლონებს. მოცემული პროექტის ფარგლებში შეიქმნა, 10 სტატიკური დიზაინი, რომელიც შემდეგში ანიმირდა და აეწყო \"Glitch Transitions\" ნაკრები.",
-    "sections": [
-     {
-      "h": "მომხმარებლები",
-      "t": "ვიდეო გადასვლები შექმნილია დამწყები და პროფესიონალი, მოძრავი გრაფიკის დიზაინერებისთვის"
-     },
-     {
-      "h": "პროგრამები",
-      "t": "პროექტს აქვს After effects და Premiere Pro პროგრამების მხარდაჭერა. მისი შეძენა შეუძლია ნებისმერ მსურველს მოცემულ ბმულზე"
-     },
-     {
-      "h": "სტილი",
-      "t": "დიზაინებში გამოყენებულია NEO ფუტურისტული სტილი. დამატებით ფაილებში Viewfinders, Hud ui და tech სტილის ვექტორები"
-     },
-     {
-      "h": "სიმბოლოები და ასეტები",
-      "t": "პროექტის ფარგლებში შეიქმნა, სიმბოლოების ნაკრები და სხვადასხვა ფუტურისტული სტილის კომპოზიციები"
-     }
-    ],
-    "seo": {
-     "title": "RoyalPixels | bitz",
-     "description": "ROYALPIXELS ამზადებს ვიდეო ეფექტების და გადასვლების (Video Transitions) შაბლონებს. მათთვის შეიქმნა ტრანზიშენების ელემენტები.",
-     "image": null
-    }
-   }
-  }
- },
- {
   "slug": "anbanthqeba",
   "title": "ANBANTKEBA",
   "featured": true,
@@ -577,6 +430,182 @@
     "seo": {
      "title": "ანბანთქება | bitz",
      "description": "\" ანბანთქება-ს\" (1985წ.), რომელიც შედგება 36 კომპოიციისაგან, გარდა მხატვრული ღირებულებისა, დიდი შემეცნებითი მნიშვნელობაც აქვს",
+     "image": null
+    }
+   }
+  }
+ },
+ {
+  "slug": "kredo-banki",
+  "title": "Credo Bank",
+  "featured": true,
+  "year": "2021",
+  "client": "Credo Bank",
+  "cats": [
+   "Web Design",
+   "UI/UX"
+  ],
+  "link": "https://credobank.ge/products/%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98-smart-%e1%83%90%e1%83%9c%e1%83%90%e1%83%91%e1%83%90%e1%83%a0%e1%83%98/",
+  "blurb": "UI/UX for Credo Bank's Decreasing SMART Deposit calculator - a 3-step flow for desktop and mobile that lets users customise and see their result instantly.",
+  "cover": "assets/img/kredo-banki.webp?v=fa6df584",
+  "gallery": [
+   "assets/img/kredo-banki-1.webp?v=3172b315",
+   "assets/img/kredo-banki-2.webp?v=253b308a",
+   "assets/img/kredo-banki-3.webp?v=064f574f",
+   "assets/img/kredo-banki-4.webp?v=52792109"
+  ],
+  "sections": [
+   {
+    "h": "About the project",
+    "t": [
+     "Credo Bank needed a calculator for its Decreasing SMART Deposit: a 3-step flow for desktop and mobile where users enter an amount, adjust the table and see their result instantly. Bitz designed the UI/UX, from the intuitive step sequence to the customisable table. The calculator is live on <a href=\"https://credobank.ge/products/%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98-smart-%e1%83%90%e1%83%9c%e1%83%90%e1%83%91%e1%83%90%e1%83%a0%e1%83%98/\" target=\"_blank\" rel=\"noopener\">credobank.ge</a>.",
+     "The work continued with the bank's Internet Banking login for individuals and legal entities, redesigned in the shapes and colours of Credo Bank's brand guidelines."
+    ],
+    "rich": true
+   }
+  ],
+  "credits": [],
+  "home": {
+   "img": "assets/home/kredo-banki.jpg?v=fdaf63ae"
+  },
+  "seo": {
+   "title": "Credo Bank - UI/UX Design | Bitz Portfolio",
+   "description": "UI/UX design for Credo Bank's SMART Deposit calculator - intuitive 3-step interface with data table and animations.",
+   "image": "https://bitz.ge/wp-content/uploads/2021/11/Credo-mobile-pic.jpg"
+  },
+  "url": {
+   "en": "portfolio/kredo-banki/",
+   "ge": "ge/portfolio/kredo-banki/"
+  },
+  "i18n": {
+   "ge": {
+    "title": "კრედო ბანკი",
+    "blurb": "კრედო ბანკის ვებ-გვერდზე განსათავსებლად, შემუშავდა \"კ ლებადი SMART ანაბრისთვის \" კალკულატორის UI/UX დიზაინი. მომხმარებლისთვის მარტივი უნდა ყოფილიყო, კალკულატორში ცვლილებების შეტანა, საკუთარ თავზე მორგება და შედეგის ნახვა",
+    "sections": [
+     {
+      "h": "კალკულატორი",
+      "t": "შეიქმნა 3 ნაბიჯში გასავლელი კალკულატორი. ყოველ ნაბიჯზე მომხმარებელი უთითებს იმ ინფორმაციას, რომელიც კალკულატორს დასჭირდება თანხის გამოსათვლელად"
+     },
+     {
+      "h": "ცხრილის ჩანართი",
+      "t": "ბოლო ეტაპზე, მომხმარებელი ხედავს ცხრილს, სადაც თავად შეუძლია სასურველი თანხის მითითება და ანაბრის საკუთარ თავზე მორგება დახატულია დიზაინის დესტკოპ და მობაილ ვერსია. გამოყენებული ელემენტების ფორმები და ფერები შეესაბამება კრედო ბანკის გაიდლაინებს."
+     },
+     {
+      "h": "აპლიკაცია და ლენდინგ ფეიჯი",
+      "t": "ვებ-გვერდზე ასევე შეიცვალა კრედო-ს ინტერნეტბანკში შესვლის ღილაკი , ფიზიკური და იურიდიული პირებისთვის."
+     }
+    ],
+    "seo": {
+     "title": "კრედო ბანკი | bitz",
+     "description": "კრედო ბანკისთვის შექმნილი სმარტ-ანაბრის, კალკულატორის, UX დიზაინი. ინტერნეტბანკში შესასვლელი ღილაკების რედიზაინი.",
+     "image": null
+    }
+   }
+  }
+ },
+ {
+  "slug": "royalpixels",
+  "title": "RoyalPixels",
+  "featured": true,
+  "year": "2021",
+  "client": "RoyalPixels",
+  "cats": [
+   "Motion Graphic",
+   "Graphic Design"
+  ],
+  "link": "https://videohive.net/item/glitch-transitions/32520300",
+  "blurb": "Ten static designs turned into animated Glitch Transitions for RoyalPixels - video effect templates for After Effects and Premiere Pro.",
+  "cover": "assets/img/royalpixels-01-hero.webp?v=4e173d8f",
+  "gallery": [
+   "assets/img/royalpixels-02-about.webp?v=3c3142b7",
+   {
+    "video": "assets/video/projects/royalpixels-03-film.mp4?v=1c16b957",
+    "poster": "assets/video/projects/royalpixels-03-film.webp?v=4fd98da5",
+    "sound": true
+   },
+   {
+    "video": "assets/video/projects/royalpixels-03-carousel.mp4?v=c63d29db",
+    "poster": "assets/video/projects/royalpixels-03-carousel.webp?v=9bd3a756"
+   },
+   "assets/img/royalpixels-05-photo.webp?v=3e22ab9f",
+   {
+    "video": "assets/video/projects/royalpixels-05a-frames.mp4?v=a07896b6",
+    "poster": "assets/video/projects/royalpixels-05a-frames.webp?v=8a26fac3"
+   },
+   {
+    "video": "assets/video/projects/royalpixels-05b-frames.mp4?v=663e8ede",
+    "poster": "assets/video/projects/royalpixels-05b-frames.webp?v=c649e3f9"
+   },
+   {
+    "video": "assets/video/projects/royalpixels-05c-frames.mp4?v=1dab44ff",
+    "poster": "assets/video/projects/royalpixels-05c-frames.webp?v=6ae6ae46"
+   },
+   {
+    "video": "assets/video/projects/royalpixels-05d-frames.mp4?v=081a9db0",
+    "poster": "assets/video/projects/royalpixels-05d-frames.webp?v=2a149865"
+   },
+   {
+    "video": "assets/video/projects/royalpixels-06-symbols.mp4?v=145b4bc8",
+    "poster": "assets/video/projects/royalpixels-06-symbols.webp?v=a2019007"
+   },
+   {
+    "video": "assets/video/projects/royalpixels-07-elements.mp4?v=60f20b56",
+    "poster": "assets/video/projects/royalpixels-07-elements.webp?v=f5b627b0"
+   },
+   "assets/img/royalpixels-09-photo.webp?v=5c40f85a",
+   {
+    "video": "assets/video/projects/royalpixels-09-footer.mp4?v=bb2e5702",
+    "poster": "assets/video/projects/royalpixels-09-footer.webp?v=2561b339"
+   }
+  ],
+  "sections": [
+   {
+    "h": "About the project",
+    "t": [
+     "RoyalPixels asked for ten static designs turned into animated Glitch Transitions - video effect templates for After Effects and Premiere Pro, built for beginners and professional motion designers alike. The style is neo-futuristic: viewfinders, HUD interfaces and tech vectors, with a set of symbols and compositions in diverse futuristic styles. The pack is on <a href=\"https://videohive.net/item/glitch-transitions/32520300\" target=\"_blank\" rel=\"noopener\">VideoHive</a>."
+    ],
+    "rich": true
+   }
+  ],
+  "credits": [],
+  "home": {
+   "img": "assets/home/royalpixels.jpg?v=58c418c3",
+   "video": "assets/home/royalpixels.mp4?v=1922c2af"
+  },
+  "seo": {
+   "title": "RoyalPixels - Motion Graphics Transitions | Bitz Portfolio",
+   "description": "Glitch transition templates for After Effects and Premiere Pro - neo futuristic design with HUD elements and motion assets.",
+   "image": "https://bitz.ge/wp-content/uploads/2021/10/Royal1-1.jpg"
+  },
+  "url": {
+   "en": "portfolio/royalpixels/",
+   "ge": "ge/portfolio/royalpixels/"
+  },
+  "i18n": {
+   "ge": {
+    "title": "RoyalPixels",
+    "blurb": "ROYALPIXELS ამზადებს ვიდეო ეფექტების და გადასვლების (Video Transitions) შაბლონებს. მოცემული პროექტის ფარგლებში შეიქმნა, 10 სტატიკური დიზაინი, რომელიც შემდეგში ანიმირდა და აეწყო \"Glitch Transitions\" ნაკრები.",
+    "sections": [
+     {
+      "h": "მომხმარებლები",
+      "t": "ვიდეო გადასვლები შექმნილია დამწყები და პროფესიონალი, მოძრავი გრაფიკის დიზაინერებისთვის"
+     },
+     {
+      "h": "პროგრამები",
+      "t": "პროექტს აქვს After effects და Premiere Pro პროგრამების მხარდაჭერა. მისი შეძენა შეუძლია ნებისმერ მსურველს მოცემულ ბმულზე"
+     },
+     {
+      "h": "სტილი",
+      "t": "დიზაინებში გამოყენებულია NEO ფუტურისტული სტილი. დამატებით ფაილებში Viewfinders, Hud ui და tech სტილის ვექტორები"
+     },
+     {
+      "h": "სიმბოლოები და ასეტები",
+      "t": "პროექტის ფარგლებში შეიქმნა, სიმბოლოების ნაკრები და სხვადასხვა ფუტურისტული სტილის კომპოზიციები"
+     }
+    ],
+    "seo": {
+     "title": "RoyalPixels | bitz",
+     "description": "ROYALPIXELS ამზადებს ვიდეო ეფექტების და გადასვლების (Video Transitions) შაბლონებს. მათთვის შეიქმნა ტრანზიშენების ელემენტები.",
      "image": null
     }
    }

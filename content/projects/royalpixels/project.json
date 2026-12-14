@@ -12,59 +12,88 @@
   "link": "https://videohive.net/item/glitch-transitions/32520300",
   "blurb": "Ten static designs turned into animated Glitch Transitions for RoyalPixels - video effect templates for After Effects and Premiere Pro.",
   "about": "RoyalPixels asked for ten static designs turned into animated Glitch Transitions - video effect templates for After Effects and Premiere Pro, built for beginners and professional motion designers alike. The style is neo-futuristic: viewfinders, HUD interfaces and tech vectors, with a set of symbols and compositions in diverse futuristic styles. The pack is on [VideoHive](https://videohive.net/item/glitch-transitions/32520300).",
-  "cover": "/assets/img/royalpixels.webp",
+  "cover": "/assets/img/royalpixels-01-hero.webp",
   "gallery": [
    {
     "type": "image",
-    "image": "/assets/img/royalpixels-1.webp"
+    "image": "/assets/img/royalpixels-02-about.webp"
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-03-film.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": true
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-03-carousel.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
    },
    {
     "type": "image",
-    "image": "/assets/img/royalpixels-2.webp"
+    "image": "/assets/img/royalpixels-05-photo.webp"
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-05a-frames.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-05b-frames.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-05c-frames.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-05d-frames.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-06-symbols.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
+   },
+   {
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-07-elements.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
    },
    {
     "type": "image",
-    "image": "/assets/img/royalpixels-3.webp"
+    "image": "/assets/img/royalpixels-09-photo.webp"
    },
    {
-    "type": "image",
-    "image": "/assets/img/royalpixels-4.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-5.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-6.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-7.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-8.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-9.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-10.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-11.webp"
-   },
-   {
-    "type": "image",
-    "image": "/assets/img/royalpixels-12.webp"
+    "type": "video",
+    "video": "/assets/video/projects/royalpixels-09-footer.mp4",
+    "webm": "",
+    "poster": "",
+    "sound": false
    }
   ],
   "home": {
-   "img": "/assets/home/royalpixels.jpg"
+   "img": "/assets/home/royalpixels.jpg",
+   "video": "/assets/home/royalpixels.mp4",
+   "webm": ""
   },
   "seo": {
    "title": "RoyalPixels - Motion Graphics Transitions | Bitz Portfolio",
