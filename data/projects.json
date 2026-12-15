@@ -436,74 +436,6 @@
   }
  },
  {
-  "slug": "kredo-banki",
-  "title": "Credo Bank",
-  "featured": true,
-  "year": "2021",
-  "client": "Credo Bank",
-  "cats": [
-   "Web Design",
-   "UI/UX"
-  ],
-  "link": "https://credobank.ge/products/%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98-smart-%e1%83%90%e1%83%9c%e1%83%90%e1%83%91%e1%83%90%e1%83%a0%e1%83%98/",
-  "blurb": "UI/UX for Credo Bank's Decreasing SMART Deposit calculator - a 3-step flow for desktop and mobile that lets users customise and see their result instantly.",
-  "cover": "assets/img/kredo-banki.webp?v=fa6df584",
-  "gallery": [
-   "assets/img/kredo-banki-1.webp?v=3172b315",
-   "assets/img/kredo-banki-2.webp?v=253b308a",
-   "assets/img/kredo-banki-3.webp?v=064f574f",
-   "assets/img/kredo-banki-4.webp?v=52792109"
-  ],
-  "sections": [
-   {
-    "h": "About the project",
-    "t": [
-     "Credo Bank needed a calculator for its Decreasing SMART Deposit: a 3-step flow for desktop and mobile where users enter an amount, adjust the table and see their result instantly. Bitz designed the UI/UX, from the intuitive step sequence to the customisable table. The calculator is live on <a href=\"https://credobank.ge/products/%e1%83%99%e1%83%9a%e1%83%94%e1%83%91%e1%83%90%e1%83%93%e1%83%98-smart-%e1%83%90%e1%83%9c%e1%83%90%e1%83%91%e1%83%90%e1%83%a0%e1%83%98/\" target=\"_blank\" rel=\"noopener\">credobank.ge</a>.",
-     "The work continued with the bank's Internet Banking login for individuals and legal entities, redesigned in the shapes and colours of Credo Bank's brand guidelines."
-    ],
-    "rich": true
-   }
-  ],
-  "credits": [],
-  "home": {
-   "img": "assets/home/kredo-banki.jpg?v=fdaf63ae"
-  },
-  "seo": {
-   "title": "Credo Bank - UI/UX Design | Bitz Portfolio",
-   "description": "UI/UX design for Credo Bank's SMART Deposit calculator - intuitive 3-step interface with data table and animations.",
-   "image": "https://bitz.ge/wp-content/uploads/2021/11/Credo-mobile-pic.jpg"
-  },
-  "url": {
-   "en": "portfolio/kredo-banki/",
-   "ge": "ge/portfolio/kredo-banki/"
-  },
-  "i18n": {
-   "ge": {
-    "title": "კრედო ბანკი",
-    "blurb": "კრედო ბანკის ვებ-გვერდზე განსათავსებლად, შემუშავდა \"კ ლებადი SMART ანაბრისთვის \" კალკულატორის UI/UX დიზაინი. მომხმარებლისთვის მარტივი უნდა ყოფილიყო, კალკულატორში ცვლილებების შეტანა, საკუთარ თავზე მორგება და შედეგის ნახვა",
-    "sections": [
-     {
-      "h": "კალკულატორი",
-      "t": "შეიქმნა 3 ნაბიჯში გასავლელი კალკულატორი. ყოველ ნაბიჯზე მომხმარებელი უთითებს იმ ინფორმაციას, რომელიც კალკულატორს დასჭირდება თანხის გამოსათვლელად"
-     },
-     {
-      "h": "ცხრილის ჩანართი",
-      "t": "ბოლო ეტაპზე, მომხმარებელი ხედავს ცხრილს, სადაც თავად შეუძლია სასურველი თანხის მითითება და ანაბრის საკუთარ თავზე მორგება დახატულია დიზაინის დესტკოპ და მობაილ ვერსია. გამოყენებული ელემენტების ფორმები და ფერები შეესაბამება კრედო ბანკის გაიდლაინებს."
-     },
-     {
-      "h": "აპლიკაცია და ლენდინგ ფეიჯი",
-      "t": "ვებ-გვერდზე ასევე შეიცვალა კრედო-ს ინტერნეტბანკში შესვლის ღილაკი , ფიზიკური და იურიდიული პირებისთვის."
-     }
-    ],
-    "seo": {
-     "title": "კრედო ბანკი | bitz",
-     "description": "კრედო ბანკისთვის შექმნილი სმარტ-ანაბრის, კალკულატორის, UX დიზაინი. ინტერნეტბანკში შესასვლელი ღილაკების რედიზაინი.",
-     "image": null
-    }
-   }
-  }
- },
- {
   "slug": "royalpixels",
   "title": "RoyalPixels",
   "featured": true,
@@ -519,7 +451,7 @@
   "gallery": [
    "assets/img/royalpixels-02-about.webp?v=3c3142b7",
    {
-    "video": "assets/video/projects/royalpixels-03-film.mp4?v=1c16b957",
+    "video": "assets/video/projects/royalpixels-03-film.mp4?v=f22408c7",
     "poster": "assets/video/projects/royalpixels-03-film.webp?v=4fd98da5",
     "sound": true
    },
@@ -623,24 +555,28 @@
   ],
   "link": "https://www.facebook.com/espace.ge/",
   "blurb": "Powering electric mobility - explainer videos, web design and visuals promoting E-Space's charging network and app for retail and corporate clients.",
-  "cover": "assets/img/e-space.webp?v=62097802",
+  "cover": "assets/img/e-space-01-hero.webp?v=c0bb05d9",
+  "coverVideo": {
+   "video": "assets/video/projects/e-space-01-hero.mp4?v=6b8b93b6"
+  },
   "gallery": [
+   "assets/img/e-space-02-about.webp?v=be6975e8",
    {
-    "video": "assets/video/projects/e-space-espace-fhd-en.mp4?v=0cb001b8",
-    "webm": "assets/video/projects/e-space-espace-fhd-en.webm?v=ac181844",
-    "poster": "assets/video/projects/e-space-espace-fhd-en.webp?v=b124880a"
+    "video": "assets/video/projects/e-space-03-film.mp4?v=5dd044b9",
+    "poster": "assets/video/projects/e-space-03-film.webp?v=d4249098",
+    "sound": true
    },
-   "assets/img/e-space-1.webp?v=13e5b0c9",
-   "assets/img/e-space-2.webp?v=4b240ab2",
-   "assets/img/e-space-3.webp?v=ea662ad5",
    {
-    "video": "assets/video/projects/e-space-espace-cor-fhd-en.mp4?v=8ea463fd",
-    "webm": "assets/video/projects/e-space-espace-cor-fhd-en.webm?v=22753c5b",
-    "poster": "assets/video/projects/e-space-espace-cor-fhd-en.webp?v=0cd6644f"
+    "video": "assets/video/projects/e-space-04-phone.mp4?v=315eff8d",
+    "poster": "assets/video/projects/e-space-04-phone.webp?v=eb627d24"
    },
-   "assets/img/e-space-4.webp?v=1edd744d",
-   "assets/img/e-space-5.webp?v=ae8f46df",
-   "assets/img/e-space-6.webp?v=82701e85"
+   {
+    "video": "assets/video/projects/e-space-05-film.mp4?v=8740598e",
+    "poster": "assets/video/projects/e-space-05-film.webp?v=aa57eb05",
+    "sound": true
+   },
+   "assets/img/e-space-06-posters.webp?v=2780733a",
+   "assets/img/e-space-07-footer.webp?v=9f2e1d71"
   ],
   "sections": [
    {
