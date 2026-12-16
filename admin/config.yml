@@ -6,7 +6,7 @@ backend:
   repo: lukamnm/bitz-site
   branch: main
   base_url: https://bitz.ge
-  auth_endpoint: preview/bitz/admin/auth.php   # moves to admin/auth.php when the site goes live at the root
+  auth_endpoint: admin/auth.php   # the GitHub OAuth app callback must be https://bitz.ge/admin/auth.php
   commit_messages:
     create: 'Add {{collection}} "{{slug}}" (admin)'
     update: 'Update {{collection}} "{{slug}}" (admin)'

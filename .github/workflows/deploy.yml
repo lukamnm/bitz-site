@@ -58,9 +58,12 @@ jobs:
           fi
 
       - name: Build and stage
+        env:                      # live at the root, indexable (tools/site.mjs); unset both to build a noindex copy for a sub-folder
+          BITZ_BASE: /
+          BITZ_INDEX: '1'
         run: node tools/stage.js _site
 
-      - name: Upload to bitz.ge/preview/bitz
+      - name: Upload to bitz.ge (the web root; WordPress stays beside it)
         env:
           FTP_HOST: ${{ secrets.FTP_HOST }}
           FTP_USER: ${{ secrets.FTP_USER }}
@@ -74,7 +77,7 @@ jobs:
           # size-based mirror for the media (checkout times are always new), never deleting anything on the server;
           # the entry files are then re-sent unconditionally, since a changed hash stamp keeps their size the same
           # every page (one per address), the sitemap, robots and .htaccess are re-sent too: a new asset stamp keeps a page's size the same
-          R=/public_html/preview/bitz
+          R=/public_html
           PAGES=$(cd _site && find . -type f \( -name '*.html' -o -name '.htaccess' -o -name 'sitemap.xml' -o -name 'robots.txt' \) | sed 's#^\./##' \
             | while read -r f; do d=$(dirname "$f"); echo "mkdir -p -f $R/$d; put -O $R/$d _site/$f;"; done)
           lftp -u "$FTP_USER","$FTP_PASSWORD" "$FTP_HOST" -e "
@@ -85,4 +88,4 @@ jobs:
             mirror --reverse --parallel=4 _site/data $R/data;
             $PAGES
             quit"
-          echo "Published: https://bitz.ge/preview/bitz/"
+          echo "Published: https://bitz.ge/"
