@@ -44,9 +44,9 @@
    }
   ],
   "home": {
-   "img": "/assets/home/e-space.png",
-   "video": "/assets/home/e-space.mp4",
-   "webm": "/assets/home/e-space.webm"
+   "img": "/assets/home/e-space-home.webp",
+   "video": "/assets/home/e-space-home.mp4",
+   "webm": ""
   },
   "seo": {
    "title": "E-Space - Motion Graphics & Video Animation | Bitz Portfolio",
