@@ -189,6 +189,8 @@
   #panel .head .face img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
   #panel h3 { margin:0; font-size:20px; font-weight:900; letter-spacing:-.01em; } #panel .sub { color:var(--mute); font-size:13px; }
   #panel .close { position:absolute; right:16px; top:16px; }
+  .model { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:10px 0 4px; } .model .lbl { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); } .model .note { font-size:12px; flex-basis:100%; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; padding:2px; background:#0a0a0a; } .seg button { min-height:30px; padding:4px 12px; border-radius:999px; background:transparent; color:var(--mute); font-size:12px; border:0; } .seg button.on { background:var(--fg); color:var(--bg); } .seg button:disabled { opacity:.5; }
   details.job { margin:10px 0 4px; border:1px solid var(--line); border-radius:12px; background:#0a0a0a; }
   details.job summary { cursor:pointer; padding:10px 14px; font-size:13px; color:var(--mute); list-style:none; display:flex; justify-content:space-between; align-items:center; }
   details.job summary::-webkit-details-marker { display:none; } details.job summary::after { content:"+"; font-size:16px; } details.job[open] summary::after { content:"-"; }
@@ -511,6 +513,11 @@ function renderSide() {
   $("pipeline").innerHTML = p.length ? `<div class="muted" style="margin-bottom:8px">${Object.entries(count).map(([k,v]) => k + " " + v).join(", ")}</div>` + p.slice(-20).reverse().map(x => `<div class="task">${esc(x.company || x.name || x.id)}<div class="m"><span class="tag">${esc(x.stage)}</span><span>${esc((x.updated || x.created || "").slice(0,10))}</span></div></div>`).join("") : `<div class="muted">pipeline is empty, waiting for the client profile</div>`;
 }
 const jobOpen = {};
+const MODEL_NOTE = { haiku: "fastest and cheapest, fine for checks and reports", sonnet: "the everyday choice", opus: "slowest and strongest, for writing and judgement" };
+function modelHtml(id) {
+  const j = ((snap.seats || []).find(x => x.seat === id)) || {}; const cur = j.model || "sonnet";
+  return `<div class="model"><span class="lbl">Model</span><div class="seg" data-seat="${id}">${["haiku", "sonnet", "opus"].map(m => `<button type="button" class="${m === cur ? "on" : ""}" data-model="${m}" title="${MODEL_NOTE[m]}">${m}</button>`).join("")}</div><span class="muted note">${esc(MODEL_NOTE[cur])}${id === "gocha" ? ". Applies to the next run." : ". Applies from the next time the seat is spawned."}</span></div>`;
+}
 function jobHtml(id) {
   const j = ((snap.seats || []).find(x => x.seat === id)) || {}; if (!j.job) return "";
   return `<details class="job"${jobOpen[id] ? " open" : ""}><summary>What ${esc(NAME[id])} does</summary><div class="body"><p>${esc(j.job)}</p>${j.alone ? `<b>On their own</b><p>${esc(j.alone)}</p>` : ""}${j.tap ? `<b>With your tap</b><p>${esc(j.tap)}</p>` : ""}</div></details>`;
@@ -531,6 +538,7 @@ function openPanel(id) {
   const log = (snap.log || []).filter(e => e.seat === id).slice(-10).reverse();
   $("panelBody").innerHTML = `<div class="head"><div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i></div><div><h3>${name}</h3><div class="sub">${role} - ${esc(s.a.status || "idle")}${(s.a.text || s.a.note) ? ": " + esc(s.a.text || s.a.note) : ""}</div></div></div>
     ${jobHtml(id)}
+    ${modelHtml(id)}
     <h4>Open tasks</h4>${tasks.map(t => `<div class="task">${esc(t.title)}<div class="m"><span class="tag ${t.gate}">${t.gate}</span><span>${t.id}</span><span>${t.status}</span></div></div>`).join("") || "<div class='muted'>none</div>"}
     <h4>Right now</h4><div class="ticker">${events.map(e => `<div class="${e.kind === "says" ? "says" : ""}"><span>${tbilisi(e.t)}</span><b></b><span>${esc(tidy(e.text))}</span></div>`).join("") || "<div class='muted'>quiet</div>"}</div>
     <h4>On the board</h4><div class="ticker">${log.map(e => `<div><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.msg)}</span></div>`).join("") || "<div class='muted'>nothing yet</div>"}</div>
@@ -538,6 +546,12 @@ function openPanel(id) {
   $("teachWho").textContent = name; $("panel").classList.add("open");
 }
 $("panelBody").addEventListener("toggle", (e) => { if (e.target.classList.contains("job") && selected) jobOpen[selected] = e.target.open; }, true);
+$("panelBody").addEventListener("click", async (e) => {
+  const b = e.target.closest(".seg button[data-model]"); if (!b) return; const seat = b.closest(".seg").dataset.seat, model = b.dataset.model;
+  if (b.classList.contains("on")) return; b.disabled = true;
+  try { await api("/model/" + seat, { method: "POST", body: JSON.stringify({ model }) }); toast(NAME[seat] + " runs on " + model + " from now."); await refresh(); }
+  catch (err) { alert("Could not switch: " + err.message); b.disabled = false; }
+});
 $("panelClose").onclick = () => { $("panel").classList.remove("open"); selected = null; };
 $("teachFile").addEventListener("change", () => { const f = $("teachFile").files[0]; $("teachPicked").textContent = f ? f.name + " (" + Math.round(f.size / 1024) + " KB)" : ""; });
 $("teachText").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("teachSend").click(); });
