@@ -163,7 +163,16 @@ const ours = [
   '</IfModule>',
 ];
 const rootRules = BASE === '/' ? fs.readFileSync(new URL('./root-htaccess.txt', import.meta.url), 'utf8').trim() : null;
-fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
+// deleted projects (T-0003): WordPress still answers these addresses, so send them to the portfolio home (there is no /portfolio/ list page).
+// Placed before the WordPress block so they win; only on the live root.
+const gone = ['cerebro', 'lisi-drive', 'motorola-transistor-concept'];
+const goneRules = BASE === '/' ? [
+  '# deleted projects: 301 to the portfolio home (T-0003)',
+  `RedirectMatch 301 ^/portfolio/(${gone.join('|')})/?$ https://bitz.ge/`,
+  `RedirectMatch 301 ^/ge/portfolio/(${gone.join('|')})/?$ https://bitz.ge/ge/`,
+  '',
+] : [];
+fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goneRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
 // sitemap with language pairs and images
 const urlEntry = pg => {
   const alts = ['en', 'ka'].filter(k => pg.alt[k] != null).map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${esc(abs(pg.alt[k]))}"/>`);
