@@ -515,6 +515,7 @@ function libraryHtml(id) {
   const src = (lib.sources || "").split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2));
   const files = lib.files || [];
   return `<h4>What ${esc(NAME[id])} has learned${lib.notesAt ? ` <span class="muted" style="letter-spacing:0;text-transform:none">updated ${tbilisi(lib.notesAt)}</span>` : ""}</h4><div class="notes">${notes ? esc(notes) : "<span class='muted'>nothing yet. Give material below.</span>"}</div>
+    <h4>Luka's feedback${(lib.feedback || []).length ? ` <span class="muted" style="letter-spacing:0;text-transform:none">${(lib.feedback || []).length} noted</span>` : ""}</h4><div class="src">${(lib.feedback || []).slice(0, 8).map(l => `<div>${esc(l)}</div>`).join("") || "<div class='muted'>none yet. Every desk answer and correction lands here and becomes a rule.</div>"}</div>
     <h4>Material</h4><div class="src">${src.map(l => `<div>${/not studied yet/.test(l) ? "" : "<b>studied</b> "}${esc(l.replace(/ - not studied yet$/, ""))}${/not studied yet/.test(l) ? " <span class='tag tap'>waiting</span>" : ""}</div>`).join("")}${files.map(f => `<div><b>file</b> ${esc(f.name)} <span>${Math.round(f.bytes / 1024)} KB</span></div>`).join("")}${(!src.length && !files.length) ? "<div class='muted'>none yet</div>" : ""}</div>`;
 }
 function openPanel(id) {
