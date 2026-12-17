@@ -342,7 +342,7 @@ function seatState(id) {
 function renderFloor() {
   for (const [id] of SEATS) {
     const s = seatState(id), d = $("desk-" + id), r = $("row-" + id);
-    d.className = "desk " + s.cls; d.querySelector(".bubble").textContent = tidy(s.text).slice(0, 140);
+    d.className = "desk " + s.cls; d.querySelector(".bubble").textContent = (t => t.length > 90 ? t.slice(0, 88).replace(/\s+\S*$/, "") + "..." : t)(tidy(s.text));
     r.className = "row " + s.cls; r.querySelector(".t").textContent = tidy(s.text).slice(0, 90);
   }
   $("floor").classList.toggle("closed", !snap.open);
