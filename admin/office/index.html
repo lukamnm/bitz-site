@@ -134,6 +134,27 @@
   .fold .foldbody { display:none; margin-top:14px; } .fold.open .foldbody { display:block; }
   .fold h2 { margin:0; }
   @media (max-width:640px) { .day { min-height:0; padding:8px 4px; font-size:11px; text-align:center; } .day b { font-size:13px; margin-bottom:4px; } .day b small { display:block; font-size:10px; } .day .dots { justify-content:center; } .day .ev { display:none; } .day .dots { display:flex; } .agenda { display:block; } }
+  #review { position:fixed; inset:0; z-index:30; background:var(--bg); overflow:auto; -webkit-overflow-scrolling:touch; }
+  #review .bar2 { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:12px 22px; background:rgba(0,0,0,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  #review .bar2 h2 { margin:0; font-size:15px; font-weight:900; letter-spacing:-.01em; text-transform:none; color:var(--fg); flex:1; min-width:0; }
+  #review .bar2 .count { color:var(--mute); font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  #review .body { padding:18px 22px 120px; max-width:1480px; margin:0 auto; display:grid; gap:14px; }
+  #review h3 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:14px 0 0; font-weight:700; }
+  .field { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:grid; gap:10px; }
+  .field.changed { border-color:var(--warn); }
+  .field .fl { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; }
+  .field .fl b { font-weight:700; } .field .fl .tag { margin-left:auto; }
+  .field .en { color:var(--mute); font-size:13px; max-width:80ch; overflow-wrap:anywhere; line-height:1.5; }
+  .field .en i { font-style:normal; letter-spacing:.08em; text-transform:uppercase; font-size:10px; margin-right:6px; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .pair .col { min-width:0; display:grid; gap:6px; align-content:start; }
+  .pair .who { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); }
+  .pair .draft { white-space:pre-wrap; background:#0a0a0a; border:1px solid var(--line); border-radius:14px; padding:12px 14px; line-height:1.55; font-size:15px; overflow-wrap:anywhere; color:#d6d6d6; }
+  .pair textarea { min-height:100%; line-height:1.55; font-size:15px; resize:vertical; field-sizing:content; }
+  .pair .draft, .pair textarea { font-family:Moncero,"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; }
+  #review .foot { position:fixed; left:0; right:0; bottom:0; z-index:2; display:flex; gap:10px; justify-content:flex-end; align-items:center; padding:12px max(22px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px)); background:rgba(0,0,0,.9); backdrop-filter:blur(10px); border-top:1px solid var(--line); }
+  #review .foot .count { margin-right:auto; color:var(--mute); font-size:13px; }
+  @media (max-width:760px) { .pair { grid-template-columns:1fr; } #review .bar2, #review .body { padding-left:12px; padding-right:12px; } .field { padding:12px; } .pair textarea { font-size:16px; } .pair .draft { font-size:15px; } #review .foot { padding-left:12px; padding-right:12px; } }
   .tag { display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid var(--line); font-size:11px; color:var(--mute); }
   .tag.auto{color:var(--ok)} .tag.tap{color:var(--warn)} .tag.never{color:var(--bad)}
   .ticker { font-family:ui-monospace,Consolas,monospace; font-size:12.5px; max-height:380px; overflow:auto; display:grid; gap:4px; }
@@ -238,6 +259,7 @@
 </main>
 
 <div class="toast" id="toast"></div>
+<div id="review" hidden><div class="bar2"><h2 id="rvTitle">Review</h2><span class="count" id="rvCount"></span><button class="ghost small" id="rvClose">Close</button></div><div class="body" id="rvBody"></div><div class="foot"><span class="count" id="rvCount2"></span><button class="ghost" id="rvCancel">Cancel</button><button id="rvSave">Approve and publish</button></div></div>
 <aside id="panel"><button class="ghost close" id="panelClose">close</button><div id="panelBody"></div></aside>
 
 <script>
@@ -321,7 +343,7 @@ function cardHtml(r) {
   return `<div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${ago(r.created) === "now" ? "just now" : ago(r.created).match(/^\d/) ? ago(r.created) + " ago" : ago(r.created)}</span>${r.by ? `<span>by ${esc(r.by)}</span>` : ""}${r.task ? `<span>${esc(r.task)}</span>` : ""}</div>
     <div class="what">${esc(r.what)}</div>
     ${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>${linkedText(r)}
-    <div class="answer"><textarea rows="2" placeholder="your answer, a decision, or a file name"></textarea><div class="row">${quick}<span class="hint">Ctrl+Enter</span><button class="ghost small" data-act="later">later</button><button data-act="answer">Answer</button></div></div>`;
+    ${(r.branches && r.branches.length) ? `<div class="answer"><div class="row" style="justify-content:flex-start"><button data-act="review">Review the text side by side</button><span class="hint">${r.branches.length} drafts. You read Zurab\x27s version, correct what you want, and one tap publishes.</span></div></div>` : ""}<div class="answer"><textarea rows="2" placeholder="your answer, a decision, or a file name"></textarea><div class="row">${quick}<span class="hint">Ctrl+Enter</span><button class="ghost small" data-act="later">later</button><button data-act="answer">Answer</button></div></div>`;
 }
 function renderDesk() {
   const open = (snap.requests || []).filter(r => r.status !== "done" && !isWork(r)), done = (snap.requests || []).filter(r => r.status === "done").slice(-10).reverse();
@@ -374,6 +396,44 @@ $("work").addEventListener("click", (e) => {
   }
 });
 const leave = (card) => { if (!card || card.classList.contains("leaving")) return; card.classList.add("leaving"); setTimeout(() => card.remove(), 150); };
+let rv = null;
+async function openReview(id) {
+  const box = $("review"); box.hidden = false; document.body.style.overflow = "hidden";
+  $("rvTitle").textContent = "Loading " + id; $("rvBody").innerHTML = `<div class="muted">Reading the drafts from the branches, a few seconds.</div>`; $("rvCount").textContent = ""; $("rvCount2").textContent = "";
+  try { rv = await api("/review/" + id); } catch (e) { $("rvBody").innerHTML = `<div class="muted">Could not load: ${esc(e.message)}</div>`; return; }
+  $("rvTitle").textContent = rv.what;
+  const groups = rv.groups.filter(g => g.fields.length);
+  let html = ""; let n = 0;
+  for (const g of groups) {
+    const proj = (g.fields[0].label.split(" - ")[0] || g.file).replace(/^content\//, "");
+    html += `<h3>${esc(proj)} <span class="muted" style="letter-spacing:0;text-transform:none;font-weight:400">${esc(g.branch.replace(/^studio\//, ""))}${g.dropped ? ", " + g.dropped + " old lines dropped" : ""}</span></h3>`;
+    for (const f of g.fields) {
+      const k = n++;
+      html += `<div class="field" data-k="${k}"><div class="fl"><b>${esc(f.label.split(" - ").slice(1).join(" - "))}</b>${f.old ? `<span class="muted">was live: ${esc(f.old.slice(0, 80))}${f.old.length > 80 ? "..." : ""}</span>` : `<span class="muted">new</span>`}<span class="tag" hidden>changed</span><button class="ghost small" data-act="reset" hidden>reset</button></div>
+        ${f.en ? `<div class="en"><i>English</i>${esc(f.en)}</div>` : ""}
+        <div class="pair"><div class="col"><span class="who">Zurab wrote</span><div class="draft">${esc(f.draft)}</div></div><div class="col"><span class="who">Your version</span><textarea rows="${f.long ? 6 : 2}">${esc(f.draft)}</textarea></div></div></div>`;
+    }
+  }
+  rv.flat = groups.flatMap(g => g.fields.map(f => ({ branch: g.branch, file: g.file, ...f })));
+  $("rvBody").innerHTML = html || `<div class="muted">Nothing changed on these branches.</div>`;
+  rvCount();
+}
+function rvCount() { const c = [...document.querySelectorAll("#review .field.changed")].length; const t = c ? c + " of " + rv.flat.length + " corrected" : rv.flat.length + " fields, nothing corrected yet"; $("rvCount").textContent = t; $("rvCount2").textContent = t; }
+function closeReview() { $("review").hidden = true; document.body.style.overflow = ""; rv = null; }
+$("rvBody").addEventListener("input", (e) => { const f = e.target.closest(".field"); if (!f) return; const k = +f.dataset.k; const ch = e.target.value !== rv.flat[k].draft; f.classList.toggle("changed", ch); f.querySelector(".tag").hidden = !ch; f.querySelector('[data-act="reset"]').hidden = !ch; rvCount(); });
+$("rvBody").addEventListener("click", (e) => { const b = e.target.closest('[data-act="reset"]'); if (!b) return; const f = b.closest(".field"); const ta = f.querySelector("textarea"); ta.value = rv.flat[+f.dataset.k].draft; ta.dispatchEvent(new Event("input", { bubbles: true })); });
+const rvLeave = () => { if (rv && document.querySelector("#review .field.changed") && !confirm("Close without saving your corrections?")) return; closeReview(); };
+$("rvClose").onclick = rvLeave; $("rvCancel").onclick = rvLeave;
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("review").hidden) rvLeave(); });
+$("rvSave").onclick = async () => {
+  if (!rv) return; const id = rv.id;
+  const corrections = [...document.querySelectorAll("#review .field")].map(f => { const k = +f.dataset.k, v = f.querySelector("textarea").value; return v !== rv.flat[k].draft ? { branch: rv.flat[k].branch, file: rv.flat[k].file, path: rv.flat[k].path, value: v } : null; }).filter(Boolean);
+  const n = corrections.length;
+  if (!confirm(n ? "Publish the Georgian text with your " + n + " correction" + (n === 1 ? "" : "s") + "? It goes live in about three minutes." : "Publish Zurab\x27s text as written? It goes live in about three minutes.")) return;
+  const btn = $("rvSave"); btn.disabled = true; btn.textContent = "publishing";
+  try { const r = await api("/review/" + id, { method: "POST", body: JSON.stringify({ corrections }) }); closeReview(); leave(document.querySelector(`#desk .card[data-id="${id}"]`)); toast("Published. " + r.summary.length + " branches merged, Zurab is reading your corrections."); refresh(); }
+  catch (e) { alert("Could not publish: " + e.message); btn.disabled = false; btn.textContent = "Approve and publish"; }
+};
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
 async function answerRequest(card, text) {
   const id = card.dataset.id, btn = card.querySelector('[data-act="answer"]') || card.querySelector('[data-act="upload"]');
@@ -386,6 +446,7 @@ $("desk").addEventListener("click", (e) => {
   const card = e.target.closest(".card"), ta = card.querySelector("textarea");
   if (b.dataset.act === "later") { card.style.display = "none"; return; }
   if (b.dataset.act === "quick") { answerRequest(card, b.dataset.v); return; }
+  if (b.dataset.act === "review") { openReview(card.dataset.id); return; }
   if (!ta.value.trim()) { ta.focus(); return; }
   answerRequest(card, ta.value.trim());
 });
