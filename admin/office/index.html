@@ -307,7 +307,7 @@ function renderFloor() {
 }
 const isWork = (r) => /\b(file|piece|video|image|loop|reel|render|png|mp4|upload)\b/i.test(r.needs || "") && !/sentence|yes or no/i.test(r.needs || "");
 const dueOf = (r) => { const m = /\d{4}-\d{2}-\d{2}/.exec(r.by || ""); return m ? new Date(m[0] + "T23:59:59+04:00") : null; };
-const dueLabel = (r) => { const d = dueOf(r); if (!d) return r.by ? { text: "by " + r.by, cls: "" } : null; const days = Math.ceil((d - Date.now()) / 864e5); return days < 0 ? { text: "late by " + (-days) + " d", cls: "late" } : days <= 2 ? { text: days === 0 ? "due today" : "due in " + days + " d", cls: "soon" } : { text: "due in " + days + " d", cls: "" }; };
+const dueLabel = (r) => { const d = dueOf(r); if (!d) return r.by ? { text: "by " + r.by, cls: "" } : null; const today = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00"); const days = Math.round((new Date(d.toLocaleDateString("en-CA") + "T00:00:00") - today) / 864e5); return days < 0 ? { text: "late by " + (-days) + " d", cls: "late" } : days <= 2 ? { text: days === 0 ? "due today" : "due in " + days + " d", cls: "soon" } : { text: "due in " + days + " d", cls: "" }; };
 const linkedText = (r) => { if (!r.task) return ""; const t = (snap.tasks || []).find((x) => x.id === r.task); if (!t) return ""; const notes = (t.notes || []).map((n) => n.note).join("\n\n"); return notes ? `<details class="text"><summary>Show the text from ${esc(r.task)} (${esc(t.title).slice(0, 60)})</summary><pre>${esc(notes)}</pre></details>` : ""; };
 const needsYesNo = (r) => /yes or no|yes\/no/i.test(r.needs || "") || /\byes or no\b/i.test(r.what || "");
 function cardHtml(r) {
