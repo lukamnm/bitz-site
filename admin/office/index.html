@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>bitz studio - office</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
 <style>
   :root { --bg:#111214; --panel:#191b1f; --panel2:#202329; --line:#2b2f36; --fg:#ececec; --mute:#8d939e; --ok:#3ddc84; --warn:#f3b23a; --bad:#ff5d5d; --accent:#ffffff; --blue:#5aa9ff; }
   * { box-sizing:border-box; }
@@ -30,34 +31,53 @@
   #gate { text-align:center; padding:60px 20px; }
   #gate p { color:var(--mute); max-width:46ch; margin:10px auto 20px; }
 
-  /* the floor */
-  .floor { position:relative; container-type:inline-size; aspect-ratio:2/1; background:
-     radial-gradient(ellipse at 50% 0%, #23262c 0%, #16181c 60%), repeating-linear-gradient(90deg, transparent 0 9.9cqw, rgba(255,255,255,.025) 9.9cqw 10cqw); border-radius:12px; overflow:hidden; }
-  .floor .rug { position:absolute; left:34%; top:8%; width:32%; height:30%; border-radius:50%; background:radial-gradient(circle, rgba(90,169,255,.08), transparent 70%); }
-  .desk { position:absolute; width:11cqw; transform:translate(-50%,-50%); text-align:center; cursor:pointer; }
-  .desk .table { height:3.6cqw; border-radius:.6cqw; background:linear-gradient(#3a3f48,#2d3139); border:1px solid #474d58; box-shadow:0 .6cqw 1.2cqw rgba(0,0,0,.4); position:relative; }
-  .desk .table:before { content:""; position:absolute; left:35%; right:35%; top:.5cqw; height:1cqw; background:#9fb3c8; border-radius:.15cqw; opacity:.55; }
-  .desk .face { width:5.2cqw; height:5.2cqw; border-radius:50%; margin:-2.4cqw auto 0; position:relative; background:#2a2d33 center/cover no-repeat; border:.28cqw solid #555b66; box-shadow:0 .3cqw .8cqw rgba(0,0,0,.5); transition:transform .3s; }
-  .desk.active .face { border-color:var(--ok); animation:bob 1.1s ease-in-out infinite; }
-  .desk.waiting .face { border-color:var(--warn); }
-  .desk.blocked .face { border-color:var(--bad); }
-  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-.25cqw)} }
-  .face { overflow:hidden; display:flex; align-items:center; justify-content:center; }
-  .face img { width:100%; height:100%; object-fit:cover; position:absolute; inset:0; }
-  .face i { font-style:normal; font-weight:700; color:#aab0ba; font-size:1.8cqw; }
-  .seatlist .face i, #panel .face i { font-size:16px; }
-  .desk .name { font-size:1.15cqw; font-weight:600; margin-top:.3cqw; }
-  .desk .role { font-size:.9cqw; color:var(--mute); }
-  .desk .bubble { position:absolute; left:50%; bottom:calc(100% + .3cqw); transform:translateX(-50%); width:16cqw; font-size:.95cqw; line-height:1.3; background:#f4f4f4; color:#111; border-radius:.8cqw; padding:.5cqw .7cqw; opacity:0; transition:opacity .3s; pointer-events:none; text-align:left; }
-  .desk .bubble:after { content:""; position:absolute; left:50%; top:100%; margin-left:-.4cqw; border:.4cqw solid transparent; border-top-color:#f4f4f4; }
-  .desk.active .bubble, .desk:hover .bubble { opacity:1; }
-  .desk .flag { position:absolute; right:-.4cqw; top:-.2cqw; width:1.6cqw; height:1.6cqw; border-radius:50%; background:var(--warn); color:#111; font-size:1cqw; font-weight:700; line-height:1.6cqw; display:none; }
-  .desk.waiting .flag { display:block; }
-  .floor .sign { position:absolute; left:2%; bottom:3%; font-size:1cqw; color:var(--mute); }
-  .floor.closed { filter:grayscale(.8) brightness(.7); }
-  .floor .closedtag { position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:2cqw; font-weight:700; background:rgba(0,0,0,.35); }
-  .floor.closed .closedtag { display:flex; }
+  /* the floor: a pixel office, top view, beige floor and a wall with windows */
+  .floor { position:relative; container-type:inline-size; aspect-ratio:16/10; border-radius:12px; overflow:hidden; image-rendering:pixelated; font-family:"Silkscreen",ui-monospace,monospace;
+     background:#e9dcc3; background-image:linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px); background-size:4cqw 4cqw; box-shadow:inset 0 0 0 .6cqw #6b5a46; }
+  .floor .wall { position:absolute; left:0; right:0; top:0; height:11%; background:#cfc3ad; border-bottom:.9cqw solid #8a7458; }
+  .floor .wall:after { content:""; position:absolute; left:0; right:0; bottom:-.9cqw; height:.3cqw; background:rgba(0,0,0,.18); }
+  .floor .win { position:absolute; top:2.2cqw; width:6cqw; height:3.6cqw; background:#9fd4ea; border:.45cqw solid #fff; box-shadow:0 0 0 .3cqw #a89880; }
+  .floor .win:before, .floor .win:after { content:""; position:absolute; background:#fff; } .floor .win:before { left:50%; top:0; bottom:0; width:.35cqw; margin-left:-.17cqw; } .floor .win:after { top:50%; left:0; right:0; height:.35cqw; margin-top:-.17cqw; }
+  .floor .board { position:absolute; left:3%; top:16%; width:14cqw; height:7cqw; background:#f7f3ea; border:.4cqw solid #7a6a55; box-shadow:.3cqw .3cqw 0 rgba(0,0,0,.15); }
+  .floor .board i { position:absolute; width:2cqw; height:2cqw; } .floor .board i:nth-child(1){left:1cqw;top:1cqw;background:#ffd166} .floor .board i:nth-child(2){left:3.6cqw;top:1.4cqw;background:#8fd3ff} .floor .board i:nth-child(3){left:6.4cqw;top:.8cqw;background:#ff9e9e} .floor .board i:nth-child(4){left:1.6cqw;top:3.9cqw;background:#b9f6ca}
+  .floor .board b { position:absolute; right:.8cqw; bottom:.5cqw; font-size:1.1cqw; color:#7a6a55; font-weight:400; }
+  .floor .poster { position:absolute; right:3%; top:16%; width:9cqw; height:5cqw; background:#1d1f24; color:#fff; font-size:1.2cqw; line-height:1.2; padding:.7cqw; box-shadow:.3cqw .3cqw 0 rgba(0,0,0,.15); }
+  .floor .poster small { display:block; color:#9aa3b2; font-size:.8cqw; }
+  .floor .plant { position:absolute; width:3cqw; height:3.6cqw; }
+  .floor .plant:before { content:""; position:absolute; left:.6cqw; bottom:0; width:1.8cqw; height:1.4cqw; background:#b5651d; border-radius:.2cqw; }
+  .floor .plant:after { content:""; position:absolute; left:0; top:0; width:3cqw; height:2.6cqw; background:#3f9b4f; border-radius:50% 50% 40% 40%; box-shadow:inset -.5cqw -.5cqw 0 #2f7a3c; }
+  .floor .rug { position:absolute; left:36%; top:22%; width:28%; height:16%; background:#c9b79a; border:.4cqw solid #b3a083; opacity:.6; }
+  .floor .sofa { position:absolute; left:3%; top:31%; width:11cqw; height:4.2cqw; background:#d98b4a; border:.4cqw solid #a9652f; border-radius:.6cqw; box-shadow:inset 0 .9cqw 0 #e8a46a; }
+  .floor .coffee { position:absolute; right:4%; top:30%; width:3cqw; height:4cqw; background:#3b3f47; border-radius:.3cqw; }
+  .floor .coffee:after { content:""; position:absolute; left:.7cqw; top:1cqw; width:1.6cqw; height:.9cqw; background:#52d273; }
+  .floor .sign { position:absolute; left:50%; bottom:2%; transform:translateX(-50%); font-size:1cqw; color:#8a7458; }
+  .floor .closedtag { position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:2.2cqw; font-weight:700; color:#fff; background:rgba(20,22,26,.55); }
+  .floor.closed .closedtag { display:flex; } .floor.closed .desk { filter:grayscale(1) brightness(.75); }
 
+  .desk { position:absolute; width:10cqw; transform:translate(-50%,-100%); text-align:center; cursor:pointer; }
+  .desk .sprite { position:relative; width:6.4cqw; height:6.4cqw; margin:0 auto -2cqw; z-index:2; }
+  .desk .sprite img { width:100%; height:100%; image-rendering:pixelated; display:block; }
+  .desk .sprite i { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-style:normal; font-weight:700; font-size:2cqw; color:#6b5a46; }
+  .desk .sprite img + i { display:none; }
+  .desk .ring { position:absolute; left:50%; top:62%; width:8cqw; height:4cqw; transform:translate(-50%,-50%); border-radius:50%; border:.35cqw solid transparent; z-index:1; }
+  .desk.active .ring { border-color:#52d273; box-shadow:0 0 1.2cqw #52d273; animation:ring 1.4s infinite; }
+  .desk.waiting .ring { border-color:#f3b23a; box-shadow:0 0 1cqw #f3b23a; }
+  .desk.blocked .ring { border-color:#ff5d5d; }
+  @keyframes ring { 0%,100%{opacity:.9} 50%{opacity:.4} }
+  .desk.active .sprite { animation:bob .9s steps(2) infinite; }
+  @keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-.35cqw)} }
+  .desk .table { position:relative; height:3.2cqw; background:#b98650; border:.35cqw solid #7f5a33; border-radius:.3cqw; box-shadow:inset 0 .7cqw 0 #d19b5f, .3cqw .4cqw 0 rgba(0,0,0,.18); z-index:3; }
+  .desk .table:before { content:""; position:absolute; left:50%; top:-.9cqw; width:2.6cqw; height:1.7cqw; margin-left:-1.3cqw; background:#2b2f36; border-radius:.2cqw; box-shadow:inset 0 0 0 .25cqw #52596a; }
+  .desk.active .table:before { box-shadow:inset 0 0 0 .25cqw #52596a, inset 0 0 0 .5cqw #5aa9ff; }
+  .desk .table:after { content:""; position:absolute; right:.6cqw; top:.6cqw; width:1.1cqw; height:.9cqw; background:#f3f3f3; }
+  .desk .name { position:absolute; left:50%; top:-1.4cqw; transform:translate(-50%,-100%); background:#2b2f36; color:#fff; font-size:1.05cqw; padding:.25cqw .8cqw; border-radius:1cqw; white-space:nowrap; z-index:4; }
+  .desk.active .name { background:#f0912c; } .desk.waiting .name { background:#2b2f36; box-shadow:0 0 0 .25cqw #f3b23a; }
+  .desk .role { font-size:.8cqw; color:#6b5a46; margin-top:.3cqw; font-family:-apple-system,"Segoe UI",sans-serif; }
+  .desk .bubble { position:absolute; left:50%; bottom:calc(100% + 2cqw); transform:translateX(-50%); width:17cqw; font-family:-apple-system,"Segoe UI",sans-serif; font-size:.95cqw; line-height:1.3; background:#fff; color:#111; border-radius:.6cqw; padding:.5cqw .7cqw; opacity:0; transition:opacity .3s; pointer-events:none; text-align:left; box-shadow:.2cqw .3cqw 0 rgba(0,0,0,.15); z-index:6; }
+  .desk .bubble:after { content:""; position:absolute; left:50%; top:100%; margin-left:-.4cqw; border:.4cqw solid transparent; border-top-color:#fff; }
+  .desk.active .bubble, .desk:hover .bubble { opacity:1; }
+  .desk .flag { position:absolute; right:.4cqw; top:0; width:1.7cqw; height:1.7cqw; border-radius:50%; background:#f3b23a; color:#111; font-size:1.1cqw; font-weight:700; line-height:1.7cqw; display:none; z-index:5; }
+  .desk.waiting .flag { display:block; }
   /* lists */
   .cards { display:grid; gap:10px; }
   .card { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
@@ -114,7 +134,14 @@
 <main id="app" hidden>
   <section>
     <h2>The floor <span class="muted" id="runText"></span></h2>
-    <div class="floor" id="floor"><div class="rug"></div><div class="sign">bitz studio, Tbilisi, 10:00-21:00</div><div class="closedtag">Studio closed, the laptop is off</div></div>
+    <div class="floor" id="floor">
+      <div class="wall"><div class="win" style="left:6%"></div><div class="win" style="left:22%"></div><div class="win" style="left:38%"></div><div class="win" style="left:56%"></div><div class="win" style="left:72%"></div><div class="win" style="left:88%"></div></div>
+      <div class="board"><i></i><i></i><i></i><i></i><b>bitz</b></div>
+      <div class="poster">SHIP IT<small>everyday</small></div>
+      <div class="plant" style="left:19%;top:14%"></div><div class="plant" style="right:14%;top:14%"></div><div class="plant" style="left:1.5%;bottom:3%"></div><div class="plant" style="right:1.5%;bottom:3%"></div>
+      <div class="rug"></div><div class="sofa"></div><div class="coffee"></div>
+      <div class="sign">bitz studio, Tbilisi, 10:00-21:00</div><div class="closedtag">Studio closed, the laptop is off</div>
+    </div>
     <div class="seatlist" id="seatlist"></div>
   </section>
 
@@ -155,11 +182,11 @@
 <script>
 const API = "https://agents.bitz.ge/office";
 const SEATS = [
-  ["gocha","Gocha","Manager",50,18],
-  ["strategist","Nino","Brand Strategist",12,50],["creative","Mariam","Creative Director",27,50],["bizdev","Dato","Business Developer",42,50],
-  ["portfolio","Sandro","Portfolio Director",58,50],["seo","Tamar","SEO Lead",73,50],["georgian","Zurab","Georgian Editor",88,50],
-  ["developer","Ana","Developer",12,84],["uiux","Giorgi","Visual Reviewer",27,84],["analytics","Keti","Analytics",42,84],
-  ["maintenance","Levan","Maintenance",58,84],["image","Salome","Image Drafts",73,84],["posting","Nika","Posting",88,84]
+  ["gocha","Gocha","Manager",50,38],
+  ["strategist","Nino","Brand Strategist",12,66],["creative","Mariam","Creative Director",27,66],["bizdev","Dato","Business Developer",42,66],
+  ["portfolio","Sandro","Portfolio Director",58,66],["seo","Tamar","SEO Lead",73,66],["georgian","Zurab","Georgian Editor",88,66],
+  ["developer","Ana","Developer",12,93],["uiux","Giorgi","Visual Reviewer",27,93],["analytics","Keti","Analytics",42,93],
+  ["maintenance","Levan","Maintenance",58,93],["image","Salome","Image Drafts",73,93],["posting","Nika","Posting",88,93]
 ];
 const NAME = Object.fromEntries(SEATS.map(s=>[s[0],s[1]])); NAME.luka = "Luka";
 const $ = (id) => document.getElementById(id);
@@ -199,7 +226,7 @@ function buildFloor() {
   const f = $("floor"), list = $("seatlist");
   for (const [id, name, role, x, y] of SEATS) {
     const d = document.createElement("div"); d.className = "desk"; d.id = "desk-" + id; d.style.left = x + "%"; d.style.top = y + "%";
-    d.innerHTML = `<div class="bubble"></div><div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i><span class="flag">!</span></div><div class="table"></div><div class="name">${name}</div><div class="role">${role}</div>`;
+    d.innerHTML = `<div class="bubble"></div><div class="name">${name}</div><div class="ring"></div><div class="sprite"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i><span class="flag">!</span></div><div class="table"></div><div class="role">${role}</div>`;
     d.onclick = () => openPanel(id); f.appendChild(d);
     const r = document.createElement("div"); r.className = "row"; r.id = "row-" + id;
     r.innerHTML = `<div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i></div><div><b>${name}</b> <span class="muted">${role}</span><div class="t"></div></div>`;
@@ -210,7 +237,7 @@ function seatState(id) {
   const a = (snap.agents || {})[id] || {}, l = ((snap.live || {}).seats || {})[id] || {};
   const waiting = (snap.requests || []).some(r => r.status !== "done" && r.seat === id);
   const cls = l.active ? "active" : waiting ? "waiting" : a.status === "blocked" ? "blocked" : "";
-  const text = l.active ? l.text : (a.note || a.status || "idle");
+  const text = l.active ? l.text : (a.text || a.note || a.status || "idle");
   return { cls, text, a, l, waiting };
 }
 function renderFloor() {
@@ -276,7 +303,7 @@ function openPanel(id) {
   const tasks = (snap.tasks || []).filter(t => t.owner === id && t.status !== "done");
   const events = ((snap.live || {}).events || []).filter(e => e.seat === id).slice(-15).reverse();
   const log = (snap.log || []).filter(e => e.seat === id).slice(-10).reverse();
-  $("panelBody").innerHTML = `<div class="head"><div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i></div><div><h3>${name}</h3><div class="sub">${role} - ${esc(s.a.status || "idle")}${s.a.note ? ": " + esc(s.a.note) : ""}</div></div></div>
+  $("panelBody").innerHTML = `<div class="head"><div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i></div><div><h3>${name}</h3><div class="sub">${role} - ${esc(s.a.status || "idle")}${(s.a.text || s.a.note) ? ": " + esc(s.a.text || s.a.note) : ""}</div></div></div>
     <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">Open tasks</h2>${tasks.map(t => `<div class="task">${esc(t.title)}<div class="m"><span class="tag ${t.gate}">${t.gate}</span><span>${t.id}</span><span>${t.status}</span></div></div>`).join("") || "<div class='muted'>none</div>"}
     <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px">Right now</h2><div class="ticker">${events.map(e => `<div class="${e.kind === "says" ? "says" : ""}"><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.text)}</span></div>`).join("") || "<div class='muted'>quiet</div>"}</div>
     <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px">On the board</h2><div class="ticker">${log.map(e => `<div><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.msg)}</span></div>`).join("") || "<div class='muted'>nothing yet</div>"}</div>`;
@@ -301,6 +328,13 @@ async function refresh() {
 }
 function tick() { $("clock").textContent = "Tbilisi " + new Date().toLocaleTimeString("en-GB", { timeZone: "Asia/Tbilisi", hour: "2-digit", minute: "2-digit" }); }
 function boot() {
+  if (location.hash === "#layout") { // layout preview without a feed: fake states, nothing fetched
+    $("gate").hidden = true; $("app").hidden = false; token = "";
+    snap = { open: true, busy: false, agents: { strategist: { status: "waiting", text: "asked Luka the best-client question" }, seo: { status: "idle", text: "scoreboard built" } },
+      live: { seats: { gocha: { active: true, text: "reads the board and assigns the 15:00 heartbeat" }, developer: { active: true, text: "edits project.json for BRACE" } }, events: [] },
+      requests: [{ id: "R-0001", seat: "strategist", status: "open", what: "Think of your best client so far", needs: "a sentence", created: new Date().toISOString() }], tasks: [], calendar: [], pipeline: [], log: [], jobs: [] };
+    render(); return;
+  }
   $("gate").hidden = !!token; $("app").hidden = !token; $("who").textContent = token ? "signed in" : "";
   if (token) refresh();
 }
