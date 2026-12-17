@@ -145,6 +145,8 @@
   #review h3 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:14px 0 0; font-weight:700; }
   .field { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:14px 16px; display:grid; gap:10px; }
   .field.changed { border-color:var(--warn); }
+  .field .wc { font-size:12px; }
+  .removed { background:#140b0b; border:1px solid #3a1a1a; border-radius:14px; padding:12px 14px; font-size:13.5px; line-height:1.5; color:#e0c4c4; } .removed b { color:#ff8a8a; font-weight:700; margin-right:6px; } .removed .sample { margin-top:8px; color:#9a7c7c; font-size:13px; text-decoration:line-through; overflow-wrap:anywhere; }
   .field .fl { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:13px; }
   .field .fl b { font-weight:700; } .field .fl .tag { margin-left:auto; }
   .field .en { color:var(--mute); font-size:13px; max-width:80ch; overflow-wrap:anywhere; line-height:1.5; }
@@ -418,10 +420,11 @@ async function openReview(id) {
   let html = `<details class="job rvnote"><summary>What ${esc(who)} says about this set</summary><div class="body"><p>${esc(rv.what || "")}</p>${req.needs ? `<b>Needs</b><p>${esc(req.needs)}</p>` : ""}</div></details>`; let n = 0;
   for (const g of groups) {
     const proj = (g.fields[0].label.split(" - ")[0] || g.file).replace(/^content\//, "");
-    html += `<h3>${esc(proj)} <span class="muted" style="letter-spacing:0;text-transform:none;font-weight:400">${esc(g.branch.replace(/^studio\//, ""))}${g.dropped ? ", " + g.dropped + " old lines dropped" : ""}</span></h3>`;
+    html += `<h3>${esc(proj)} <span class="muted" style="letter-spacing:0;text-transform:none;font-weight:400">${esc(g.branch.replace(/^studio\//, ""))}</span></h3>`;
+    if (g.removed) html += `<div class="removed"><b>Removed on this branch</b> ${g.removed.sections ? "the old Georgian text from the WordPress site, " : ""}${g.removed.words} words in ${g.removed.lines} line${g.removed.lines === 1 ? "" : "s"}. The Georgian page will show only the fields below, like the English one.${g.removed.sample ? `<div class="sample">${esc(g.removed.sample)}${g.removed.sample.length >= 160 ? "..." : ""}</div>` : ""}</div>`;
     for (const f of g.fields) {
       const k = n++;
-      html += `<div class="field" data-k="${k}"><div class="fl"><b>${esc(f.label.split(" - ").slice(1).join(" - "))}</b>${f.old ? `<span class="muted">was live: ${esc(f.old.slice(0, 80))}${f.old.length > 80 ? "..." : ""}</span>` : `<span class="muted">new</span>`}<span class="tag" hidden>changed</span><button class="ghost small" data-act="reset" hidden>reset</button></div>
+      html += `<div class="field" data-k="${k}"><div class="fl"><b>${esc(f.label.split(" - ").slice(1).join(" - "))}</b><span class="muted wc">${wc(f.en)} words in English, ${wc(f.draft)} in Georgian</span>${f.old ? `<span class="muted">was live: ${esc(f.old.slice(0, 80))}${f.old.length > 80 ? "..." : ""}</span>` : `<span class="muted">new</span>`}<span class="tag" hidden>changed</span><button class="ghost small" data-act="reset" hidden>reset</button></div>
         ${f.en ? `<div class="en"><i>English</i>${esc(f.en)}</div>` : ""}
         <div class="pair"><div class="col"><span class="who">Zurab wrote</span><div class="draft">${esc(f.draft)}</div></div><div class="col"><span class="who">Your version</span><textarea rows="${f.long ? 6 : 2}">${esc(f.draft)}</textarea></div></div></div>`;
     }
@@ -512,6 +515,7 @@ function jobHtml(id) {
   const j = ((snap.seats || []).find(x => x.seat === id)) || {}; if (!j.job) return "";
   return `<details class="job"${jobOpen[id] ? " open" : ""}><summary>What ${esc(NAME[id])} does</summary><div class="body"><p>${esc(j.job)}</p>${j.alone ? `<b>On their own</b><p>${esc(j.alone)}</p>` : ""}${j.tap ? `<b>With your tap</b><p>${esc(j.tap)}</p>` : ""}</div></details>`;
 }
+const wc = (t) => String(t || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length;
 function libraryHtml(id) {
   const lib = ((snap.library || {})[id]) || {}; const notes = (lib.notes || "").split("\n").filter((l, i) => !(i === 0 && l.startsWith("#"))).join("\n").replace(/^\s*(Rules and knowledge[^\n]*\n)?/, "").trim();
   const src = (lib.sources || "").split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2));
