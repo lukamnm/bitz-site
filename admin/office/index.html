@@ -505,9 +505,10 @@ function renderSide() {
   const p = snap.pipeline || [], count = {}; for (const x of p) count[x.stage] = (count[x.stage] || 0) + 1;
   $("pipeline").innerHTML = p.length ? `<div class="muted" style="margin-bottom:8px">${Object.entries(count).map(([k,v]) => k + " " + v).join(", ")}</div>` + p.slice(-20).reverse().map(x => `<div class="task">${esc(x.company || x.name || x.id)}<div class="m"><span class="tag">${esc(x.stage)}</span><span>${esc((x.updated || x.created || "").slice(0,10))}</span></div></div>`).join("") : `<div class="muted">pipeline is empty, waiting for the client profile</div>`;
 }
+const jobOpen = {};
 function jobHtml(id) {
   const j = ((snap.seats || []).find(x => x.seat === id)) || {}; if (!j.job) return "";
-  return `<details class="job"><summary>What ${esc(NAME[id])} does</summary><div class="body"><p>${esc(j.job)}</p>${j.alone ? `<b>On their own</b><p>${esc(j.alone)}</p>` : ""}${j.tap ? `<b>With your tap</b><p>${esc(j.tap)}</p>` : ""}</div></details>`;
+  return `<details class="job"${jobOpen[id] ? " open" : ""}><summary>What ${esc(NAME[id])} does</summary><div class="body"><p>${esc(j.job)}</p>${j.alone ? `<b>On their own</b><p>${esc(j.alone)}</p>` : ""}${j.tap ? `<b>With your tap</b><p>${esc(j.tap)}</p>` : ""}</div></details>`;
 }
 function libraryHtml(id) {
   const lib = ((snap.library || {})[id]) || {}; const notes = (lib.notes || "").split("\n").filter((l, i) => !(i === 0 && l.startsWith("#"))).join("\n").replace(/^\s*(Rules and knowledge[^\n]*\n)?/, "").trim();
@@ -529,6 +530,7 @@ function openPanel(id) {
     ${libraryHtml(id)}`;
   $("teachWho").textContent = name; $("panel").classList.add("open");
 }
+$("panelBody").addEventListener("toggle", (e) => { if (e.target.classList.contains("job") && selected) jobOpen[selected] = e.target.open; }, true);
 $("panelClose").onclick = () => { $("panel").classList.remove("open"); selected = null; };
 $("teachFile").addEventListener("change", () => { const f = $("teachFile").files[0]; $("teachPicked").textContent = f ? f.name + " (" + Math.round(f.size / 1024) + " KB)" : ""; });
 $("teachText").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("teachSend").click(); });
