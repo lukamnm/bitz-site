@@ -7,30 +7,38 @@
 <title>bitz studio - office</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&display=swap">
 <style>
-  :root { --bg:#111214; --panel:#191b1f; --panel2:#202329; --line:#2b2f36; --fg:#ececec; --mute:#8d939e; --ok:#3ddc84; --warn:#f3b23a; --bad:#ff5d5d; --accent:#ffffff; --blue:#5aa9ff; }
+  @font-face{font-family:Moncero;src:url(../../assets/fonts/Moncero-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:Moncero;src:url(../../assets/fonts/Moncero-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+  @font-face{font-family:Moncero;src:url(../../assets/fonts/Moncero-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+  :root { --bg:#000; --panel:#0e0e0e; --panel2:#171717; --line:#262626; --fg:#fff; --mute:#8a8a8a; --ok:#3ddc84; --warn:#f3b23a; --bad:#ff5d5d; --accent:#fff; --blue:#5aa9ff; --r:20px; }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
-  html,body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system,"Segoe UI",Inter,Roboto,sans-serif; }
+  html,body { margin:0; background:var(--bg); color:var(--fg); font:15px/1.5 Moncero,Inter,system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased; }
   a { color:inherit; }
   button, textarea, input { font:inherit; color:inherit; }
-  button { background:var(--accent); color:#111; border:0; border-radius:8px; padding:8px 14px; font-weight:600; cursor:pointer; }
-  button.ghost { background:transparent; color:var(--fg); border:1px solid var(--line); }
-  button:disabled { opacity:.5; cursor:default; }
-  textarea, input { width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:10px; resize:vertical; }
-  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:14px; padding:10px 18px; background:rgba(17,18,20,.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  header h1 { font-size:15px; margin:0; letter-spacing:.02em; }
-  .pill { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:var(--panel2); color:var(--mute); font-size:12px; }
-  .dot { width:8px; height:8px; border-radius:50%; background:var(--mute); }
+  button { background:var(--accent); color:#000; border:0; border-radius:999px; padding:10px 18px; font-weight:700; cursor:pointer; transition:transform .15s, opacity .15s; }
+  button:hover { transform:translateY(-1px); } button:active { transform:none; }
+  button.ghost { background:transparent; color:var(--fg); border:1px solid var(--line); font-weight:400; }
+  button.small { padding:6px 12px; font-size:13px; }
+  button:disabled { opacity:.45; cursor:default; transform:none; }
+  textarea, input { width:100%; background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; resize:vertical; outline:none; transition:border-color .15s; }
+  textarea:focus, input:focus { border-color:#555; }
+  header { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; padding:14px 22px; background:rgba(0,0,0,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 6px 0 0; font-weight:900; letter-spacing:-.01em; }
+  .pill { display:inline-flex; align-items:center; gap:7px; padding:5px 12px; border-radius:999px; border:1px solid var(--line); color:var(--mute); font-size:13px; text-decoration:none; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#444; }
   .dot.ok { background:var(--ok); box-shadow:0 0 0 0 rgba(61,220,132,.6); animation:pulse 1.6s infinite; }
   .dot.warn { background:var(--warn); } .dot.bad { background:var(--bad); }
   @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)} 70%{box-shadow:0 0 0 8px rgba(61,220,132,0)} 100%{box-shadow:0 0 0 0 rgba(61,220,132,0)} }
-  main { padding:16px 18px 60px; display:grid; gap:16px; grid-template-columns:minmax(0,1fr); max-width:1500px; margin:0 auto; }
-  section { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:14px 16px; min-width:0; }
-  section h2 { margin:0 0 10px; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); display:flex; justify-content:space-between; align-items:center; }
-  .two { display:grid; gap:16px; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); }
-  #gate { text-align:center; padding:60px 20px; }
-  #gate p { color:var(--mute); max-width:46ch; margin:10px auto 20px; }
-
+  main { padding:18px 22px 80px; display:grid; gap:18px; grid-template-columns:minmax(0,1fr); max-width:1480px; margin:0 auto; }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:18px 20px; min-width:0; }
+  section h2 { margin:0 0 14px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); font-weight:700; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .two { display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); }
+  #gate { text-align:center; padding:80px 20px; }
+  #gate h2 { font-size:28px; font-weight:900; margin:0; }
+  #gate p { color:var(--mute); max-width:46ch; margin:12px auto 24px; }
+  .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); background:#fff; color:#000; padding:10px 18px; border-radius:999px; font-weight:700; opacity:0; transition:all .25s; z-index:20; pointer-events:none; }
+  .toast.show { opacity:1; transform:translate(-50%,0); }
   /* the floor: a pixel office, top view, beige floor and a wall with windows */
   .floor { position:relative; container-type:inline-size; aspect-ratio:16/10; border-radius:12px; overflow:hidden; image-rendering:pixelated; font-family:"Silkscreen",ui-monospace,monospace;
      background:#e9dcc3; background-image:linear-gradient(rgba(0,0,0,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.035) 1px, transparent 1px); background-size:4cqw 4cqw; box-shadow:inset 0 0 0 .6cqw #6b5a46; }
@@ -79,39 +87,49 @@
   .desk .flag { position:absolute; right:.4cqw; top:0; width:1.7cqw; height:1.7cqw; border-radius:50%; background:#f3b23a; color:#111; font-size:1.1cqw; font-weight:700; line-height:1.7cqw; display:none; z-index:5; }
   .desk.waiting .flag { display:block; }
   /* lists */
-  .cards { display:grid; gap:10px; }
-  .card { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .cards { display:grid; gap:12px; }
+  .card { background:var(--panel2); border:1px solid var(--line); border-radius:16px; padding:14px 16px; }
   .card.old { border-color:var(--warn); }
-  .card .meta { color:var(--mute); font-size:12px; display:flex; gap:10px; flex-wrap:wrap; margin-bottom:6px; }
-  .card .what { white-space:pre-wrap; }
-  .card .needs { margin-top:6px; font-size:13px; color:var(--mute); }
-  .card .answer { margin-top:8px; display:grid; gap:6px; }
-  .card .answer .row { display:flex; gap:8px; justify-content:flex-end; }
-  .tag { display:inline-block; padding:1px 7px; border-radius:6px; background:#2a2e36; font-size:11px; color:var(--mute); }
+  .card .meta { color:var(--mute); font-size:12px; display:flex; gap:12px; flex-wrap:wrap; margin-bottom:8px; align-items:center; }
+  .card .meta b { color:var(--fg); font-size:13px; }
+  .card .what { white-space:pre-wrap; font-size:15px; line-height:1.5; }
+  .card .needs { margin-top:8px; font-size:13px; color:var(--mute); }
+  .card .answer { margin-top:12px; display:grid; gap:8px; }
+  .card .answer .row { display:flex; gap:8px; justify-content:flex-end; align-items:center; flex-wrap:wrap; }
+  .card .answer .quick { margin-right:auto; display:flex; gap:6px; }
+  .card .hint { font-size:12px; color:var(--mute); }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid var(--line); font-size:11px; color:var(--mute); }
   .tag.auto{color:var(--ok)} .tag.tap{color:var(--warn)} .tag.never{color:var(--bad)}
-  .ticker { font-family:ui-monospace,Consolas,monospace; font-size:12px; max-height:360px; overflow:auto; display:grid; gap:3px; }
-  .ticker div { display:grid; grid-template-columns:52px 86px 1fr; gap:8px; color:var(--mute); }
-  .ticker div b { color:var(--fg); font-weight:600; }
-  .ticker div.says span { color:#cfd3da; }
-  .cols { display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
-  .col h3 { font-size:12px; margin:0 0 6px; color:var(--mute); font-weight:600; }
-  .task { background:var(--panel2); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; margin-bottom:6px; }
-  .task .m { color:var(--mute); font-size:11px; margin-top:3px; display:flex; gap:8px; flex-wrap:wrap; }
-  .jobs .card.running { border-color:var(--blue); }
-  .reply { white-space:pre-wrap; margin-top:8px; padding-top:8px; border-top:1px dashed var(--line); }
+  .ticker { font-family:ui-monospace,Consolas,monospace; font-size:12.5px; max-height:380px; overflow:auto; display:grid; gap:4px; }
+  .ticker div { display:grid; grid-template-columns:48px 80px 1fr; gap:10px; color:var(--mute); }
+  .ticker div b { color:var(--fg); font-weight:700; }
+  .ticker div.says span { color:#d6d6d6; }
+  .cols { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .col h3 { font-size:12px; margin:0 0 8px; color:var(--mute); font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .task { background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px 12px; font-size:13.5px; margin-bottom:8px; line-height:1.4; }
+  .task .m { color:var(--mute); font-size:11px; margin-top:5px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .jobs .card.running, .jobs .card.waiting, .jobs .card.queued { border-color:var(--blue); }
+  .jobs .card.running .meta:after { content:"Gocha is thinking"; color:var(--blue); animation:blink 1.2s infinite; }
+  .jobs .card.waiting .meta:after { content:"waiting for Gocha to finish the current run"; color:var(--blue); }
+  @keyframes blink { 50%{opacity:.4} }
+  .reply { white-space:pre-wrap; margin-top:10px; padding-top:10px; border-top:1px dashed var(--line); line-height:1.55; }
   .seatlist { display:none; }
-  .seatlist .row { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); }
-  .seatlist .face { width:36px; height:36px; border-radius:50%; background:#2a2d33; border:2px solid #555b66; flex:none; position:relative; }
+  .seatlist .row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line); }
+  .seatlist .face { width:44px; height:44px; border-radius:50%; background:#1a1a1a; border:2px solid #333; flex:none; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .seatlist .face img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
   .seatlist .row.active .face { border-color:var(--ok) } .seatlist .row.waiting .face { border-color:var(--warn) }
   .seatlist .t { font-size:12px; color:var(--mute); }
-  #panel { position:fixed; right:0; top:0; bottom:0; width:min(440px,100%); background:var(--panel); border-left:1px solid var(--line); padding:18px; overflow:auto; transform:translateX(100%); transition:transform .25s; z-index:10; }
+  #panel { position:fixed; right:0; top:0; bottom:0; width:min(460px,100%); background:var(--panel); border-left:1px solid var(--line); padding:22px; overflow:auto; transform:translateX(100%); transition:transform .25s; z-index:10; }
   #panel.open { transform:none; }
-  #panel .head { display:flex; gap:12px; align-items:center; margin-bottom:12px; }
-  #panel .head .face { width:64px; height:64px; border-radius:50%; background:#2a2d33; border:3px solid #555b66; position:relative; }
-  #panel h3 { margin:0; } #panel .sub { color:var(--mute); font-size:12px; }
-  #panel .close { position:absolute; right:14px; top:14px; }
+  #panel .head { display:flex; gap:14px; align-items:center; margin-bottom:16px; }
+  #panel .head .face { width:72px; height:72px; border-radius:50%; background:#1a1a1a; border:3px solid #333; position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  #panel .head .face img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
+  #panel h3 { margin:0; font-size:20px; font-weight:900; } #panel .sub { color:var(--mute); font-size:13px; }
+  #panel .close { position:absolute; right:16px; top:16px; }
+  #panel h4 { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:18px 0 8px; }
   .muted { color:var(--mute); }
-  @media (max-width:640px) { .floor { display:none; } .seatlist { display:block; } main { padding:12px; } }
+  .face i { font-style:normal; font-weight:900; color:#666; } .face img + i { display:none; }
+  @media (max-width:640px) { .floor { display:none; } .seatlist { display:block; } main { padding:12px; } section { padding:14px; border-radius:16px; } }
 </style>
 </head>
 <body>
@@ -123,6 +141,7 @@
   <span style="flex:1"></span>
   <span class="pill" id="who"></span>
   <a class="pill" href="../">admin</a>
+  <a class="pill" href="../../" target="_blank">site</a>
 </header>
 
 <div id="gate" hidden>
@@ -154,7 +173,7 @@
     <section>
       <h2>Talk to Gocha</h2>
       <textarea id="msg" rows="3" placeholder="Give a task, ask a question, decide something. Gocha answers here and in Telegram."></textarea>
-      <div style="display:flex;justify-content:flex-end;margin-top:8px"><button id="send">Send to Gocha</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span class="hint muted" style="font-size:12px">Ctrl+Enter sends</span><button id="send">Send to Gocha</button></div>
       <div class="cards jobs" id="jobs" style="margin-top:12px"></div>
     </section>
   </div>
@@ -177,6 +196,7 @@
   </div>
 </main>
 
+<div class="toast" id="toast"></div>
 <aside id="panel"><button class="ghost close" id="panelClose">close</button><div id="panelBody"></div></aside>
 
 <script>
@@ -190,6 +210,7 @@ const SEATS = [
 ];
 const NAME = Object.fromEntries(SEATS.map(s=>[s[0],s[1]])); NAME.luka = "Luka";
 const $ = (id) => document.getElementById(id);
+const tidy = (t) => String(t || "").replace(/^\s*TASK_ID:.*?SUMMARY:\s*/s, "").replace(/\s*EVIDENCE:.*$/s, "").trim();
 const esc = (s) => String(s==null?"":s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 let token = localStorage.getItem("bitz-office-token") || "";
 let snap = null, lastOk = 0, selected = null;
@@ -243,33 +264,53 @@ function seatState(id) {
 function renderFloor() {
   for (const [id] of SEATS) {
     const s = seatState(id), d = $("desk-" + id), r = $("row-" + id);
-    d.className = "desk " + s.cls; d.querySelector(".bubble").textContent = s.text || "";
-    r.className = "row " + s.cls; r.querySelector(".t").textContent = (s.text || "").slice(0, 90);
+    d.className = "desk " + s.cls; d.querySelector(".bubble").textContent = tidy(s.text).slice(0, 140);
+    r.className = "row " + s.cls; r.querySelector(".t").textContent = tidy(s.text).slice(0, 90);
   }
   $("floor").classList.toggle("closed", !snap.open);
   $("runText").textContent = snap.run ? "running: " + snap.run.kind + " since " + tbilisi(snap.run.since) : (snap.busy ? "Gocha is busy" : "");
 }
+const needsYesNo = (r) => /yes or no|yes\/no/i.test(r.needs || "") || /\byes or no\b/i.test(r.what || "");
+function cardHtml(r) {
+  const quick = needsYesNo(r) ? `<span class="quick"><button class="ghost small" data-act="quick" data-v="yes">yes</button><button class="ghost small" data-act="quick" data-v="no">no</button></span>` : `<span class="quick"><button class="ghost small" data-act="quick" data-v="done">done</button><button class="ghost small" data-act="quick" data-v="ok">ok</button></span>`;
+  return `<div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${ago(r.created)} ago</span>${r.by ? `<span>by ${esc(r.by)}</span>` : ""}${r.task ? `<span>${esc(r.task)}</span>` : ""}</div>
+    <div class="what">${esc(r.what)}</div>
+    ${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>
+    <div class="answer"><textarea rows="2" placeholder="your answer, a decision, or a file name"></textarea><div class="row">${quick}<span class="hint">Ctrl+Enter</span><button class="ghost small" data-act="later">later</button><button data-act="answer">Answer</button></div></div>`;
+}
 function renderDesk() {
   const open = (snap.requests || []).filter(r => r.status !== "done"), done = (snap.requests || []).filter(r => r.status === "done").slice(-10).reverse();
   $("deskCount").textContent = open.length ? open.length + " waiting for you" : "nothing waiting";
-  $("desk").innerHTML = open.length ? open.map(r => `
-    <div class="card ${daysOld(r.created) > 3 ? "old" : ""}" data-id="${r.id}">
-      <div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${ago(r.created)} ago</span>${r.by ? `<span>by ${esc(r.by)}</span>` : ""}${r.task ? `<span>${esc(r.task)}</span>` : ""}</div>
-      <div class="what">${esc(r.what)}</div>
-      ${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>
-      <div class="answer"><textarea rows="2" placeholder="your answer, a decision, or 'done'"></textarea><div class="row"><button class="ghost" data-act="later">later</button><button data-act="answer">Answer</button></div></div>
-    </div>`).join("") : `<div class="muted">Your desk is clear.</div>`;
+  const host = $("desk"), seen = new Set();
+  for (const r of open) {
+    seen.add(r.id);
+    let card = host.querySelector(`.card[data-id="${r.id}"]`);
+    if (!card) { card = document.createElement("div"); card.className = "card"; card.dataset.id = r.id; card.innerHTML = cardHtml(r); host.appendChild(card); }
+    card.classList.toggle("old", daysOld(r.created) > 3);
+  }
+  for (const card of [...host.querySelectorAll(".card")]) if (!seen.has(card.dataset.id)) card.remove();
+  const empty = host.querySelector(".empty");
+  if (!open.length && !empty) { const e = document.createElement("div"); e.className = "muted empty"; e.textContent = "Your desk is clear."; host.appendChild(e); }
+  if (open.length && empty) empty.remove();
   $("deskDone").innerHTML = done.map(r => `<div class="card"><div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${(r.done || "").slice(0,10)}</span></div><div class="what">${esc(r.what)}</div><div class="needs">${esc(r.answer || "")}</div></div>`).join("") || `<div class="muted">none yet</div>`;
 }
-$("desk").addEventListener("click", async (e) => {
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
+async function answerRequest(card, text) {
+  const id = card.dataset.id, btn = card.querySelector('[data-act="answer"]');
+  btn.disabled = true; btn.textContent = "sending";
+  try { await api("/requests/" + id, { method: "POST", body: JSON.stringify({ answer: text }) }); card.remove(); toast("Answered " + id + ". Gocha is passing it on."); refresh(); }
+  catch (err) { alert(err.message); btn.disabled = false; btn.textContent = "Answer"; }
+}
+$("desk").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return;
-  const card = e.target.closest(".card"), id = card.dataset.id, ta = card.querySelector("textarea");
+  const card = e.target.closest(".card"), ta = card.querySelector("textarea");
   if (b.dataset.act === "later") { card.style.display = "none"; return; }
+  if (b.dataset.act === "quick") { answerRequest(card, b.dataset.v); return; }
   if (!ta.value.trim()) { ta.focus(); return; }
-  b.disabled = true; b.textContent = "sending";
-  try { await api("/requests/" + id, { method: "POST", body: JSON.stringify({ answer: ta.value.trim() }) }); card.remove(); refresh(); }
-  catch (err) { alert(err.message); b.disabled = false; b.textContent = "Answer"; }
+  answerRequest(card, ta.value.trim());
 });
+$("desk").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { const card = e.target.closest(".card"); if (card && e.target.value.trim()) answerRequest(card, e.target.value.trim()); } });
+$("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("send").click(); });
 function renderJobs() {
   const jobs = (snap.jobs || []).slice().reverse().slice(0, 8);
   $("jobs").innerHTML = jobs.map(j => `<div class="card ${j.status}"><div class="meta"><span>${tbilisi(j.created)}</span><span>${j.status}</span>${j.kind === "desk" ? "<span>desk</span>" : ""}</div><div class="what">${esc(j.text).slice(0, 400)}</div>${j.reply ? `<div class="reply">${esc(j.reply)}</div>` : ""}</div>`).join("");
@@ -277,7 +318,7 @@ function renderJobs() {
 $("send").onclick = async () => {
   const t = $("msg").value.trim(); if (!t) return;
   $("send").disabled = true;
-  try { await api("/task", { method: "POST", body: JSON.stringify({ text: t }) }); $("msg").value = ""; refresh(); } catch (e) { alert(e.message); }
+  try { await api("/task", { method: "POST", body: JSON.stringify({ text: t }) }); $("msg").value = ""; toast("Sent. Gocha answers here and in Telegram."); refresh(); } catch (e) { alert(e.message); }
   $("send").disabled = false;
 };
 function renderTasks() {
@@ -290,7 +331,7 @@ function renderTicker() {
   const live = ((snap.live || {}).events || []).map(e => ({ t: e.t, seat: e.seat, text: e.text, says: e.kind === "says" }));
   const log = (snap.log || []).map(e => ({ t: e.t, seat: e.seat, text: e.msg, board: true }));
   const all = live.concat(log).sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, 80);
-  $("ticker").innerHTML = all.map(e => `<div class="${e.says ? "says" : ""}"><span>${tbilisi(e.t)}</span><b>${esc(NAME[e.seat] || e.seat)}</b><span>${e.board ? "" : (e.says ? "" : "")}${esc(e.text)}</span></div>`).join("");
+  $("ticker").innerHTML = all.map(e => `<div class="${e.says ? "says" : ""}"><span>${tbilisi(e.t)}</span><b>${esc(NAME[e.seat] || e.seat)}</b><span>${esc(tidy(e.text))}</span></div>`).join("");
 }
 function renderSide() {
   const cal = (snap.calendar || []).filter(c => c.status !== "posted" && c.status !== "dropped").slice(0, 6);
@@ -304,9 +345,9 @@ function openPanel(id) {
   const events = ((snap.live || {}).events || []).filter(e => e.seat === id).slice(-15).reverse();
   const log = (snap.log || []).filter(e => e.seat === id).slice(-10).reverse();
   $("panelBody").innerHTML = `<div class="head"><div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i></div><div><h3>${name}</h3><div class="sub">${role} - ${esc(s.a.status || "idle")}${(s.a.text || s.a.note) ? ": " + esc(s.a.text || s.a.note) : ""}</div></div></div>
-    <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)">Open tasks</h2>${tasks.map(t => `<div class="task">${esc(t.title)}<div class="m"><span class="tag ${t.gate}">${t.gate}</span><span>${t.id}</span><span>${t.status}</span></div></div>`).join("") || "<div class='muted'>none</div>"}
-    <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px">Right now</h2><div class="ticker">${events.map(e => `<div class="${e.kind === "says" ? "says" : ""}"><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.text)}</span></div>`).join("") || "<div class='muted'>quiet</div>"}</div>
-    <h2 style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-top:14px">On the board</h2><div class="ticker">${log.map(e => `<div><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.msg)}</span></div>`).join("") || "<div class='muted'>nothing yet</div>"}</div>`;
+    <h4>Open tasks</h4>${tasks.map(t => `<div class="task">${esc(t.title)}<div class="m"><span class="tag ${t.gate}">${t.gate}</span><span>${t.id}</span><span>${t.status}</span></div></div>`).join("") || "<div class='muted'>none</div>"}
+    <h4>Right now</h4><div class="ticker">${events.map(e => `<div class="${e.kind === "says" ? "says" : ""}"><span>${tbilisi(e.t)}</span><b></b><span>${esc(tidy(e.text))}</span></div>`).join("") || "<div class='muted'>quiet</div>"}</div>
+    <h4>On the board</h4><div class="ticker">${log.map(e => `<div><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.msg)}</span></div>`).join("") || "<div class='muted'>nothing yet</div>"}</div>`;
   $("panel").classList.add("open");
 }
 $("panelClose").onclick = () => { $("panel").classList.remove("open"); selected = null; };
