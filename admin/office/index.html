@@ -486,7 +486,7 @@ function renderTicker() {
 }
 function renderStrip() {
   const days = [], agenda = []; const base = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00");
-  const cal = snap.calendar || [], work = (snap.requests || []).filter(r => r.status !== "done" && dueOf(r));
+  const cal = snap.calendar || [], work = (snap.requests || []).filter(r => r.status !== "done" && dueOf(r) && isWork(r));
   for (let i = 0; i < 7; i++) {
     const d = new Date(base.getTime() + i * 864e5), iso = d.toLocaleDateString("en-CA"), wd = d.toLocaleDateString("en-GB", { weekday: "short" });
     const items = cal.filter(c => (c.date || "").slice(0, 10) === iso).map(c => ({ cls: c.status || "", pf: [c.platform, c.status].filter(Boolean).join(" "), text: c.title || c.what || "", full: [c.platform, c.status, c.title || c.what].filter(Boolean).join(" - ") }))
