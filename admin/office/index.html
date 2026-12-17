@@ -186,6 +186,9 @@
   #panel .head .face img { width:100%; height:100%; object-fit:contain; image-rendering:pixelated; }
   #panel h3 { margin:0; font-size:20px; font-weight:900; letter-spacing:-.01em; } #panel .sub { color:var(--mute); font-size:13px; }
   #panel .close { position:absolute; right:16px; top:16px; }
+  #teach { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+  .notes { white-space:pre-wrap; font-size:13.5px; line-height:1.55; color:#d6d6d6; max-height:320px; overflow:auto; background:#0a0a0a; border:1px solid var(--line); border-radius:12px; padding:12px; overflow-wrap:anywhere; }
+  .src { font-size:13px; color:var(--mute); line-height:1.5; overflow-wrap:anywhere; } .src div { padding:4px 0; border-bottom:1px solid var(--line); } .src b { color:var(--fg); font-weight:400; }
   #panel h4 { font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:18px 0 8px; }
   .muted { color:var(--mute); }
   .face i { font-style:normal; font-weight:900; color:#666; } .face img + i { display:none; }
@@ -262,7 +265,8 @@
 
 <div class="toast" id="toast"></div>
 <div id="review" hidden><div class="bar2"><h2 id="rvTitle">Review</h2><span class="count" id="rvCount"></span><button class="ghost small" id="rvClose">Close</button></div><div class="body" id="rvBody"></div><div class="foot"><span class="count" id="rvCount2"></span><button class="ghost" id="rvCancel">Cancel</button><button id="rvSave">Approve and publish</button></div></div>
-<aside id="panel"><button class="ghost close" id="panelClose">close</button><div id="panelBody"></div></aside>
+<aside id="panel"><button class="ghost close" id="panelClose">close</button><div id="panelBody"></div>
+  <div id="teach"><h4>Teach <span id="teachWho"></span></h4><p class="muted" style="font-size:13px;margin:0 0 8px">Links, a site, a book, an instruction, or a file. The seat studies it, writes what it learned into its notes, and works by it from then on.</p><textarea id="teachText" rows="3" placeholder="Paste links or write what to learn and why"></textarea><label class="drop" style="margin-top:8px;padding:14px"><input type="file" id="teachFile"><span class="label">Add a file (PDF, book, images, text)</span><div class="picked" id="teachPicked"></div></label><div class="bar" style="margin-top:6px"><i id="teachBar"></i></div><div style="display:flex;justify-content:flex-end;margin-top:8px;gap:8px"><button id="teachSend">Give it to the seat</button></div></div></aside>
 
 <script>
 const API = "https://agents.bitz.ge/office";
@@ -497,6 +501,13 @@ function renderSide() {
   const p = snap.pipeline || [], count = {}; for (const x of p) count[x.stage] = (count[x.stage] || 0) + 1;
   $("pipeline").innerHTML = p.length ? `<div class="muted" style="margin-bottom:8px">${Object.entries(count).map(([k,v]) => k + " " + v).join(", ")}</div>` + p.slice(-20).reverse().map(x => `<div class="task">${esc(x.company || x.name || x.id)}<div class="m"><span class="tag">${esc(x.stage)}</span><span>${esc((x.updated || x.created || "").slice(0,10))}</span></div></div>`).join("") : `<div class="muted">pipeline is empty, waiting for the client profile</div>`;
 }
+function libraryHtml(id) {
+  const lib = ((snap.library || {})[id]) || {}; const notes = (lib.notes || "").split("\n").filter((l, i) => !(i === 0 && l.startsWith("#"))).join("\n").replace(/^\s*(Rules and knowledge[^\n]*\n)?/, "").trim();
+  const src = (lib.sources || "").split("\n").filter(l => l.startsWith("- ")).map(l => l.slice(2));
+  const files = lib.files || [];
+  return `<h4>What ${esc(NAME[id])} has learned${lib.notesAt ? ` <span class="muted" style="letter-spacing:0;text-transform:none">updated ${tbilisi(lib.notesAt)}</span>` : ""}</h4><div class="notes">${notes ? esc(notes) : "<span class='muted'>nothing yet. Give material below.</span>"}</div>
+    <h4>Material</h4><div class="src">${src.map(l => `<div>${/not studied yet/.test(l) ? "" : "<b>studied</b> "}${esc(l.replace(/ - not studied yet$/, ""))}${/not studied yet/.test(l) ? " <span class='tag tap'>waiting</span>" : ""}</div>`).join("")}${files.map(f => `<div><b>file</b> ${esc(f.name)} <span>${Math.round(f.bytes / 1024)} KB</span></div>`).join("")}${(!src.length && !files.length) ? "<div class='muted'>none yet</div>" : ""}</div>`;
+}
 function openPanel(id) {
   selected = id; const [, name, role] = SEATS.find(s => s[0] === id), s = seatState(id);
   const tasks = (snap.tasks || []).filter(t => t.owner === id && t.status !== "done");
@@ -505,10 +516,25 @@ function openPanel(id) {
   $("panelBody").innerHTML = `<div class="head"><div class="face"><img src="faces/${id}.png" alt="" onerror="this.remove()"><i>${name[0]}</i></div><div><h3>${name}</h3><div class="sub">${role} - ${esc(s.a.status || "idle")}${(s.a.text || s.a.note) ? ": " + esc(s.a.text || s.a.note) : ""}</div></div></div>
     <h4>Open tasks</h4>${tasks.map(t => `<div class="task">${esc(t.title)}<div class="m"><span class="tag ${t.gate}">${t.gate}</span><span>${t.id}</span><span>${t.status}</span></div></div>`).join("") || "<div class='muted'>none</div>"}
     <h4>Right now</h4><div class="ticker">${events.map(e => `<div class="${e.kind === "says" ? "says" : ""}"><span>${tbilisi(e.t)}</span><b></b><span>${esc(tidy(e.text))}</span></div>`).join("") || "<div class='muted'>quiet</div>"}</div>
-    <h4>On the board</h4><div class="ticker">${log.map(e => `<div><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.msg)}</span></div>`).join("") || "<div class='muted'>nothing yet</div>"}</div>`;
-  $("panel").classList.add("open");
+    <h4>On the board</h4><div class="ticker">${log.map(e => `<div><span>${tbilisi(e.t)}</span><b></b><span>${esc(e.msg)}</span></div>`).join("") || "<div class='muted'>nothing yet</div>"}</div>
+    ${libraryHtml(id)}`;
+  $("teachWho").textContent = name; $("panel").classList.add("open");
 }
 $("panelClose").onclick = () => { $("panel").classList.remove("open"); selected = null; };
+$("teachFile").addEventListener("change", () => { const f = $("teachFile").files[0]; $("teachPicked").textContent = f ? f.name + " (" + Math.round(f.size / 1024) + " KB)" : ""; });
+$("teachText").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("teachSend").click(); });
+$("teachSend").onclick = async () => {
+  const seat = selected; if (!seat) return; const text = $("teachText").value.trim(), f = $("teachFile").files[0], btn = $("teachSend");
+  if (!text && !f) { $("teachText").focus(); return; }
+  btn.disabled = true; btn.textContent = f ? "uploading" : "sending";
+  const done = () => { $("teachText").value = ""; $("teachFile").value = ""; $("teachPicked").textContent = ""; $("teachBar").style.transform = "scaleX(0)"; btn.disabled = false; btn.textContent = "Give it to the seat"; toast(NAME[seat] + " got it and starts studying."); refresh(); };
+  const fail = (m) => { alert("Could not send: " + m); btn.disabled = false; btn.textContent = "Give it to the seat"; };
+  if (!f) { try { await api("/teach/" + seat, { method: "POST", body: JSON.stringify({ text }) }); done(); } catch (e) { fail(e.message); } return; }
+  const xhr = new XMLHttpRequest(); xhr.open("POST", API + "/teach/" + seat + "/upload");
+  xhr.setRequestHeader("Authorization", "Bearer " + token); xhr.setRequestHeader("X-File-Name", f.name); xhr.setRequestHeader("X-Note", encodeURIComponent(text)); xhr.setRequestHeader("Content-Type", f.type || "application/octet-stream");
+  xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) $("teachBar").style.transform = "scaleX(" + (ev.loaded / ev.total).toFixed(3) + ")"; };
+  xhr.onload = () => xhr.status === 200 ? done() : fail(xhr.status + " " + xhr.responseText.slice(0, 200)); xhr.onerror = () => fail("network"); xhr.send(f);
+};
 
 function render() { renderFloor(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); if (selected) openPanel(selected); }
 function setOpen(ok, msg) { $("dotOpen").className = "dot " + (ok ? "ok" : "bad"); $("openText").textContent = msg; }
