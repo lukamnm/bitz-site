@@ -138,7 +138,8 @@
   @media (max-width:640px) { .day { min-height:0; padding:8px 4px; font-size:11px; text-align:center; } .day b { font-size:13px; margin-bottom:4px; } .day b small { display:block; font-size:10px; } .day .dots { justify-content:center; } .day .ev { display:none; } .day .dots { display:flex; } .agenda { display:block; } }
   #review { position:fixed; inset:0; z-index:30; background:var(--bg); overflow:auto; -webkit-overflow-scrolling:touch; }
   #review .bar2 { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:12px 22px; background:rgba(0,0,0,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); flex-wrap:wrap; }
-  #review .bar2 h2 { margin:0; font-size:15px; font-weight:900; letter-spacing:-.01em; text-transform:none; color:var(--fg); flex:1; min-width:0; }
+  #review .bar2 h2 { margin:0; font-size:15px; font-weight:900; letter-spacing:-.01em; text-transform:none; color:var(--fg); flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #review .rvnote { margin:0; } #review .rvnote .body p { white-space:pre-wrap; }
   #review .bar2 .count { color:var(--mute); font-size:13px; font-variant-numeric:tabular-nums; white-space:nowrap; }
   #review .body { padding:18px 22px 120px; max-width:1480px; margin:0 auto; display:grid; gap:14px; }
   #review h3 { font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin:14px 0 0; font-weight:700; }
@@ -156,7 +157,7 @@
   .pair .draft, .pair textarea { font-family:Moncero,"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; }
   #review .foot { position:fixed; left:0; right:0; bottom:0; z-index:2; display:flex; gap:10px; justify-content:flex-end; align-items:center; padding:12px max(22px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(22px,env(safe-area-inset-left,0px)); background:rgba(0,0,0,.9); backdrop-filter:blur(10px); border-top:1px solid var(--line); }
   #review .foot .count { margin-right:auto; color:var(--mute); font-size:13px; }
-  @media (max-width:760px) { .pair { grid-template-columns:1fr; } #review .bar2, #review .body { padding-left:12px; padding-right:12px; } .field { padding:12px; } .pair textarea { font-size:16px; } .pair .draft { font-size:15px; } #review .foot { padding-left:12px; padding-right:12px; } }
+  @media (max-width:760px) { #review .bar2 .count { display:none; } #review .bar2 { flex-wrap:nowrap; } .pair { grid-template-columns:1fr; } #review .bar2, #review .body { padding-left:12px; padding-right:12px; } .field { padding:12px; } .pair textarea { font-size:16px; } .pair .draft { font-size:15px; } #review .foot { padding-left:12px; padding-right:12px; } }
   .tag { display:inline-block; padding:1px 8px; border-radius:999px; border:1px solid var(--line); font-size:11px; color:var(--mute); }
   .tag.auto{color:var(--ok)} .tag.tap{color:var(--warn)} .tag.never{color:var(--bad)}
   .ticker { font-family:ui-monospace,Consolas,monospace; font-size:12.5px; max-height:380px; overflow:auto; display:grid; gap:4px; }
@@ -411,9 +412,10 @@ async function openReview(id) {
   const box = $("review"); box.hidden = false; document.body.style.overflow = "hidden";
   $("rvTitle").textContent = "Loading " + id; $("rvBody").innerHTML = `<div class="muted">Reading the drafts from the branches, a few seconds.</div>`; $("rvCount").textContent = ""; $("rvCount2").textContent = "";
   try { rv = await api("/review/" + id); } catch (e) { $("rvBody").innerHTML = `<div class="muted">Could not load: ${esc(e.message)}</div>`; return; }
-  $("rvTitle").textContent = rv.what;
+  const req = (snap.requests || []).find(r => r.id === id) || {}; const who = NAME[req.from] || "the seat";
+  $("rvTitle").textContent = "Review " + id + " from " + who;
   const groups = rv.groups.filter(g => g.fields.length);
-  let html = ""; let n = 0;
+  let html = `<details class="job rvnote"><summary>What ${esc(who)} says about this set</summary><div class="body"><p>${esc(rv.what || "")}</p>${req.needs ? `<b>Needs</b><p>${esc(req.needs)}</p>` : ""}</div></details>`; let n = 0;
   for (const g of groups) {
     const proj = (g.fields[0].label.split(" - ")[0] || g.file).replace(/^content\//, "");
     html += `<h3>${esc(proj)} <span class="muted" style="letter-spacing:0;text-transform:none;font-weight:400">${esc(g.branch.replace(/^studio\//, ""))}${g.dropped ? ", " + g.dropped + " old lines dropped" : ""}</span></h3>`;
