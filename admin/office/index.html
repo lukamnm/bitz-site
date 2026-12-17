@@ -120,11 +120,13 @@
   .strip { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin-bottom:14px; }
   .agenda { display:none; margin:-4px 0 14px; }
   .agenda .task { margin-bottom:6px; }
-  .day { font-variant-numeric:tabular-nums; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px; min-height:84px; font-size:12px; color:var(--mute); min-width:0; }
+  .day { font-variant-numeric:tabular-nums; background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:10px; min-height:64px; font-size:12px; color:var(--mute); min-width:0; }
   .day.today { border-color:#fff; } .day.wknd { background:#121212; }
   .day b { display:block; color:var(--fg); font-size:13px; margin-bottom:6px; white-space:nowrap; } .day b small { font-weight:400; color:var(--mute); font-size:12px; }
-  .day .ev { display:block; margin-top:5px; padding:5px 8px; border-radius:8px; background:#222; color:var(--fg); font-size:12px; line-height:1.35; overflow-wrap:anywhere; }
-  .day .ev .pf { opacity:.6; font-size:11px; letter-spacing:.06em; text-transform:uppercase; display:block; margin-bottom:1px; }
+  .day .ev { display:block; margin-top:5px; padding:4px 8px; border-radius:8px; background:#222; color:var(--fg); font-size:12px; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; cursor:default; }
+  .day .ev[data-req] { cursor:pointer; } .day .ev .pf { opacity:.6; font-size:10px; letter-spacing:.06em; text-transform:uppercase; margin-right:5px; }
+  .day .more { display:block; margin-top:5px; font-size:11px; color:var(--mute); }
+  .card.flash { border-color:#fff; }
   .day .dots { display:none; gap:4px; flex-wrap:wrap; } .day .dots i { width:7px; height:7px; border-radius:50%; background:#555; } .day .dots i.brief { background:var(--warn); } .day .dots i.due { background:var(--bad); } .day .dots i.made, .day .dots i.scheduled { background:var(--ok); }
   .day .ev.brief { background:#2b2410; color:var(--warn); } .day .ev.made, .day .ev.scheduled { background:#10281a; color:var(--ok); } .day .ev.due { background:#2a1414; color:var(--bad); } .day .ev.posted { opacity:.6; }
   .fold .foldbtn { background:none; border:0; color:inherit; padding:0; font:inherit; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--mute); display:flex; gap:10px; align-items:center; width:100%; cursor:pointer; }
@@ -479,14 +481,15 @@ function renderStrip() {
   const cal = snap.calendar || [], work = (snap.requests || []).filter(r => r.status !== "done" && dueOf(r));
   for (let i = 0; i < 7; i++) {
     const d = new Date(base.getTime() + i * 864e5), iso = d.toLocaleDateString("en-CA"), wd = d.toLocaleDateString("en-GB", { weekday: "short" });
-    const items = cal.filter(c => (c.date || "").slice(0, 10) === iso).map(c => ({ cls: c.status || "", pf: [c.platform, c.status].filter(Boolean).join(" "), text: c.title || c.what || "" }))
-      .concat(work.filter(r => dueOf(r).toLocaleDateString("en-CA") === iso).map(r => ({ cls: "due", pf: "due " + r.id, text: r.what })));
-    const evs = items.map(e => `<span class="ev ${esc(e.cls)}"><span class="pf">${esc(e.pf)}</span>${esc(e.text)}</span>`).join("");
+    const items = cal.filter(c => (c.date || "").slice(0, 10) === iso).map(c => ({ cls: c.status || "", pf: [c.platform, c.status].filter(Boolean).join(" "), text: c.title || c.what || "", full: [c.platform, c.status, c.title || c.what].filter(Boolean).join(" - ") }))
+      .concat(work.filter(r => dueOf(r).toLocaleDateString("en-CA") === iso).map(r => ({ cls: "due", pf: "due", text: r.id + " " + (NAME[r.seat] || r.seat), full: r.what, req: r.id })));
+    const evs = items.slice(0, 3).map(e => `<span class="ev ${esc(e.cls)}" title="${esc(e.full)}"${e.req ? ` data-req="${e.req}"` : ""}><span class="pf">${esc(e.pf)}</span>${esc(e.text)}</span>`).join("") + (items.length > 3 ? `<span class="more">+${items.length - 3} more</span>` : "");
     const dots = items.map(e => `<i class="${esc(e.cls)}"></i>`).join("");
     days.push(`<div class="day ${i === 0 ? "today" : ""} ${d.getDay() === 0 || d.getDay() === 6 ? "wknd" : ""}"><b><small>${wd}</small> ${d.getDate()}</b>${evs}<span class="dots">${dots}</span></div>`);
-    for (const e of items) agenda.push(`<div class="task"><span class="tag ${e.cls === "due" ? "never" : e.cls === "brief" ? "tap" : "auto"}">${wd} ${d.getDate()}</span> <span class="muted">${esc(e.pf)}</span><br>${esc(e.text)}</div>`);
+    for (const e of items) agenda.push(`<div class="task"><span class="tag ${e.cls === "due" ? "never" : e.cls === "brief" ? "tap" : "auto"}">${wd} ${d.getDate()}</span> <span class="muted">${esc(e.pf)}</span> ${esc(e.text)}</div>`);
   }
   $("strip").innerHTML = days.join("");
+  $("strip").onclick = (e) => { const ev = e.target.closest("[data-req]"); if (!ev) return; const card = document.querySelector(`#work .card[data-id="${ev.dataset.req}"]`); if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1200); } };
   $("agenda").innerHTML = agenda.join("") || `<div class="muted">nothing planned this week</div>`;
 }
 function renderSide() {
