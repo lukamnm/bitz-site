@@ -437,11 +437,11 @@ $("rvClose").onclick = rvLeave; $("rvCancel").onclick = rvLeave;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("review").hidden) rvLeave(); });
 $("rvSave").onclick = async () => {
   if (!rv) return; const id = rv.id;
-  const corrections = [...document.querySelectorAll("#review .field")].map(f => { const k = +f.dataset.k, v = f.querySelector("textarea").value; return v !== rv.flat[k].draft ? { branch: rv.flat[k].branch, file: rv.flat[k].file, path: rv.flat[k].path, value: v } : null; }).filter(Boolean);
+  const corrections = [...document.querySelectorAll("#review .field")].map(f => { const k = +f.dataset.k, v = f.querySelector("textarea").value; return v !== rv.flat[k].draft ? { branch: rv.flat[k].branch, file: rv.flat[k].file, path: rv.flat[k].path, value: v, draft: rv.flat[k].draft, en: rv.flat[k].en || "", label: rv.flat[k].label || "" } : null; }).filter(Boolean);
   const n = corrections.length;
   if (!confirm(n ? "Publish the Georgian text with your " + n + " correction" + (n === 1 ? "" : "s") + "? It goes live in about three minutes." : "Publish Zurab\x27s text as written? It goes live in about three minutes.")) return;
   const btn = $("rvSave"); btn.disabled = true; btn.textContent = "publishing";
-  try { const r = await api("/review/" + id, { method: "POST", body: JSON.stringify({ corrections }) }); closeReview(); leave(document.querySelector(`#desk .card[data-id="${id}"]`)); toast("Published. " + r.summary.length + " branches merged, Zurab is reading your corrections."); refresh(); }
+  try { const r = await api("/review/" + id, { method: "POST", body: JSON.stringify({ corrections, approved: rv.flat.length - corrections.length }) }); closeReview(); leave(document.querySelector(`#desk .card[data-id="${id}"]`)); toast("Published. " + r.summary.length + " branches merged, Zurab is reading your corrections."); refresh(); }
   catch (e) { alert("Could not publish: " + e.message); btn.disabled = false; btn.textContent = "Approve and publish"; }
 };
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
