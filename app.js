@@ -1228,6 +1228,7 @@ function startLenis() {
     // progress ring: the arc fills over one period; at the seam the full ring fades out as the new one starts (reference "rings")
     if (!spin.classList.contains('on')) {
       const prog = clamp(sc / lim, 0, 1);
+      spin.classList.toggle('vis', prog > 0.003);
       if (Math.abs(prog - lastProg) > 0.5) {
         ringGho.style.strokeDashoffset = RING_C * (1 - lastProg);
         gsap.fromTo(ringGho, { opacity: 1 }, { opacity: 0, duration: 0.45, ease: 'power2.out', overwrite: true });

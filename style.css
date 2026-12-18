@@ -206,6 +206,8 @@ a{color:inherit;text-decoration:none}
 .pr figure img,.pr figure video{will-change:transform;transform-origin:50% 50%}
 /* bottom-left ring (reference): scroll progress of the looping gallery; while the hero loads it spins instead */
 #ring{position:absolute;left:1.95vw;bottom:1.7vw;width:clamp(16px,1.3vw,28px);height:clamp(16px,1.3vw,28px);overflow:visible;z-index:2}
+#ring{opacity:0;transition:opacity .3s}
+#ring.on,#ring.vis{opacity:1}
 #ring circle{fill:none;stroke-width:2.2}
 #ring .trk{stroke:#ddd}
 #ring .arc,#ring .gho{stroke:#111;stroke-linecap:round;stroke-dasharray:100.53;stroke-dashoffset:100.53;transform:rotate(-90deg);transform-origin:50% 50%}
