@@ -102,6 +102,9 @@
   .card .what { white-space:pre-wrap; font-size:15px; line-height:1.5; max-width:65ch; overflow-wrap:anywhere; }
   .card .needs { margin-top:8px; font-size:13px; color:var(--mute); max-width:65ch; overflow-wrap:anywhere; }
   .card .answer { margin-top:12px; display:grid; gap:8px; }
+.katools { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px; }
+.katools .hint { font-size:12px; color:var(--mute); }
+.katools a.tool { font-size:12px; }
 .card .mail { margin-top:12px; display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
 .card .mail .hdr { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:center; font-size:13px; }
 .card .mail .hdr label { color:var(--mute); }
@@ -409,6 +412,7 @@ const filesHtml = (r) => { const fs = r.files || []; if (!fs.length) return "";
 async function hydrateFiles(card) {
   for (const b of card.querySelectorAll(".shots button:not([data-ready])")) { b.dataset.ready = "1"; try { const url = URL.createObjectURL(await fileBlob(b.dataset.rel)); const el = document.createElement(b.dataset.kind === "video" ? "video" : "img"); el.src = url; if (b.dataset.kind === "video") { el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; } el.alt = b.title; b.prepend(el); } catch { b.querySelector("span").textContent = "could not load " + b.title; } }
   for (const d of card.querySelectorAll(".doc:not([data-ready])")) { d.dataset.ready = "1"; try { const text = await (await fileBlob(d.dataset.rel)).text(); const body = d.querySelector(".body"); body.classList.remove("muted"); body.innerHTML = md(text); if (body.scrollHeight <= 270) d.classList.add("short"); } catch { d.querySelector(".body").textContent = "could not load this file"; } }
+  kaTools(card);
 }
 document.addEventListener("click", (e) => {
   const more = e.target.closest(".doc .more"); if (more) { const d = more.closest(".doc"); d.classList.toggle("open"); more.textContent = d.classList.contains("open") ? "Show less" : "Show all"; return; }
@@ -493,11 +497,11 @@ async function openReview(id) {
       const k = n++;
       html += `<div class="field" data-k="${k}"><div class="fl"><b>${esc(f.label.split(" - ").slice(1).join(" - "))}</b><span class="muted wc">${wc(f.en)} words in English, ${wc(f.draft)} in Georgian</span>${f.old ? `<span class="muted">was live: ${esc(f.old.slice(0, 80))}${f.old.length > 80 ? "..." : ""}</span>` : `<span class="muted">new</span>`}<span class="tag" hidden>changed</span><button class="ghost small" data-act="reset" hidden>reset</button></div>
         ${f.en ? `<div class="en"><i>English</i>${esc(f.en)}</div>` : ""}
-        <div class="pair"><div class="col"><span class="who">Zurab wrote <button type="button" class="copy" data-act="copy">Copy</button></span><div class="draft">${esc(f.draft)}</div></div><div class="col"><span class="who">Your version</span><textarea rows="${f.long ? 6 : 2}">${esc(f.draft)}</textarea></div></div></div>`;
+        <div class="pair"><div class="col"><span class="who">Zurab wrote <button type="button" class="copy" data-act="copy">Copy</button><a class="tool" href="https://textgens.com/niche-tools/georgian-paraphraser/" target="_blank" rel="noopener" title="Paste the copied text there, paste the result into Your version">Paraphraser</a></span><div class="draft">${esc(f.draft)}</div></div><div class="col"><span class="who">Your version</span><textarea rows="${f.long ? 6 : 2}">${esc(f.draft)}</textarea></div></div></div>`;
     }
   }
   rv.flat = groups.flatMap(g => g.fields.map(f => ({ branch: g.branch, file: g.file, ...f })));
-  $("rvBody").innerHTML = html || `<div class="muted">Nothing changed on these branches.</div>`;
+  $("rvBody").innerHTML = html || `<div class="muted">Nothing changed on these branches.</div>`; kaTools($("rvBody"));
   rvCount();
 }
 function rvCount() { const c = [...document.querySelectorAll("#review .field.changed")].length; const t = c ? c + " of " + rv.flat.length + " corrected" : rv.flat.length + " fields, nothing corrected yet"; $("rvCount").textContent = t; $("rvCount2").textContent = t; }
@@ -648,7 +652,28 @@ $("teachSend").onclick = async () => {
   xhr.onload = () => xhr.status === 200 ? done() : fail(xhr.status + " " + xhr.responseText.slice(0, 200)); xhr.onerror = () => fail("network"); xhr.send(f);
 };
 
-function render() { renderFloor(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); if (selected) openPanel(selected); }
+// Georgian text anywhere in the office gets two tools under it: Copy and the paraphraser link (Luka's rule of 2026-12-18).
+const KA = /[\u10A0-\u10FF]/, PARA = "https://textgens.com/niche-tools/georgian-paraphraser/";
+function kaTools(root) {
+  const sel = ".card .what, .card .needs, .card .text, .card .doc, .card .mail textarea.body, #review .en, .job .what, #jobs .what, .ticker .t";
+  for (const el of (root || document).querySelectorAll(sel)) {
+    if (el.dataset.ka) continue;
+    const txt = el.tagName === "TEXTAREA" ? el.value : el.innerText || el.textContent || "";
+    if (!KA.test(txt)) continue;
+    el.dataset.ka = "1";
+    const bar = document.createElement("div"); bar.className = "katools";
+    bar.innerHTML = `<button type="button" class="ghost small" data-act="kacopy">Copy Georgian</button><a class="tool" href="${PARA}" target="_blank" rel="noopener">Paraphraser</a><span class="hint">copy, paste there, paste the result back</span>`;
+    el.insertAdjacentElement("afterend", bar);
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest('[data-act="kacopy"]'); if (!b) return;
+  e.stopPropagation(); e.preventDefault();
+  const src = b.parentElement.previousElementSibling; const txt = src ? (src.tagName === "TEXTAREA" ? src.value : src.innerText || src.textContent) : "";
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy Georgian", 1200); };
+  (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => { const r = document.createRange(); r.selectNodeContents(src); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); try { document.execCommand("copy"); done(); } catch {} });
+}, true);
+function render() { renderFloor(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
 function setOpen(ok, msg) { $("dotOpen").className = "dot " + (ok ? "ok" : "bad"); $("openText").textContent = msg; }
 async function refresh() {
   if (!token || document.hidden) return;
