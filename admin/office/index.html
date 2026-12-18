@@ -317,6 +317,7 @@ async function api(path, opts) {
 }
 
 // ---------- rendering ----------
+const untilText = (iso) => { const m = Math.max(0, Math.round((new Date(iso) - Date.now()) / 60000)); return m < 60 ? "in " + m + " min" : "in " + Math.floor(m / 60) + " h " + (m % 60) + " min"; };
 const tbilisi = (iso) => iso ? new Date(iso).toLocaleTimeString("en-GB", { timeZone: "Asia/Tbilisi", hour: "2-digit", minute: "2-digit" }) : "";
 const ago = (iso) => { if (!iso) return ""; const m = Math.round((Date.now() - Date.parse(iso)) / 60000); return m < 1 ? "now" : m < 60 ? m + " min" : m < 1440 ? Math.round(m/60) + " h" : m < 10080 ? Math.round(m/1440) + " d" : new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); };
 const daysOld = (iso) => (Date.now() - Date.parse(iso)) / 864e5;
@@ -336,8 +337,10 @@ function seatState(id) {
   const a = (snap.agents || {})[id] || {}, l = ((snap.live || {}).seats || {})[id] || {};
   const waiting = (snap.requests || []).some(r => r.status !== "done" && r.seat === id);
   const cls = l.active ? "active" : waiting ? "waiting" : a.status === "blocked" ? "blocked" : "";
-  const text = l.active ? l.text : (a.text || a.note || a.status || "idle");
-  return { cls, text, a, l, waiting };
+  const task = (snap.tasks || []).find(t => t.owner === id && t.status === "doing") || (snap.tasks || []).find(t => t.owner === id && (t.status === "open" || t.status === "waiting"));
+  const nextAt = snap.next ? tbilisi(snap.next.at) : "";
+  const text = l.active ? l.text : task ? (task.status === "waiting" ? "waiting on you: " : "on the desk: ") + task.title + (nextAt && task.status !== "waiting" ? ", continues at " + nextAt : "") : (a.text || a.note || a.status || "idle");
+  return { cls, text, a, l, waiting, task };
 }
 function renderFloor() {
   for (const [id] of SEATS) {
@@ -346,7 +349,7 @@ function renderFloor() {
     r.className = "row " + s.cls; r.querySelector(".t").textContent = tidy(s.text).slice(0, 90);
   }
   $("floor").classList.toggle("closed", !snap.open);
-  $("runText").textContent = snap.run ? "running: " + snap.run.kind + " since " + tbilisi(snap.run.since) : (snap.busy ? "Gocha is busy" : "");
+  $("runText").textContent = snap.run ? "running: " + snap.run.kind + " since " + tbilisi(snap.run.since) : (snap.busy ? "Gocha is busy" : (snap.next ? "quiet until the " + tbilisi(snap.next.at) + " " + snap.next.kind + " (" + untilText(snap.next.at) + ")" : ""));
 }
 const isWork = (r) => /\b(file|piece|video|image|loop|reel|render|png|mp4|upload)\b/i.test(r.needs || "") && !/sentence|yes or no/i.test(r.needs || "");
 const dueOf = (r) => { const m = /\d{4}-\d{2}-\d{2}/.exec(r.by || ""); return m ? new Date(m[0] + "T23:59:59+04:00") : null; };
