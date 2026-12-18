@@ -309,14 +309,14 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   /* the opened project (reference: a white sheet 20 / 15 px from the edges, radius 15, 34 px title, images 10 px in and 30 px apart) */
   #panel{grid-template-columns:1fr;overflow-y:auto;overscroll-behavior:contain;border-radius:15px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   #panel::-webkit-scrollbar{display:none}
-  .pl{position:static;padding:58px 25px 0;gap:22px}
+  .pl{position:static;padding:42px 25px 0;gap:22px}
   .pl h1{font-size:34px;line-height:1.1;letter-spacing:-.05em}
   .pl p{font-size:14px;line-height:1.4;letter-spacing:-.02em;max-width:none}
   .chips{gap:4px;font-size:10px;margin-top:8px}
   .chips li{padding:0 16px;height:28px;display:grid;place-items:center}
   .chips li.lnk{padding:0}
   .chips li.lnk a{width:28px;height:28px;min-width:0;min-height:0;font-size:12px}
-  .pr{overflow:visible;padding:40px 10px 80px}
+  .pr{overflow:visible;padding:40px 10px calc(44px + max(28px,calc(env(safe-area-inset-bottom,0px) + 13px)) + 16px)}   /* button height + its bottom offset + 16 px air: last lines clear #close at scroll end */
   .prc{gap:30px;padding-top:0}
   #pBody > .txt,.dup > .txt,.dup > figure:first-child{margin-bottom:30px}
   .pr .txt{padding:0 15px;font-size:14px;line-height:1.45}
@@ -326,7 +326,7 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   .pr figure .vsnd{opacity:1;right:12px;bottom:12px;width:34px;height:34px;font-size:15px}   /* no hover on phones: always shown */
   .pr .txt:has(h2){padding-top:26px}
   #ring{display:none}
-  #close{position:fixed;top:max(22px,calc(env(safe-area-inset-top,0px) + 8px));right:27px;bottom:auto;width:44px;height:44px}   /* top right of the sheet, 44 px target; .pl clears it at the top */
+  #close{position:fixed;top:auto;right:33px;bottom:max(28px,calc(env(safe-area-inset-bottom,0px) + 13px));width:44px;height:44px}   /* bottom right, 44 px target, same centre as the old 40 px button; .pr padding-bottom keeps text clear of it */
   #close .pill{display:none}
   /* the neighbouring projects peek out at both sides like the reference's side sheets; a tap moves to them */
   .sliver{display:block;top:15vh;height:70vh;width:12px;border-radius:0 12px 12px 0;background:#444;z-index:39;transition:opacity .4s}
