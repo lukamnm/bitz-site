@@ -105,6 +105,7 @@
 .card .mail { margin-top:12px; display:grid; gap:8px; padding:12px; border:1px solid var(--line); border-radius:10px; background:var(--bg); }
 .card .mail .hdr { display:grid; grid-template-columns:auto 1fr; gap:6px 10px; align-items:center; font-size:13px; }
 .card .mail .hdr label { color:var(--mute); }
+.card .mail .hdr a.tool { font-size:13px; }
 .card .mail .hdr input { width:100%; min-width:0; font:inherit; font-size:13px; padding:6px 8px; border:1px solid var(--line); border-radius:8px; background:transparent; color:inherit; }
 .card .mail textarea { min-height:220px; font:inherit; font-size:14px; line-height:1.5; }
 .card .mail .row { display:flex; gap:8px; justify-content:flex-end; align-items:center; flex-wrap:wrap; }
@@ -421,7 +422,7 @@ function cardHtml(r) {
   return `<div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${ago(r.created) === "now" ? "just now" : ago(r.created).match(/^\d/) ? ago(r.created) + " ago" : ago(r.created)}</span>${r.by ? `<span>by ${esc(r.by)}</span>` : ""}${r.task ? `<span>${esc(r.task)}</span>` : ""}</div>
     <div class="what">${esc(shortNames(r.what, r.files))}</div>
     ${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>${filesHtml(r)}${linkedText(r)}
-    ${(r.branches && r.branches.length) ? `<div class="answer"><div class="row" style="justify-content:flex-start"><button data-act="review">Review the text side by side</button><span class="hint">${r.branches.length} drafts. You read Zurab\x27s version, correct what you want, and one tap publishes.</span></div></div>` : ""}${r.mail ? `<div class="mail"><div class="hdr"><label>To</label><input class="to" value="${esc(r.mail.to)}" placeholder="name@company.com"><label>Subject</label><input class="subject" value="${esc(r.mail.subject)}"></div><textarea class="body">${esc(r.mail.body)}</textarea><div class="row"><span class="from">from ${esc(r.mail.mailbox === "accounts" ? "accounts@bitz.ge" : "chat@bitz.ge")}${r.mail.inReplyTo ? ", reply in the thread of " + esc(r.mail.inReplyTo) : ""}. Edit anything, then send. Your edits teach Dato.</span><button data-act="mailsend">Send</button></div></div>` : ""}<div class="answer"><textarea rows="2" placeholder="${r.mail ? "or a note for Dato instead of sending" : "your answer, a decision, or a file name"}"></textarea><div class="row">${quick}<span class="hint">Ctrl+Enter</span><button class="ghost small" data-act="later">later</button><button data-act="answer">Answer</button></div></div>`;
+    ${(r.branches && r.branches.length) ? `<div class="answer"><div class="row" style="justify-content:flex-start"><button data-act="review">Review the text side by side</button><span class="hint">${r.branches.length} drafts. You read Zurab\x27s version, correct what you want, and one tap publishes.</span></div></div>` : ""}${r.mail && r.mail.channel === "linkedin" ? `<div class="mail"><div class="hdr"><label>To</label><input class="to" value="${esc(r.mail.to)}" readonly>${r.mail.search ? `<label>Find</label><a class="tool" href="${esc(r.mail.search)}" target="_blank" rel="noopener">Open LinkedIn search for ${esc(r.mail.to.split(" (")[0])}</a>` : ""}</div><textarea class="body">${esc(r.mail.body)}</textarea><div class="row"><span class="from">LinkedIn message. Copy it, paste it to them on LinkedIn, then tap. If you cannot find the person, answer "not found" below.</span><button class="ghost small" data-act="mailcopy">Copy text</button><button data-act="mailsend">I sent it</button></div></div>` : r.mail ? `<div class="mail"><div class="hdr"><label>To</label><input class="to" value="${esc(r.mail.to)}" placeholder="name@company.com"><label>Subject</label><input class="subject" value="${esc(r.mail.subject)}"></div><textarea class="body">${esc(r.mail.body)}</textarea><div class="row"><span class="from">from ${esc(r.mail.mailbox === "accounts" ? "accounts@bitz.ge" : "chat@bitz.ge")}${r.mail.inReplyTo ? ", reply in the thread of " + esc(r.mail.inReplyTo) : ""}. Edit anything, then send. Your edits teach Dato.</span><button data-act="mailsend">Send</button></div></div>` : ""}<div class="answer"><textarea rows="2" placeholder="${r.mail ? "or a note for Dato instead of sending" : "your answer, a decision, or a file name"}"></textarea><div class="row">${quick}<span class="hint">Ctrl+Enter</span><button class="ghost small" data-act="later">later</button><button data-act="answer">Answer</button></div></div>`;
 }
 function renderDesk() {
   const open = (snap.requests || []).filter(r => r.status !== "done" && !isWork(r)), done = (snap.requests || []).filter(r => r.status === "done").slice(-10).reverse();
@@ -521,11 +522,12 @@ $("rvSave").onclick = async () => {
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2600); }
 async function sendMail(card, btn) {
   const id = card.dataset.id, box = card.querySelector(".mail");
-  const to = box.querySelector(".to").value.trim(), subject = box.querySelector(".subject").value.trim(), text = box.querySelector(".body").value;
-  if (!to || !subject || !text.trim()) { toast("To, subject and text are needed"); return; }
-  if (!confirm("Send this mail to " + to + " now?")) return;
+  const linked = !box.querySelector(".subject");
+  const to = box.querySelector(".to").value.trim(), subject = linked ? "" : box.querySelector(".subject").value.trim(), text = box.querySelector(".body").value;
+  if (!to || (!linked && !subject) || !text.trim()) { toast("To, subject and text are needed"); return; }
+  if (!confirm(linked ? "Mark the LinkedIn message to " + to.split(" (")[0] + " as sent?" : "Send this mail to " + to + " now?")) return;
   btn.disabled = true; btn.textContent = "sending";
-  try { const r = await api("/requests/" + id + "/send", { method: "POST", body: JSON.stringify({ to, subject, text }) }); leave(card); toast("Sent to " + to + " (" + r.sent + ")"); refresh(); }
+  try { const r = await api("/requests/" + id + "/send", { method: "POST", body: JSON.stringify({ to, subject, text }) }); leave(card); toast(linked ? "Recorded. Dato tracks the follow-up." : "Sent to " + to + " (" + r.sent + ")"); refresh(); }
   catch (err) { alert("Not sent: " + err.message); btn.disabled = false; btn.textContent = "Send"; }
 }
 async function answerRequest(card, text) {
@@ -539,6 +541,7 @@ $("desk").addEventListener("click", (e) => {
   const card = e.target.closest(".card"), ta = card.querySelector(".answer textarea");
   if (b.dataset.act === "later") { card.style.display = "none"; return; }
   if (b.dataset.act === "mailsend") { sendMail(card, b); return; }
+  if (b.dataset.act === "mailcopy") { const t = card.querySelector(".mail .body").value; (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy text", 1200); }, () => { card.querySelector(".mail .body").select(); }); return; }
   if (b.dataset.act === "quick") { answerRequest(card, b.dataset.v); return; }
   if (b.dataset.act === "review") { openReview(card.dataset.id); return; }
   if (!ta.value.trim()) { ta.focus(); return; }
