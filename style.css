@@ -309,7 +309,7 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   /* the opened project (reference: a white sheet 20 / 15 px from the edges, radius 15, 34 px title, images 10 px in and 30 px apart) */
   #panel{grid-template-columns:1fr;overflow-y:auto;overscroll-behavior:contain;border-radius:15px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
   #panel::-webkit-scrollbar{display:none}
-  .pl{position:static;padding:42px 25px 0;gap:22px}
+  .pl{position:static;padding:58px 25px 0;gap:22px}
   .pl h1{font-size:34px;line-height:1.1;letter-spacing:-.05em}
   .pl p{font-size:14px;line-height:1.4;letter-spacing:-.02em;max-width:none}
   .chips{gap:4px;font-size:10px;margin-top:8px}
@@ -326,7 +326,7 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   .pr figure .vsnd{opacity:1;right:12px;bottom:12px;width:34px;height:34px;font-size:15px}   /* no hover on phones: always shown */
   .pr .txt:has(h2){padding-top:26px}
   #ring{display:none}
-  #close{position:fixed;top:auto;right:35px;bottom:max(30px,calc(env(safe-area-inset-bottom,0px) + 15px));width:40px;height:40px}
+  #close{position:fixed;top:max(22px,calc(env(safe-area-inset-top,0px) + 8px));right:27px;bottom:auto;width:44px;height:44px}   /* top right of the sheet, 44 px target; .pl clears it at the top */
   #close .pill{display:none}
   /* the neighbouring projects peek out at both sides like the reference's side sheets; a tap moves to them */
   .sliver{display:block;top:15vh;height:70vh;width:12px;border-radius:0 12px 12px 0;background:#444;z-index:39;transition:opacity .4s}
