@@ -32,6 +32,11 @@ const people = (() => {
     address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' }, sameAs: [...new Set(links)] };
 })();
 const cover = p => (p.home?.img || p.cover || 'assets/img/logo.svg');
+// gallery items are image paths (strings) or video objects { video, poster, sound }; for image lists a video stands in by its poster, never as the object itself
+const galleryImg = g => (typeof g === 'string' ? g : g && typeof g === 'object' ? (g.poster || g.image || null) : null);
+const projectImages = p => [p.cover, ...(p.gallery || []).map(galleryImg)].filter(Boolean);
+const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'bitz', alternateName: 'Bitz', url: abs(''), logo: abs('assets/img/logo.svg'),
+  founder: { '@id': people['@id'] }, sameAs: people.sameAs };
 
 function head(pg) {
   const alt = pg.alt, can = abs(pg.path);
@@ -77,7 +82,7 @@ for (const L of ['en', 'ka']) {
   // home
   pages.push({ path: pre(L), lang: L, alt: { en: '', ka: 'ge/' }, type: 'website', title: sp.title, description: sp.description, image: cover(featured[0] || projects[0]),
     images: featured.map(cover),
-    ld: [people, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
+    ld: [people, org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
     doc: `<h1>${esc(short(sp.title))}</h1><p>${esc(pick(overlays.profile?.lead, L))}</p>`
       + `<section><h2>${w.work}</h2><ul>${featured.map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)} - ${esc(P(p, L).blurb)}</li>`).join('')}</ul></section>`
       + `<section><h2>${w.all}</h2><ul>${projects.filter(p => !p.featured).map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)}</li>`).join('')}</ul></section>`
@@ -102,9 +107,9 @@ for (const L of ['en', 'ka']) {
     const u = L === 'ka' ? p.url.ge : p.url.en; if (!u) continue;
     const t = P(p, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.blurb;
     const meta = [p.client && `<li>${w.client}: ${esc(p.client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.join(', '))}</li>`].filter(Boolean).join('');
-    pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: [p.cover, ...(p.gallery || [])].filter(Boolean),
+    pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: projectImages(p),
       ld: [people, { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
-        image: [p.cover, ...(p.gallery || [])].filter(Boolean).slice(0, 12).map(abs), dateCreated: p.year || undefined, keywords: (p.cats || []).join(', ') || undefined,
+        image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, keywords: (p.cats || []).join(', ') || undefined,
         creator: { '@id': people['@id'] }, ...(p.client ? { sourceOrganization: { '@type': 'Organization', name: p.client } } : {}), ...(p.link ? { sameAs: p.link } : {}) },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.home, item: abs(pre(L)) }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
       doc: `<article><h1>${esc(t.title)}</h1><p>${esc(t.blurb)}</p>${meta ? `<ul>${meta}</ul>` : ''}${paras(t.sections)}${creditsOf(p, L)}${p.link ? `<p>${a(p.link, w.live)}</p>` : ''}</article>`
