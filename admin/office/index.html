@@ -174,7 +174,11 @@
   .field .en i { font-style:normal; letter-spacing:.08em; text-transform:uppercase; font-size:10px; margin-right:6px; }
   .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
   .pair .col { min-width:0; display:grid; gap:6px; align-content:start; }
-  .pair .who { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); }
+  .pair .who { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); display:flex; align-items:center; gap:10px; }
+  .pair .who .copy { font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--fg); background:none; border:1px solid var(--line); border-radius:999px; padding:3px 9px; cursor:pointer; }
+  .pair .who .copy:hover { border-color:var(--fg); }
+  #review .bar2 .tool { font-size:12px; color:var(--mute); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:5px 10px; margin-right:8px; white-space:nowrap; }
+  #review .bar2 .tool:hover { color:var(--fg); border-color:var(--fg); }
   .pair .draft { white-space:pre-wrap; background:#0a0a0a; border:1px solid var(--line); border-radius:14px; padding:12px 14px; line-height:1.55; font-size:15px; overflow-wrap:anywhere; color:#d6d6d6; }
   .pair textarea { min-height:100%; line-height:1.55; font-size:15px; resize:vertical; field-sizing:content; }
   .pair .draft, .pair textarea { font-family:Moncero,"Noto Sans Georgian","Segoe UI",system-ui,sans-serif; }
@@ -294,7 +298,7 @@
 </main>
 
 <div class="toast" id="toast"></div>
-<div id="review" hidden><div class="bar2"><h2 id="rvTitle">Review</h2><span class="count" id="rvCount"></span><button class="ghost small" id="rvClose">Close</button></div><div class="body" id="rvBody"></div><div class="foot"><span class="count" id="rvCount2"></span><button class="ghost" id="rvCancel">Cancel</button><button id="rvSave">Approve and publish</button></div></div>
+<div id="review" hidden><div class="bar2"><h2 id="rvTitle">Review</h2><span class="count" id="rvCount"></span><a class="tool" href="https://textgens.com/niche-tools/georgian-paraphraser/" target="_blank" rel="noopener" title="Opens the Georgian paraphraser in a new tab. Copy a draft, paste it there, paste the result into Your version.">Paraphraser</a><button class="ghost small" id="rvClose">Close</button></div><div class="body" id="rvBody"></div><div class="foot"><span class="count" id="rvCount2"></span><button class="ghost" id="rvCancel">Cancel</button><button id="rvSave">Approve and publish</button></div></div>
 <aside id="panel"><button class="ghost close" id="panelClose">close</button><div id="panelBody"></div>
   <div id="teach"><h4>Teach <span id="teachWho"></span></h4><p class="muted" style="font-size:13px;margin:0 0 8px">Links, a site, a book, an instruction, or a file. The seat studies it, writes what it learned into its notes, and works by it from then on.</p><textarea id="teachText" rows="3" placeholder="Paste links or write what to learn and why"></textarea><label class="drop" style="margin-top:8px;padding:14px"><input type="file" id="teachFile"><span class="label">Add a file (PDF, book, images, text)</span><div class="picked" id="teachPicked"></div></label><div class="bar" style="margin-top:6px"><i id="teachBar"></i></div><div style="display:flex;justify-content:flex-end;margin-top:8px;gap:8px"><button id="teachSend">Give it to the seat</button></div></div></aside>
 
@@ -479,7 +483,7 @@ async function openReview(id) {
       const k = n++;
       html += `<div class="field" data-k="${k}"><div class="fl"><b>${esc(f.label.split(" - ").slice(1).join(" - "))}</b><span class="muted wc">${wc(f.en)} words in English, ${wc(f.draft)} in Georgian</span>${f.old ? `<span class="muted">was live: ${esc(f.old.slice(0, 80))}${f.old.length > 80 ? "..." : ""}</span>` : `<span class="muted">new</span>`}<span class="tag" hidden>changed</span><button class="ghost small" data-act="reset" hidden>reset</button></div>
         ${f.en ? `<div class="en"><i>English</i>${esc(f.en)}</div>` : ""}
-        <div class="pair"><div class="col"><span class="who">Zurab wrote</span><div class="draft">${esc(f.draft)}</div></div><div class="col"><span class="who">Your version</span><textarea rows="${f.long ? 6 : 2}">${esc(f.draft)}</textarea></div></div></div>`;
+        <div class="pair"><div class="col"><span class="who">Zurab wrote <button type="button" class="copy" data-act="copy">Copy</button></span><div class="draft">${esc(f.draft)}</div></div><div class="col"><span class="who">Your version</span><textarea rows="${f.long ? 6 : 2}">${esc(f.draft)}</textarea></div></div></div>`;
     }
   }
   rv.flat = groups.flatMap(g => g.fields.map(f => ({ branch: g.branch, file: g.file, ...f })));
@@ -489,7 +493,10 @@ async function openReview(id) {
 function rvCount() { const c = [...document.querySelectorAll("#review .field.changed")].length; const t = c ? c + " of " + rv.flat.length + " corrected" : rv.flat.length + " fields, nothing corrected yet"; $("rvCount").textContent = t; $("rvCount2").textContent = t; }
 function closeReview() { $("review").hidden = true; document.body.style.overflow = ""; rv = null; }
 $("rvBody").addEventListener("input", (e) => { const f = e.target.closest(".field"); if (!f) return; const k = +f.dataset.k; const ch = e.target.value !== rv.flat[k].draft; f.classList.toggle("changed", ch); f.querySelector(".tag").hidden = !ch; f.querySelector('[data-act="reset"]').hidden = !ch; rvCount(); });
-$("rvBody").addEventListener("click", (e) => { const b = e.target.closest('[data-act="reset"]'); if (!b) return; const f = b.closest(".field"); const ta = f.querySelector("textarea"); ta.value = rv.flat[+f.dataset.k].draft; ta.dispatchEvent(new Event("input", { bubbles: true })); });
+$("rvBody").addEventListener("click", async (e) => {
+  const cp = e.target.closest('[data-act="copy"]');
+  if (cp) { const f = cp.closest(".field"); const text = rv.flat[+f.dataset.k].draft; try { await navigator.clipboard.writeText(text); } catch { const r = document.createRange(); r.selectNodeContents(f.querySelector(".draft")); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } cp.textContent = "Copied"; setTimeout(() => { cp.textContent = "Copy"; }, 1200); return; }
+  const b = e.target.closest('[data-act="reset"]'); if (!b) return; const f = b.closest(".field"); const ta = f.querySelector("textarea"); ta.value = rv.flat[+f.dataset.k].draft; ta.dispatchEvent(new Event("input", { bubbles: true })); });
 const rvLeave = () => { if (rv && document.querySelector("#review .field.changed") && !confirm("Close without saving your corrections?")) return; closeReview(); };
 $("rvClose").onclick = rvLeave; $("rvCancel").onclick = rvLeave;
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("review").hidden) rvLeave(); });
