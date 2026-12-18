@@ -473,7 +473,7 @@ $("desk").addEventListener("click", (e) => {
 $("desk").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { const card = e.target.closest(".card"); if (card && e.target.value.trim()) answerRequest(card, e.target.value.trim()); } });
 $("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("send").click(); });
 function renderJobs() {
-  const jobs = (snap.jobs || []).slice().reverse().slice(0, 8);
+  const jobs = (snap.jobs || []).filter(j => j.kind !== "work").slice().reverse().slice(0, 8);
   $("jobs").innerHTML = jobs.map(j => `<div class="card ${j.status}"><div class="meta"><span>${tbilisi(j.created)}</span><span>${j.status}</span>${j.kind === "desk" ? "<span>desk</span>" : ""}</div><div class="what">${esc(j.text).slice(0, 400)}</div>${j.reply ? `<div class="reply">${esc(j.reply)}</div>` : ""}</div>`).join("");
 }
 $("send").onclick = async () => {
