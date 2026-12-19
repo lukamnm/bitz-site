@@ -1,0 +1,18 @@
+{
+  "_readme": "The ids the page uses (index.html, window.BITZ_ANALYTICS). Change them in both places.",
+  "ga4": {
+    "property": "properties/549177846",
+    "account": "accounts/404031939",
+    "stream": "properties/549177846/dataStreams/15403490771",
+    "measurementId": "G-8FL7DF2ZR0",
+    "timeZone": "Asia/Tbilisi",
+    "reader": "bitz-analytics-reader@bitz-agents-504909.iam.gserviceaccount.com (read-only service account, .secrets/ga-service-account.json)"
+  },
+  "clarity": {
+    "projectId": "",
+    "note": "Microsoft Clarity: free heatmaps and session recordings. Luka creates the project at clarity.microsoft.com and gives the id; the page loads it only when filled in."
+  },
+  "searchConsole": {
+    "site": "sc-domain:bitz.ge or https://bitz.ge/ as in tools/gdata.js"
+  }
+}

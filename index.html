@@ -22,6 +22,7 @@
 // utm tags. This tells the office on Luka's laptop which company is on the site and which pages it opens, for the rest of the visit.
 // Nothing about the visitor is stored or sent: the company tag, the source, the page, the language and the screen width. No cookies.
 // The tags are taken off the address bar. When the office is offline the call fails silently and the site is unaffected.
+window.__bitzLanding = location.href;   // the address as it arrived, with its utm tags, for the analytics below
 (() => { try {
   const q = new URLSearchParams(location.search); const K = 'bitzGo'; let v = null;
   if (q.get('utm_medium') === 'outreach' && q.get('utm_campaign')) {
@@ -37,6 +38,55 @@
       body: JSON.stringify({ campaign: v.c, source: v.s, path: p, lang: document.documentElement.lang, w: innerWidth }) }).catch(() => {}); };
   const push = history.pushState.bind(history); history.pushState = function () { push.apply(history, arguments); setTimeout(ping, 50); };
   addEventListener('popstate', () => setTimeout(ping, 50)); ping();
+} catch (e) {} })();
+</script>
+<script>
+// analytics (2026-12-19, measurement plan: bitz-agents/studio/analytics/measurement-plan.md). Google Analytics 4 on every page with consent
+// mode v2: visitors in the EU, EEA, UK and Switzerland get no cookies (cookieless pings only) until they agree, everyone else the standard
+// measurement. The site is one page that changes its address, so page_view is sent here on every address change (send_page_view is off),
+// plus the site's own events: project_view, story_view, blog_view, profile_view, contact_view, lang_switch, nav_click, shot_nav,
+// live_project_click, outbound_click, contact_click. ?internal=1 once marks this browser as internal traffic. ?preview measures nothing.
+// Microsoft Clarity (heatmaps, recordings) loads only when its id is filled in. The ids are recorded in tools/analytics.json too.
+window.BITZ_ANALYTICS = { ga4: 'G-8FL7DF2ZR0', clarity: '' };
+(() => { try {
+  const A = window.BITZ_ANALYTICS, landing = window.__bitzLanding || location.href, Q = new URLSearchParams(location.search);
+  if (!A.ga4 || Q.has('preview')) return;
+  const ls = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch (e) { return null; } };
+  if (Q.has('internal')) ls('bitzInternal', '1');
+  const internal = ls('bitzInternal') === '1';
+  window.dataLayer = window.dataLayer || []; const gtag = function () { dataLayer.push(arguments); }; window.gtag = gtag;
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+  gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied',
+    region: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'IS', 'LI', 'NO', 'GB', 'CH'] });
+  gtag('js', new Date());
+  const baseEl = document.querySelector('base'), base = baseEl ? new URL(baseEl.href).pathname : '/';
+  const rel = () => { const p = decodeURI(location.pathname); return (p.startsWith(base) ? p.slice(base.length) : p.replace(/^\//, '')); };
+  const page = () => { const r = rel(), lang = r.startsWith('ge/') ? 'ka' : 'en', s = (lang === 'ka' ? r.slice(3) : r).split('/').filter(Boolean); return { rel: r, lang, section: s[0] || 'home', item: s[1] || '' }; };
+  const common = () => Object.assign({ site_lang: page().lang }, internal ? { traffic_type: 'internal' } : {});
+  gtag('config', A.ga4, Object.assign({ send_page_view: false, page_location: landing }, common()));
+  const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(A.ga4); document.head.appendChild(g);
+  const ev = (name, params) => gtag('event', name, Object.assign({}, common(), params || {}));
+  const VIEW = { portfolio: 'project_view', stories: 'story_view', blog: 'blog_view', about: 'profile_view', contact: 'contact_view' };
+  let last = null;
+  const view = (first) => { const p = page(); if (p.rel === last) return; last = p.rel;
+    ev('page_view', { page_location: first ? landing : location.href, page_path: location.pathname, page_title: document.title });
+    if (VIEW[p.section]) ev(VIEW[p.section], { section: p.section, item: p.item }); };
+  view(true);
+  for (const k of ['pushState', 'replaceState']) { const f = history[k].bind(history); history[k] = function () { f.apply(history, arguments); setTimeout(() => view(false), 0); }; }
+  addEventListener('popstate', () => setTimeout(() => view(false), 0));
+  document.addEventListener('click', (e) => { try {
+    const a = e.target.closest('a[href]'), b = e.target.closest('button'), p = page();
+    if (b && b.id === 'langBtn') return ev('lang_switch', { to: p.lang === 'ka' ? 'en' : 'ka' });
+    if (b && b.closest('#shotsNav')) return ev('shot_nav', { from: p.section });
+    const ui = (a || b) && (a || b).dataset.ui; if (ui) ev('nav_click', { nav: ui, from: p.section });
+    if (!a) return; const href = a.getAttribute('href') || '';
+    if (href.startsWith('mailto:')) return ev('contact_click', { method: 'email', from: p.section });
+    if (href.startsWith('tel:')) return ev('contact_click', { method: 'phone', from: p.section });
+    if (!/^https?:/.test(href)) return; let u; try { u = new URL(href); } catch (x) { return; }
+    if (u.hostname.replace(/^www\./, '') === location.hostname.replace(/^www\./, '')) return;
+    ev(a.closest('.lnk') ? 'live_project_click' : 'outbound_click', { link_url: u.href, link_domain: u.hostname, project: p.item, from: p.section });
+  } catch (x) {} }, true);
+  if (A.clarity) (function (c, l, a, r, i, t, y) { c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); }; t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i; y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y); })(window, document, 'clarity', 'script', A.clarity);
 } catch (e) {} })();
 </script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>

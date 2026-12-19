@@ -173,10 +173,21 @@ const rootRules = BASE === '/' ? fs.readFileSync(new URL('./root-htaccess.txt', 
 // outreach links (Luka, 2026-12-19): mails and LinkedIn messages point at bitz.ge/go/<company> (LinkedIn, visible in the text) and
 // bitz.ge/go/<company>-mail (behind the Bitz.ge link in a mail). Both land on the home page with utm tags; the page's beacon (index.html)
 // tells the office that the company opened the site. 302 so nothing caches it. Only on the live root; the pattern is generic, no deploy per company.
+// Named short links (tools/links.json, managed with bitz-agents/tools/link.js): bitz.ge/go/<name> -> its target with utm tags.
+// Post links: bitz.ge/go/<platform>/<campaign> -> home with utm_source=<platform>, utm_medium=post. Both before the outreach rules.
+const LINKS = JSON.parse(fs.readFileSync(new URL('./links.json', import.meta.url), 'utf8'));
+const PLATFORMS = { ig: 'instagram', x: 'x', li: 'linkedin', fb: 'facebook', tg: 'telegram', yt: 'youtube', be: 'behance' };
+const utm = (o, extra) => Object.entries(Object.assign({ utm_source: o.source, utm_medium: o.medium, utm_campaign: o.campaign, utm_content: o.content }, extra || {})).filter(([, v]) => v).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&');
+const target = (to, q) => `https://bitz.ge${to.startsWith('/') ? to : '/' + to}${to.includes('?') ? '&' : '?'}${q}`;
+const namedRules = Object.entries(LINKS).filter(([k, v]) => /^[a-z0-9-]+$/.test(k) && v && v.source).map(([k, v]) => `RewriteRule ^go/${k}/?$ ${target(v.to || '/', utm(v))} [R=302,L,NE]`);
+const platformRules = Object.entries(PLATFORMS).map(([k, src]) => `RewriteRule ^go/${k}/([a-z0-9-]+)/?$ https://bitz.ge/?utm_source=${src}&utm_medium=post&utm_campaign=$1 [R=302,L,NE]`);
 const goRules = BASE === '/' ? [
-  '# outreach links: /go/<company> (LinkedIn) and /go/<company>-mail (mail) -> home with utm tags, counted by the office beacon',
+  '# tracked links (studio/analytics/utm-standard.md): named short links (tools/links.json), post links /go/<platform>/<campaign>,',
+  '# outreach links /go/<company> (LinkedIn) and /go/<company>-mail (mail). All land with utm tags; the page beacon reports outreach visits.',
   '<IfModule mod_rewrite.c>',
   'RewriteEngine On',
+  ...namedRules,
+  ...platformRules,
   'RewriteRule ^go/([a-z0-9]+)-mail/?$ https://bitz.ge/?utm_source=email&utm_medium=outreach&utm_campaign=$1 [R=302,L,NE]',
   'RewriteRule ^go/([a-z0-9]+)/?$ https://bitz.ge/?utm_source=linkedin&utm_medium=outreach&utm_campaign=$1 [R=302,L,NE]',
   '</IfModule>',

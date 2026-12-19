@@ -1,0 +1,10 @@
+{
+  "_readme": "Named short links: bitz.ge/go/<name> -> target with utm tags. Managed with `node tools/link.js` in bitz-agents (list, add, utm). The page builder (tools/pages.mjs) turns this into redirect rules at deploy. Names: letters, digits, hyphens. Sources and mediums per studio/analytics/utm-standard.md.",
+  "ig":  { "to": "/", "source": "instagram", "medium": "bio", "campaign": "profile", "note": "Instagram bio link" },
+  "x":   { "to": "/", "source": "x", "medium": "bio", "campaign": "profile", "note": "X profile link" },
+  "li":  { "to": "/", "source": "linkedin", "medium": "bio", "campaign": "profile", "note": "LinkedIn profile and page link" },
+  "fb":  { "to": "/", "source": "facebook", "medium": "bio", "campaign": "profile", "note": "Facebook page link" },
+  "tg":  { "to": "/", "source": "telegram", "medium": "bio", "campaign": "profile", "note": "Telegram profile link" },
+  "sig": { "to": "/", "source": "email", "medium": "signature", "campaign": "signature", "note": "the bitz.ge link in every mail signature that is not outreach" },
+  "qr":  { "to": "/", "source": "print", "medium": "qr", "campaign": "card", "note": "the QR code on the business card and printed material" }
+}

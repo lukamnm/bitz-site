@@ -314,6 +314,10 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
     <h2><button class="foldbtn" type="button">Clients pipeline <span class="chev"></span></button></h2>
     <div class="foldbody"><div id="pipeline"></div></div>
   </section>
+  <section class="fold" data-fold="analytics">
+    <h2><button class="foldbtn" type="button">Where visitors come from <span class="chev"></span></button></h2>
+    <div class="foldbody"><div id="analytics"></div></div>
+  </section>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -621,6 +625,27 @@ function renderSide() {
   const p = snap.pipeline || [], count = {}; for (const x of p) count[x.stage] = (count[x.stage] || 0) + 1;
   $("pipeline").innerHTML = p.length ? `<div class="muted" style="margin-bottom:8px">${Object.entries(count).map(([k,v]) => k + " " + v).join(", ")}</div>` + p.slice(-20).reverse().map(x => `<div class="task">${esc(x.company || x.name || x.id)}<div class="m"><span class="tag">${esc(x.stage)}</span><span>${esc((x.updated || x.created || "").slice(0,10))}</span>${x.visits ? `<span class="ok">opened the site: ${esc(visitText(x.visits))}</span>` : ""}</div></div>`).join("") : `<div class="muted">pipeline is empty, waiting for the client profile</div>`;
 }
+function renderAnalytics() {
+  const el = $("analytics"); if (!el) return; const a = snap.analytics;
+  if (!a || !a.overview) { el.innerHTML = `<div class="muted">Keti's numbers arrive here: Google Analytics 4 is on every page since 19 Dec, the last 7 days refresh every 6 hours. Until then: <code>node tools/gdata.js ga4 campaigns 7</code>.</div>`; return; }
+  const pick = (v) => (v && typeof v === "object") ? (v.current != null ? v.current : v.cur != null ? v.cur : v.value) : v;
+  const prev = (v) => (v && typeof v === "object") ? (v.previous != null ? v.previous : v.prev) : undefined;
+  const M = a.overview.metrics || {};
+  const kpis = Object.entries(M).slice(0, 6).map(([k, v]) => { const c = pick(v), p = prev(v); return `<div class="task"><b>${esc(String(c == null ? "-" : c))}</b> ${esc(k.replace(/([A-Z])/g, " $1").toLowerCase())}${p != null ? `<div class="m"><span>was ${esc(String(p))}</span></div>` : ""}</div>`; }).join("");
+  const srcs = ((a.campaigns && a.campaigns.campaigns) || []).slice(0, 8).map(c => `<div class="task">${esc(c.source)} / ${esc(c.medium)}${c.campaign && !/^\(/.test(c.campaign) ? " / " + esc(c.campaign) : ""}<div class="m"><span class="tag">${esc(String(c.sessions))} ${c.sessions === 1 ? "visit" : "visits"}</span><span>${esc(String(c.users))} ${c.users === 1 ? "visitor" : "visitors"}</span>${c.keyEvents ? `<span class="ok">${esc(String(c.keyEvents))} key events</span>` : ""}</div></div>`).join("");
+  const vis = Object.values(snap.visits || {}).sort((x, y) => (y.last || "").localeCompare(x.last || "")).slice(0, 8).map(v => `<div class="task">${esc(v.campaign)}<div class="m"><span class="ok">${esc(visitText(v))}</span></div></div>`).join("");
+  const land = ((a.landing && a.landing.landing) || []).slice(0, 5).map(l => `<div class="task">${esc(l.page)}<div class="m"><span class="tag">${esc(String(l.sessions))}</span><span>${esc(String(l.engagementRate))}% engaged</span></div></div>`).join("");
+  const want = ["page_view", "project_view", "contact_click", "live_project_click", "lang_switch", "story_view", "profile_view", "contact_view", "outbound_click"];
+  const evs = ((a.events && a.events.events) || []).filter(e => want.includes(e.event)).map(e => `<div class="task">${esc(e.event)}<div class="m"><span class="tag">${esc(String(e.count))}</span><span>${esc(String(e.users))} ${e.users === 1 ? "visitor" : "visitors"}</span></div></div>`).join("");
+  const proj = ((a.projects && a.projects.projects) || []).slice(0, 6).map(p => `<div class="task">${esc(p.page)}<div class="m"><span class="tag">${esc(String(p.views))} views</span><span>${esc(String(p.secondsPerUser))} s per visitor</span></div></div>`).join("");
+  const block = (title, html, empty) => `<div class="muted" style="margin:10px 0 4px">${title}</div>` + (html || `<div class="muted">${empty}</div>`);
+  el.innerHTML = `<div class="muted">last ${esc(String(a.days))} days to yesterday, GA4, updated ${esc(tbilisi(a.at))}</div>${kpis}`
+    + block("Where they came from (source / medium / campaign)", srcs, "no sessions yet")
+    + block("Outreach companies that opened the site", vis, "none yet")
+    + block("Landing pages", land, "nothing yet")
+    + block("What they did", evs, "no events yet: the tag went live on 19 Dec, GA4 shows a day's data by the next morning")
+    + block("Projects opened", proj, "none yet");
+}
 const jobOpen = {};
 const MODEL_NOTE = { haiku: "fastest and cheapest, fine for checks and reports", sonnet: "the everyday choice", opus: "slowest and strongest, for writing and judgement" };
 function modelHtml(id) {
@@ -698,7 +723,7 @@ document.addEventListener("click", (e) => {
   const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy Georgian", 1200); };
   (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => { const r = document.createRange(); r.selectNodeContents(src); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); try { document.execCommand("copy"); done(); } catch {} });
 }, true);
-function render() { renderFloor(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
+function render() { renderFloor(); renderAnalytics(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
 function setOpen(ok, msg) { $("dotOpen").className = "dot " + (ok ? "ok" : "bad"); $("openText").textContent = msg; }
 async function refresh() {
   if (!token || document.hidden) return;
