@@ -35,7 +35,7 @@ const cover = p => (p.home?.img || p.cover || 'assets/img/logo.svg');
 // gallery items are image paths (strings) or video objects { video, poster, sound }; for image lists a video stands in by its poster, never as the object itself
 const galleryImg = g => (typeof g === 'string' ? g : g && typeof g === 'object' ? (g.poster || g.image || null) : null);
 const projectImages = p => [p.cover, ...(p.gallery || []).map(galleryImg)].filter(Boolean);
-const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'bitz', alternateName: 'Bitz', url: abs(''), logo: abs('assets/img/logo.svg'),
+const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'Bitz', alternateName: 'bitz', url: abs(''), logo: abs('assets/img/logo.svg'),
   founder: { '@id': people['@id'] }, sameAs: people.sameAs };
 
 function head(pg) {
@@ -82,7 +82,7 @@ for (const L of ['en', 'ka']) {
   // home
   pages.push({ path: pre(L), lang: L, alt: { en: '', ka: 'ge/' }, type: 'website', title: sp.title, description: sp.description, image: cover(featured[0] || projects[0]),
     images: featured.map(cover),
-    ld: [people, org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
+    ld: [people, org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'Bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
     doc: `<h1>${esc(short(sp.title))}</h1><p>${esc(pick(overlays.profile?.lead, L))}</p>`
       + `<section><h2>${w.work}</h2><ul>${featured.map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)} - ${esc(P(p, L).blurb)}</li>`).join('')}</ul></section>`
       + `<section><h2>${w.all}</h2><ul>${projects.filter(p => !p.featured).map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)}</li>`).join('')}</ul></section>`
@@ -120,7 +120,7 @@ for (const L of ['en', 'ka']) {
     const u = L === 'ka' ? s.url.ge : s.url.en; if (!u) continue;
     const t = Sx(s, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.excerpt;
     pages.push({ path: u, lang: L, alt: { en: s.url.en, ka: s.url.ge }, type: 'article', title, description: desc, image: s.cover || cover(projects[0]), published: s.date, images: [s.cover].filter(Boolean),
-      ld: [people, { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: t.title, description: desc, inLanguage: L,
+      ld: [people, { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
         image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).join(', ') || undefined },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.blog, item: abs(pre(L) + 'stories/') }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
       doc: `<article><h1>${esc(t.title)}</h1><time datetime="${esc(s.date)}">${esc(s.date.slice(0, 10))}</time><p>${esc(t.excerpt)}</p>${paras(t.sections)}</article><p>${a(pre(L) + 'stories/', w.blog)}</p>` });
