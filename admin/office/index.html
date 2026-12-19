@@ -49,19 +49,46 @@
   .floor .wall:after { content:""; position:absolute; left:0; right:0; bottom:-.9cqw; height:.3cqw; background:rgba(0,0,0,.18); }
   .floor .win { position:absolute; top:2.2cqw; width:6cqw; height:3.6cqw; background:#9fd4ea; border:.45cqw solid #fff; box-shadow:0 0 0 .3cqw #a89880; }
   .floor .win:before, .floor .win:after { content:""; position:absolute; background:#fff; } .floor .win:before { left:50%; top:0; bottom:0; width:.35cqw; margin-left:-.17cqw; } .floor .win:after { top:50%; left:0; right:0; height:.35cqw; margin-top:-.17cqw; }
-  .floor .board { position:absolute; left:3%; top:16%; width:14cqw; height:7cqw; background:#f7f3ea; border:.4cqw solid #7a6a55; box-shadow:.3cqw .3cqw 0 rgba(0,0,0,.15); }
+  .floor .room { position:absolute; top:13.5%; height:32%; border:.45cqw solid rgba(110,145,170,.8); background:rgba(190,215,230,.22); border-radius:.5cqw; box-shadow:inset 0 0 0 .25cqw rgba(255,255,255,.4); }
+  .floor .room.office { left:2%; width:23%; } .floor .room.meet { right:2%; width:27%; }
+  .floor .lbl { position:absolute; left:.9cqw; top:.5cqw; font-size:.8cqw; color:#6b5a46; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+  .floor .shelf { position:absolute; right:1cqw; top:2.6cqw; width:5cqw; height:6.2cqw; background:#6f5238; border:.3cqw solid #4e3824; border-radius:.2cqw; }
+  .floor .shelf:before, .floor .shelf:after { content:""; position:absolute; left:.35cqw; right:.35cqw; height:1.7cqw; background:repeating-linear-gradient(90deg,#d9534f 0 .55cqw,#4a90d9 .55cqw 1.05cqw,#f3b23a 1.05cqw 1.5cqw,#3f9b4f 1.5cqw 2.1cqw,#e9dcc3 2.1cqw 2.35cqw); box-shadow:0 .3cqw 0 #4e3824; }
+  .floor .shelf:before { top:.5cqw; } .floor .shelf:after { top:3.2cqw; }
+  .floor .rtable { position:absolute; left:50%; top:62%; width:9.5cqw; height:5.6cqw; transform:translate(-50%,-50%); background:#c9a46a; border:.35cqw solid #8a6a48; border-radius:50%; box-shadow:inset 0 .7cqw 0 #dbb87e, .2cqw .3cqw 0 rgba(0,0,0,.12); }
+  .floor .rtable i { position:absolute; width:1.9cqw; height:1.6cqw; background:#3b3f47; border-radius:.3cqw; box-shadow:inset 0 .4cqw 0 #52596a; }
+  .floor .rtable i:nth-child(1) { left:22%; top:-2.3cqw; } .floor .rtable i:nth-child(2) { left:58%; top:-2.3cqw; } .floor .rtable i:nth-child(3) { left:22%; bottom:-2.3cqw; } .floor .rtable i:nth-child(4) { left:58%; bottom:-2.3cqw; }
+  .floor .kitchen { position:absolute; left:28%; top:14.5%; width:21cqw; height:6.4cqw; }
+  .floor .counter { position:absolute; left:0; bottom:0; width:13.5cqw; height:3.3cqw; background:#9aa3ad; border:.3cqw solid #5f6872; border-radius:.3cqw; box-shadow:inset 0 .9cqw 0 #c3cad2; }
+  .floor .counter:after { content:""; position:absolute; left:2.6cqw; top:.45cqw; width:3.2cqw; height:1.5cqw; background:#dfe6ec; border:.25cqw solid #5f6872; border-radius:.3cqw; }
+  .floor .fridge { position:absolute; left:14.6cqw; bottom:0; width:3.4cqw; height:6.2cqw; background:#f2f2f2; border:.3cqw solid #8b949e; border-radius:.3cqw; box-shadow:inset 0 -2.4cqw 0 #e1e5ea; }
+  .floor .fridge:after { content:""; position:absolute; left:.45cqw; top:1cqw; width:.4cqw; height:2.2cqw; background:#8b949e; }
+  .floor .cooler { position:absolute; left:19cqw; bottom:0; width:2.1cqw; height:4.2cqw; background:#fff; border:.3cqw solid #8b949e; border-radius:.2cqw; }
+  .floor .cooler:before { content:""; position:absolute; left:.2cqw; top:-2cqw; width:1.1cqw; height:2.1cqw; background:#8fd0f0; border:.25cqw solid #5aa9ff; border-radius:.4cqw .4cqw 0 0; }
+  .floor .ltable { position:absolute; left:58%; top:36%; width:5cqw; height:2.4cqw; background:#b98650; border:.3cqw solid #7f5a33; border-radius:.3cqw; box-shadow:inset 0 .6cqw 0 #d19b5f; }
+  .floor .printer { position:absolute; left:29%; top:38.5%; width:3.8cqw; height:2.6cqw; background:#d8dde3; border:.3cqw solid #6b7480; border-radius:.3cqw; }
+  .floor .printer:after { content:""; position:absolute; left:.6cqw; top:-.75cqw; width:2.2cqw; height:.9cqw; background:#fff; border:.2cqw solid #6b7480; }
+  .floor .clock { position:absolute; left:50%; top:1.9cqw; width:3.4cqw; height:3.4cqw; transform:translateX(-50%); border-radius:50%; background:#fff; border:.35cqw solid #3b3f47; }
+  .floor .clock:before, .floor .clock:after { content:""; position:absolute; left:50%; bottom:50%; width:.3cqw; background:#3b3f47; transform-origin:bottom center; margin-left:-.15cqw; }
+  .floor .clock:before { height:1.1cqw; transform:rotate(300deg); } .floor .clock:after { height:.8cqw; transform:rotate(90deg); }
+  .floor .pod { position:absolute; top:47%; height:48.5%; width:30%; background:rgba(120,90,60,.09); border:.35cqw solid rgba(107,90,70,.32); border-radius:.6cqw; }
+  .floor .pod .divider { position:absolute; left:4%; right:4%; top:44.5%; height:.9cqw; background:#8f9aa6; border:.25cqw solid #5f6872; border-radius:.2cqw; }
+  .floor .pod .lbl { left:50%; top:auto; bottom:.35cqw; transform:translateX(-50%); font-size:.75cqw; color:#8a7458; }
+  .floor .door { position:absolute; left:50%; bottom:0; width:7cqw; height:1.2cqw; transform:translateX(-50%); background:#8a7458; border-radius:.3cqw .3cqw 0 0; }
+  .floor .door:after { content:"entrance"; position:absolute; left:50%; bottom:1.3cqw; transform:translateX(-50%); font-size:.75cqw; color:#8a7458; white-space:nowrap; }
+  .floor .board { position:absolute; left:50%; top:2.2cqw; transform:translateX(-50%); width:13cqw; height:5.4cqw; background:#f7f3ea; border:.4cqw solid #7a6a55; box-shadow:.3cqw .3cqw 0 rgba(0,0,0,.15); }
   .floor .board i { position:absolute; width:2cqw; height:2cqw; } .floor .board i:nth-child(1){left:1cqw;top:1cqw;background:#ffd166} .floor .board i:nth-child(2){left:3.6cqw;top:1.4cqw;background:#8fd3ff} .floor .board i:nth-child(3){left:6.4cqw;top:.8cqw;background:#ff9e9e} .floor .board i:nth-child(4){left:1.6cqw;top:3.9cqw;background:#b9f6ca}
   .floor .board b { position:absolute; right:.8cqw; bottom:.5cqw; font-size:1.1cqw; color:#7a6a55; font-weight:400; }
-  .floor .poster { position:absolute; right:3%; top:16%; width:9cqw; height:5cqw; background:#1d1f24; color:#fff; font-size:1.2cqw; line-height:1.2; padding:.7cqw; box-shadow:.3cqw .3cqw 0 rgba(0,0,0,.15); }
+  .floor .poster { position:absolute; left:52%; top:14.5%; width:9cqw; height:5cqw; background:#1d1f24; color:#fff; font-size:1.2cqw; line-height:1.2; padding:.7cqw; box-shadow:.3cqw .3cqw 0 rgba(0,0,0,.15); }
   .floor .poster small { display:block; color:#9aa3b2; font-size:.8cqw; }
   .floor .plant { position:absolute; width:3cqw; height:3.6cqw; }
   .floor .plant:before { content:""; position:absolute; left:.6cqw; bottom:0; width:1.8cqw; height:1.4cqw; background:#b5651d; border-radius:.2cqw; }
   .floor .plant:after { content:""; position:absolute; left:0; top:0; width:3cqw; height:2.6cqw; background:#3f9b4f; border-radius:50% 50% 40% 40%; box-shadow:inset -.5cqw -.5cqw 0 #2f7a3c; }
-  .floor .rug { position:absolute; left:36%; top:22%; width:28%; height:16%; background:#c9b79a; border:.4cqw solid #b3a083; opacity:.6; }
-  .floor .sofa { position:absolute; left:3%; top:31%; width:11cqw; height:4.2cqw; background:#d98b4a; border:.4cqw solid #a9652f; border-radius:.6cqw; box-shadow:inset 0 .9cqw 0 #e8a46a; }
-  .floor .coffee { position:absolute; right:4%; top:30%; width:3cqw; height:4cqw; background:#3b3f47; border-radius:.3cqw; }
-  .floor .coffee:after { content:""; position:absolute; left:.7cqw; top:1cqw; width:1.6cqw; height:.9cqw; background:#52d273; }
-  .floor .sign { position:absolute; left:50%; bottom:2%; transform:translateX(-50%); font-size:1cqw; color:#8a7458; }
+  .floor .rug { position:absolute; left:50%; top:24%; width:19%; height:19%; background:#c9b79a; border:.4cqw solid #b3a083; opacity:.6; }
+  .floor .sofa { position:absolute; left:52%; top:27%; width:9.5cqw; height:4.2cqw; background:#d98b4a; border:.4cqw solid #a9652f; border-radius:.6cqw; box-shadow:inset 0 .9cqw 0 #e8a46a; }
+  .floor .coffee { position:absolute; left:9.3cqw; bottom:3.1cqw; width:2.3cqw; height:2.8cqw; background:#3b3f47; border-radius:.3cqw; }
+  .floor .coffee:after { content:""; position:absolute; left:.5cqw; top:.7cqw; width:1.3cqw; height:.7cqw; background:#52d273; }
+  .floor .sign { position:absolute; right:5.5%; bottom:.55cqw; font-size:1cqw; color:#8a7458; }
   .floor .closedtag { position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:2.2cqw; font-weight:700; color:#fff; background:rgba(20,22,26,.55); }
   .floor.closed .closedtag { display:flex; } .floor.closed .desk { filter:grayscale(1) brightness(.75); }
 
@@ -144,6 +171,23 @@
   .doc.open .fade, .doc.short .fade, .doc.short .more { display:none; }
   .doc .more { all:unset; cursor:pointer; display:block; margin-top:8px; font-size:13px; color:var(--blue); }
   .doc .more:focus-visible { outline:2px solid var(--blue); border-radius:4px; }
+  #calmodal { position:fixed; inset:0; z-index:55; background:rgba(0,0,0,.8); backdrop-filter:blur(6px); display:flex; align-items:flex-start; justify-content:center; padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow:auto; }
+  #calmodal .box { width:min(1180px, 100%); background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:0 18px 18px; max-height:calc(100vh - 32px); overflow:auto; }
+  #calmodal .bar { position:sticky; top:0; z-index:2; background:var(--panel); display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin:0 -18px 14px; padding:14px 18px; border-bottom:1px solid var(--line); border-radius:var(--r) var(--r) 0 0; } #calmodal .bar h3 { margin:0 8px 0 0; font-size:16px; } #calmodal .bar .sp { flex:1; }
+  #calmodal .months { display:grid; grid-template-columns:1fr 1fr; gap:16px; } @media (max-width:900px) { #calmodal .months { grid-template-columns:1fr; } }
+  .month h4 { margin:0 0 8px; font-size:14px; letter-spacing:.04em; text-transform:uppercase; color:var(--mute); }
+  .month .grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+  .month .wd { font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:var(--mute); text-align:center; padding:2px 0 4px; }
+  .month .cell { min-height:74px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:5px 6px; font-size:11px; color:var(--mute); min-width:0; cursor:pointer; transition:border-color .15s; }
+  .month .cell:hover { border-color:#555; } .month .cell.pad { opacity:.28; cursor:default; } .month .cell.today { border-color:#fff; } .month .cell.wknd { background:#121212; } .month .cell.sel { border-color:var(--blue); }
+  .month .cell b { display:block; color:var(--fg); font-size:12px; margin-bottom:3px; } .month .cell.holiday b { color:#c9a0ff; }
+  .month .cell .ev { display:block; margin-top:3px; padding:2px 5px; border-radius:6px; background:#222; color:var(--fg); font-size:10.5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .month .cell .ev.brief { background:#2b2410; color:var(--warn); } .month .cell .ev.made, .month .cell .ev.scheduled { background:#10281a; color:var(--ok); } .month .cell .ev.desk { background:#2a1414; color:var(--bad); } .month .cell .ev.task { background:#14202c; color:var(--blue); } .month .cell .ev.mail { background:#10281a; color:var(--ok); } .month .cell .ev.report { background:#1c1c1c; color:var(--mute); } .month .cell .ev.holiday { background:#241a2c; color:#c9a0ff; } .month .cell .ev.posted { opacity:.55; }
+  .month .cell .dots i.brief { background:var(--warn); } .month .cell .dots i.task { background:var(--blue); } .month .cell .dots i.mail, .month .cell .dots i.made { background:var(--ok); } .month .cell .dots i.holiday { background:#c9a0ff; } .month .cell .dots i.desk { background:var(--bad); }
+  .month .cell .more { display:block; margin-top:3px; font-size:10px; }
+  .month .cell .dots { display:none; }
+  @media (max-width:640px) { .month .cell { min-height:46px; padding:4px 3px; text-align:center; } .month .cell .ev, .month .cell .more { display:none; } .month .cell .dots { display:flex; justify-content:center; gap:3px; flex-wrap:wrap; } .month .cell .dots i { width:6px; height:6px; border-radius:50%; background:#555; } }
+  #calday { margin-top:14px; border-top:1px solid var(--line); padding-top:12px; } #calday h4 { margin:0 0 8px; font-size:14px; } #calday .task { margin-bottom:6px; }
   #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.92); z-index:60; display:flex; align-items:center; justify-content:center; padding:max(12px, env(safe-area-inset-left, 0px)); cursor:zoom-out; }
   #lightbox[hidden] { display:none; }
   #lightbox img, #lightbox video { max-width:100%; max-height:92vh; border-radius:8px; box-shadow:0 20px 60px rgba(0,0,0,.6); }
@@ -168,6 +212,8 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .day .more { display:block; margin-top:5px; font-size:11px; color:var(--mute); }
   .card.flash { border-color:#fff; }
   .day .dots { display:none; gap:4px; flex-wrap:wrap; } .day .dots i { width:7px; height:7px; border-radius:50%; background:#555; } .day .dots i.brief { background:var(--warn); } .day .dots i.due { background:var(--bad); } .day .dots i.made, .day .dots i.scheduled { background:var(--ok); }
+  .day .ev.task { background:#14202c; color:var(--blue); } .day .ev.mail { background:#10281a; color:var(--ok); } .day .ev.report { background:#1c1c1c; color:var(--mute); } .day .ev.holiday { background:#241a2c; color:#c9a0ff; } .day .ev.desk { background:#2a1414; color:var(--bad); }
+  .day .dots i.task { background:var(--blue); } .day .dots i.mail { background:var(--ok); } .day .dots i.holiday { background:#c9a0ff; } .day .dots i.desk { background:var(--bad); }
   .day .ev.brief { background:#2b2410; color:var(--warn); } .day .ev.made, .day .ev.scheduled { background:#10281a; color:var(--ok); } .day .ev.due { background:#2a1414; color:var(--bad); } .day .ev.posted { opacity:.6; }
   .fold .foldbtn { background:none; border:0; color:inherit; padding:0; font:inherit; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--mute); display:flex; gap:10px; align-items:center; width:100%; cursor:pointer; }
   .fold .foldbtn:hover { transform:none; color:var(--fg); }
@@ -271,18 +317,24 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   <section>
     <h2>The floor <span class="muted" id="runText"></span></h2>
     <div class="floor" id="floor">
-      <div class="wall"><div class="win" style="left:6%"></div><div class="win" style="left:22%"></div><div class="win" style="left:38%"></div><div class="win" style="left:56%"></div><div class="win" style="left:72%"></div><div class="win" style="left:88%"></div></div>
-      <div class="board"><i></i><i></i><i></i><i></i><b>bitz</b></div>
+      <div class="wall"><div class="clock"></div><div class="win" style="left:6%"></div><div class="win" style="left:22%"></div><div class="win" style="left:38%"></div><div class="win" style="left:56%"></div><div class="win" style="left:72%"></div><div class="win" style="left:88%"></div></div>
+      <div class="room office"><span class="lbl">Gocha's office</span><div class="shelf"></div></div>
+      <div class="room meet"><span class="lbl">meeting room</span><div class="board"><i></i><i></i><i></i><i></i><b>bitz</b></div><div class="rtable"><i></i><i></i><i></i><i></i></div></div>
+      <div class="kitchen"><div class="counter"></div><div class="coffee"></div><div class="fridge"></div><div class="cooler"></div></div>
       <div class="poster">SHIP IT<small>everyday</small></div>
-      <div class="plant" style="left:19%;top:14%"></div><div class="plant" style="right:14%;top:14%"></div><div class="plant" style="left:1.5%;bottom:3%"></div><div class="plant" style="right:1.5%;bottom:3%"></div>
-      <div class="rug"></div><div class="sofa"></div><div class="coffee"></div>
+      <div class="rug"></div><div class="sofa"></div><div class="ltable"></div><div class="printer"></div>
+      <div class="pod" style="left:3%"><div class="divider"></div><span class="lbl">brand &amp; content</span></div>
+      <div class="pod" style="left:35%"><div class="divider"></div><span class="lbl">clients &amp; the site</span></div>
+      <div class="pod" style="left:67%"><div class="divider"></div><span class="lbl">search, words &amp; code</span></div>
+      <div class="plant" style="left:25.5%;top:37%"></div><div class="plant" style="right:29.5%;top:37%"></div><div class="plant" style="left:1.2%;bottom:3%"></div><div class="plant" style="right:1.2%;bottom:3%"></div>
+      <div class="door"></div>
       <div class="sign">bitz studio, Tbilisi, 10:00-21:00</div><div class="closedtag">Studio closed, the laptop is off</div>
     </div>
     <div class="seatlist" id="seatlist"></div>
   </section>
 
   <section id="workSec">
-    <h2>Your work and calendar <span id="workCount" class="muted"></span></h2>
+    <h2>Calendar, the whole team <span id="workCount" class="muted"></span><button class="ghost small" id="calOpen" type="button" style="margin-left:auto">Full calendar</button></h2>
     <div class="strip" id="strip"></div>
     <div class="agenda" id="agenda"></div>
     <div class="cards work" id="work"></div>
@@ -328,11 +380,10 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
 <script>
 const API = "https://agents.bitz.ge/office";
 const SEATS = [
-  ["gocha","Gocha","Manager",50,38],
-  ["strategist","Nino","Brand Strategist",12,66],["creative","Mariam","Creative Director",27,66],["bizdev","Dato","Business Developer",42,66],
-  ["portfolio","Sandro","Portfolio Director",58,66],["seo","Tamar","SEO Lead",73,66],["georgian","Zurab","Georgian Editor",88,66],
-  ["developer","Ana","Developer",12,93],["uiux","Giorgi","Visual Reviewer",27,93],["analytics","Keti","Analytics",42,93],
-  ["maintenance","Levan","Maintenance",58,93],["image","Salome","Image Drafts",73,93],["posting","Nika","Posting",88,93]
+  ["gocha","Gocha","Manager",13.5,41],
+  ["strategist","Nino","Brand Strategist",11.5,66],["creative","Mariam","Creative Director",24.5,66],["analytics","Keti","Analytics",11.5,91],["image","Salome","Image Drafts",24.5,91],
+  ["bizdev","Dato","Business Developer",43.5,66],["portfolio","Sandro","Portfolio Director",56.5,66],["posting","Nika","Posting",43.5,91],["maintenance","Levan","Maintenance",56.5,91],
+  ["seo","Tamar","SEO Lead",75.5,66],["georgian","Zurab","Georgian Editor",88.5,66],["developer","Ana","Developer",75.5,91],["uiux","Giorgi","Visual Reviewer",88.5,91]
 ];
 const NAME = Object.fromEntries(SEATS.map(s=>[s[0],s[1]])); NAME.luka = "Luka";
 const $ = (id) => document.getElementById(id);
@@ -605,22 +656,50 @@ function renderTicker() {
   const all = live.concat(log).sort((a, b) => Date.parse(b.t) - Date.parse(a.t)).slice(0, 80);
   $("ticker").innerHTML = all.map(e => `<div class="${e.says ? "says" : ""}"><span>${tbilisi(e.t)}</span><b>${esc(NAME[e.seat] || e.seat)}</b><span>${esc(tidy(e.text))}</span></div>`).join("");
 }
+// one list for everything dated: snap.agenda from the office (content, desk cards, tasks, mails, the Monday report, holidays)
+const KIND_CLS = { content: (e) => e.status || "brief", desk: () => "desk", task: () => "task", mail: () => "mail", report: () => "report", holiday: () => "holiday" };
+const agendaOf = (iso) => (snap.agenda || []).filter(e => e.date === iso).map(e => { const who = e.seat ? (NAME[e.seat] || e.seat) : ""; const pf = e.kind === "content" ? [e.platform, e.status].filter(Boolean).join(" ") : e.kind === "desk" ? "your desk" : e.kind === "task" ? who : e.kind === "mail" ? (e.time || "") + " mail" : e.kind === "report" ? e.time + " " + who : "holiday";
+  return { cls: KIND_CLS[e.kind] ? KIND_CLS[e.kind](e) : "", pf, text: (e.kind === "task" ? "" : who && e.kind !== "report" && e.kind !== "content" ? who + ": " : "") + e.text, full: [pf, e.id, e.text].filter(Boolean).join(" - "), req: e.kind === "desk" ? e.id : "", kind: e.kind }; });
+const tbToday = () => new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00");
 function renderStrip() {
-  const days = [], agenda = []; const base = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00");
-  const cal = snap.calendar || [], work = (snap.requests || []).filter(r => r.status !== "done" && dueOf(r) && isWork(r));
+  const days = [], agenda = []; const base = tbToday();
   for (let i = 0; i < 7; i++) {
     const d = new Date(base.getTime() + i * 864e5), iso = d.toLocaleDateString("en-CA"), wd = d.toLocaleDateString("en-GB", { weekday: "short" });
-    const items = cal.filter(c => (c.date || "").slice(0, 10) === iso).map(c => ({ cls: c.status || "", pf: [c.platform, c.status].filter(Boolean).join(" "), text: c.title || c.what || "", full: [c.platform, c.status, c.title || c.what].filter(Boolean).join(" - ") }))
-      .concat(work.filter(r => dueOf(r).toLocaleDateString("en-CA") === iso).map(r => ({ cls: "due", pf: "due", text: r.id + " " + (NAME[r.seat] || r.seat), full: r.what, req: r.id })));
+    const items = agendaOf(iso);
     const evs = items.slice(0, 3).map(e => `<span class="ev ${esc(e.cls)}" title="${esc(e.full)}"${e.req ? ` data-req="${e.req}"` : ""}><span class="pf">${esc(e.pf)}</span>${esc(e.text)}</span>`).join("") + (items.length > 3 ? `<span class="more">+${items.length - 3} more</span>` : "");
     const dots = items.map(e => `<i class="${esc(e.cls)}"></i>`).join("");
-    days.push(`<div class="day ${i === 0 ? "today" : ""} ${d.getDay() === 0 || d.getDay() === 6 ? "wknd" : ""}"><b><small>${wd}</small> ${d.getDate()}</b>${evs}<span class="dots">${dots}</span></div>`);
-    for (const e of items) agenda.push(`<div class="task"><span class="tag ${e.cls === "due" ? "never" : e.cls === "brief" ? "tap" : "auto"}">${wd} ${d.getDate()}</span> <span class="muted">${esc(e.pf)}</span> ${esc(e.text)}</div>`);
+    days.push(`<div class="day ${i === 0 ? "today" : ""} ${d.getDay() === 0 || d.getDay() === 6 ? "wknd" : ""}" data-iso="${iso}"><b><small>${wd}</small> ${d.getDate()}</b>${evs}<span class="dots">${dots}</span></div>`);
+    for (const e of items) agenda.push(`<div class="task"><span class="tag ${e.kind === "desk" ? "never" : e.cls === "brief" ? "tap" : "auto"}">${wd} ${d.getDate()}</span> <span class="muted">${esc(e.pf)}</span> ${esc(e.text)}</div>`);
   }
   $("strip").innerHTML = days.join("");
-  $("strip").onclick = (e) => { const ev = e.target.closest("[data-req]"); if (!ev) return; const card = document.querySelector(`#work .card[data-id="${ev.dataset.req}"]`); if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1200); } };
+  $("strip").onclick = (e) => { const ev = e.target.closest("[data-req]"); if (ev) { const card = document.querySelector(`#work .card[data-id="${ev.dataset.req}"], #desk .card[data-id="${ev.dataset.req}"]`); if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1200); return; } } const day = e.target.closest(".day"); if (day) openCal(day.dataset.iso); };
   $("agenda").innerHTML = agenda.join("") || `<div class="muted">nothing planned this week</div>`;
 }
+// the full calendar: two months side by side, any distance ahead or back
+let calFirst = null, calSel = null;
+function openCal(iso) { const t = tbToday(); const d = iso ? new Date(iso + "T00:00:00") : t; calFirst = new Date(d.getFullYear(), d.getMonth(), 1); calSel = iso || null; renderCal(); $("calmodal").hidden = false; document.body.style.overflow = "hidden"; }
+function closeCal() { $("calmodal").hidden = true; document.body.style.overflow = ""; }
+function monthHtml(first) {
+  const todayIso = tbToday().toLocaleDateString("en-CA"), y = first.getFullYear(), m = first.getMonth();
+  const start = (first.getDay() + 6) % 7, days = new Date(y, m + 1, 0).getDate(); let cells = "";
+  for (let i = 0; i < start; i++) cells += `<div class="cell pad"></div>`;
+  for (let d = 1; d <= days; d++) { const date = new Date(y, m, d), iso = date.toLocaleDateString("en-CA"), items = agendaOf(iso), hol = items.find(e => e.kind === "holiday");
+    cells += `<div class="cell ${iso === todayIso ? "today" : ""} ${date.getDay() === 0 || date.getDay() === 6 ? "wknd" : ""} ${hol ? "holiday" : ""} ${iso === calSel ? "sel" : ""}" data-iso="${iso}" title="${esc(items.map(e => e.full).join("\n"))}"><b>${d}</b>${items.slice(0, 2).map(e => `<span class="ev ${esc(e.cls)}">${esc(e.kind === "content" ? e.pf.split(" ")[0] + ": " + e.text : e.kind === "report" ? "Keti: weekly report" : e.kind === "mail" ? "mail: " + e.text.replace(/^mail to /, "").replace(/\s*\(.*$/, "") : e.text)}</span>`).join("")}${items.length > 2 ? `<span class="more">+${items.length - 2} more</span>` : ""}<span class="dots">${items.map(e => `<i class="${esc(e.cls)}"></i>`).join("")}</span></div>`; }
+  return `<div class="month"><h4>${first.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</h4><div class="grid">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(w => `<div class="wd">${w}</div>`).join("")}${cells}</div></div>`;
+}
+function renderCal() {
+  if (!calFirst) return; const second = new Date(calFirst.getFullYear(), calFirst.getMonth() + 1, 1);
+  $("calmonths").innerHTML = monthHtml(calFirst) + monthHtml(second);
+  const day = $("calday"); if (!calSel) { day.hidden = true; return; }
+  const items = agendaOf(calSel), d = new Date(calSel + "T00:00:00");
+  day.hidden = false; day.innerHTML = `<h4>${d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" })}</h4>` + (items.map(e => `<div class="task"><span class="tag ${e.kind === "desk" ? "never" : e.cls === "brief" ? "tap" : "auto"}">${esc(e.pf)}</span> ${esc(e.text)}</div>`).join("") || `<div class="muted">nothing on this day</div>`);
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cal]"); if (b) { const k = b.dataset.cal; if (k === "close") closeCal(); else if (k === "today") { calFirst = new Date(tbToday().getFullYear(), tbToday().getMonth(), 1); calSel = tbToday().toLocaleDateString("en-CA"); renderCal(); } else { calFirst = new Date(calFirst.getFullYear(), calFirst.getMonth() + (k === "next" ? 1 : -1), 1); renderCal(); } return; }
+  if (e.target.id === "calmodal") { closeCal(); return; }
+  const cell = e.target.closest("#calmonths .cell:not(.pad)"); if (cell) { calSel = cell.dataset.iso; renderCal(); }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("calmodal").hidden) closeCal(); });
 function renderSide() {
   renderStrip();
   const p = snap.pipeline || [], count = {}; for (const x of p) count[x.stage] = (count[x.stage] || 0) + 1;
@@ -724,7 +803,7 @@ document.addEventListener("click", (e) => {
   const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy Georgian", 1200); };
   (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => { const r = document.createRange(); r.selectNodeContents(src); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); try { document.execCommand("copy"); done(); } catch {} });
 }, true);
-function render() { renderFloor(); renderAnalytics(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
+function render() { renderFloor(); renderAnalytics(); if ($("calmodal") && !$("calmodal").hidden) renderCal(); renderDesk(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
 function setOpen(ok, msg) { $("dotOpen").className = "dot " + (ok ? "ok" : "bad"); $("openText").textContent = msg; }
 async function refresh() {
   if (!token || document.hidden) return;
@@ -745,6 +824,7 @@ function boot() {
     $("gate").hidden = true; $("app").hidden = false; token = "";
     snap = { open: true, busy: false, agents: { strategist: { status: "waiting", text: "asked Luka the best-client question" }, seo: { status: "idle", text: "scoreboard built" } },
       live: { seats: { gocha: { active: true, text: "reads the board and assigns the 15:00 heartbeat" }, developer: { active: true, text: "edits project.json for BRACE" } }, events: [] },
+      agenda: (() => { const t = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00"); const d = (n) => new Date(t.getTime() + n * 864e5).toLocaleDateString("en-CA"); return [{ date: d(0), kind: "content", seat: "creative", platform: "instagram", status: "brief", text: "Loop: the moment a logo becomes a system" }, { date: d(2), time: "10:30", kind: "mail", seat: "bizdev", text: "mail to contact@optio.ai (P-0004)" }, { date: d(2), kind: "desk", seat: "creative", id: "R-0004", text: "Brief for X: one lighting decision" }, { date: d(4), kind: "task", seat: "bizdev", id: "T-0111", text: "Kursi.ge: the one LinkedIn follow-up" }, { date: d(5), time: "10:15", kind: "report", seat: "analytics", text: "weekly report: where visitors came from" }, { date: d(18), kind: "holiday", seat: "", text: "Orthodox Christmas (public holiday in Georgia)" }, { date: d(40), kind: "content", seat: "creative", platform: "linkedin", status: "brief", text: "Case: BRACE in motion" }]; })(),
       requests: [{ id: "R-0001", seat: "strategist", status: "open", what: "Think of your best client so far", needs: "a sentence", created: new Date().toISOString() }, { id: "R-0004", seat: "creative", status: "open", what: "Brief: make a 6 to 10 s 9:16 loop, a single logo mark that multiplies into a grid system and back.", needs: "the piece (file) or a no", by: "2026-12-19", why: "Instagram slot Sat 19 Dec 19:00", created: new Date().toISOString() }], tasks: [], calendar: [{ date: "2026-12-19", platform: "instagram", status: "brief", title: "Loop: the moment a logo becomes a system" }], pipeline: [], log: [], jobs: [] };
     render(); return;
   }
@@ -752,8 +832,9 @@ function boot() {
   if (token) refresh();
 }
 for (const f of document.querySelectorAll(".fold")) { const k = "bitz-office-fold-" + f.dataset.fold; if (localStorage.getItem(k) === "open") f.classList.add("open"); f.querySelector(".foldbtn").onclick = () => { f.classList.toggle("open"); localStorage.setItem(k, f.classList.contains("open") ? "open" : "closed"); }; }
-buildFloor(); tick(); setInterval(tick, 15000); setInterval(refresh, 5000); document.addEventListener("visibilitychange", refresh); boot();
+$("calOpen").onclick = () => openCal(); buildFloor(); tick(); setInterval(tick, 15000); setInterval(refresh, 5000); document.addEventListener("visibilitychange", refresh); boot();
 </script>
+<div id="calmodal" hidden><div class="box"><div class="bar"><h3>The studio calendar</h3><button class="ghost small" type="button" data-cal="prev">&lsaquo; earlier</button><button class="ghost small" type="button" data-cal="today">today</button><button class="ghost small" type="button" data-cal="next">later &rsaquo;</button><span class="sp"></span><span class="muted" style="font-size:12px">content, desk cards, seats' tasks, queued mails, Keti's Monday report, holidays</span><button class="ghost small" type="button" data-cal="close">close</button></div><div class="months" id="calmonths"></div><div id="calday" hidden></div></div></div>
 <div id="lightbox" hidden><div class="cap"></div></div>
 </body>
 </html>
