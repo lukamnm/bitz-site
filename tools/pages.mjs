@@ -170,6 +170,18 @@ const ours = [
 const rootRules = BASE === '/' ? fs.readFileSync(new URL('./root-htaccess.txt', import.meta.url), 'utf8').trim() : null;
 // deleted projects (T-0003): WordPress still answers these addresses, so send them to the portfolio home (there is no /portfolio/ list page).
 // Placed before the WordPress block so they win; only on the live root.
+// outreach links (Luka, 2026-12-19): mails and LinkedIn messages point at bitz.ge/go/<company> (LinkedIn, visible in the text) and
+// bitz.ge/go/<company>-mail (behind the Bitz.ge link in a mail). Both land on the home page with utm tags; the page's beacon (index.html)
+// tells the office that the company opened the site. 302 so nothing caches it. Only on the live root; the pattern is generic, no deploy per company.
+const goRules = BASE === '/' ? [
+  '# outreach links: /go/<company> (LinkedIn) and /go/<company>-mail (mail) -> home with utm tags, counted by the office beacon',
+  '<IfModule mod_rewrite.c>',
+  'RewriteEngine On',
+  'RewriteRule ^go/([a-z0-9]+)-mail/?$ https://bitz.ge/?utm_source=email&utm_medium=outreach&utm_campaign=$1 [R=302,L,NE]',
+  'RewriteRule ^go/([a-z0-9]+)/?$ https://bitz.ge/?utm_source=linkedin&utm_medium=outreach&utm_campaign=$1 [R=302,L,NE]',
+  '</IfModule>',
+  '',
+] : [];
 const gone = ['cerebro', 'lisi-drive', 'motorola-transistor-concept'];
 const goneRules = BASE === '/' ? [
   '# deleted projects: 301 to the portfolio home (T-0003)',
@@ -177,7 +189,7 @@ const goneRules = BASE === '/' ? [
   `RedirectMatch 301 ^/ge/portfolio/(${gone.join('|')})/?$ https://bitz.ge/ge/`,
   '',
 ] : [];
-fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goneRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
+fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
 // sitemap with language pairs and images
 const urlEntry = pg => {
   const alts = ['en', 'ka'].filter(k => pg.alt[k] != null).map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${esc(abs(pg.alt[k]))}"/>`);

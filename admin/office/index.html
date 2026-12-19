@@ -545,10 +545,13 @@ async function sendMail(card, btn, when) {
 }
 function slotText(iso) { const d = new Date(new Date(iso).getTime() + 4 * 3600 * 1000); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()] + " " + d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()] + " " + String(d.getUTCHours()).padStart(2,"0") + ":" + String(d.getUTCMinutes()).padStart(2,"0") + " Tbilisi"; }
 const linkify = (t) => esc(t).replace(/https?:\/\/[^\s)>\]&quot;]+/g, (u) => { const clean = u.replace(/[.,;:]+$/, ""); return `<a href="${clean}" target="_blank" rel="noopener">${clean}</a>` + u.slice(clean.length); });
+function visitText(v) {
+  return v.views + (v.views === 1 ? " page" : " pages") + (v.visits > 1 ? " in " + v.visits + " visits" : "") + ", last " + tbilisi(v.last) + (v.sources && v.sources.length ? " (" + v.sources.join(", ") + ")" : "") + (v.pages && v.pages.length ? ": " + v.pages.join(", ") : "");
+}
 function briefHtml(m) {
   const b = m.brief; if (!b || !(b.research || b.why)) return "";
   const name = b.company || m.to.split(" (")[0];
-  return `<details class="brief" open><summary>What Dato found about ${esc(name)}</summary><div class="kv">${b.contact ? `<span>contact</span><span>${linkify(b.contact)}</span>` : ""}${b.why ? `<span>why them</span><span>${linkify(b.why)}</span>` : ""}${b.stage ? `<span>pipeline</span><span>${esc(b.stage)}${b.file ? `, file ${esc(b.file)}` : ""}</span>` : ""}</div>${b.research ? `<div class="res">${linkify(b.research)}</div>` : ""}${b.sources && b.sources.length ? `<div class="src"><b>Links to check</b>${b.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join("")}</div>` : ""}</details>`;
+  return `<details class="brief" open><summary>What Dato found about ${esc(name)}</summary><div class="kv">${b.contact ? `<span>contact</span><span>${linkify(b.contact)}</span>` : ""}${m.link ? `<span>link</span><span>${m.channel === "linkedin" ? "the message carries" : "Bitz.ge in the mail opens"} <a href="${esc(m.link)}" target="_blank" rel="noopener">${esc(m.link.replace(/^https?:\/\//, ""))}</a>, the office counts the visit</span>` : ""}${m.visits ? `<span>opened the site</span><span class="ok">${esc(visitText(m.visits))}</span>` : ""}${b.why ? `<span>why them</span><span>${linkify(b.why)}</span>` : ""}${b.stage ? `<span>pipeline</span><span>${esc(b.stage)}${b.file ? `, file ${esc(b.file)}` : ""}</span>` : ""}</div>${b.research ? `<div class="res">${linkify(b.research)}</div>` : ""}${b.sources && b.sources.length ? `<div class="src"><b>Links to check</b>${b.sources.map(u => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join("")}</div>` : ""}</details>`;
 }
 function outboxHtml() {
   const items = snap.outbox || []; if (!items.length) return "";
@@ -616,7 +619,7 @@ function renderStrip() {
 function renderSide() {
   renderStrip();
   const p = snap.pipeline || [], count = {}; for (const x of p) count[x.stage] = (count[x.stage] || 0) + 1;
-  $("pipeline").innerHTML = p.length ? `<div class="muted" style="margin-bottom:8px">${Object.entries(count).map(([k,v]) => k + " " + v).join(", ")}</div>` + p.slice(-20).reverse().map(x => `<div class="task">${esc(x.company || x.name || x.id)}<div class="m"><span class="tag">${esc(x.stage)}</span><span>${esc((x.updated || x.created || "").slice(0,10))}</span></div></div>`).join("") : `<div class="muted">pipeline is empty, waiting for the client profile</div>`;
+  $("pipeline").innerHTML = p.length ? `<div class="muted" style="margin-bottom:8px">${Object.entries(count).map(([k,v]) => k + " " + v).join(", ")}</div>` + p.slice(-20).reverse().map(x => `<div class="task">${esc(x.company || x.name || x.id)}<div class="m"><span class="tag">${esc(x.stage)}</span><span>${esc((x.updated || x.created || "").slice(0,10))}</span>${x.visits ? `<span class="ok">opened the site: ${esc(visitText(x.visits))}</span>` : ""}</div></div>`).join("") : `<div class="muted">pipeline is empty, waiting for the client profile</div>`;
 }
 const jobOpen = {};
 const MODEL_NOTE = { haiku: "fastest and cheapest, fine for checks and reports", sonnet: "the everyday choice", opus: "slowest and strongest, for writing and judgement" };

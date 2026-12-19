@@ -17,6 +17,28 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <noscript><style>body{overflow:auto}#pre,#gl,.nav,#panel,#ring{display:none}.doc{position:static;width:auto;height:auto;overflow:visible;clip:auto;clip-path:none;white-space:normal;max-width:68ch;margin:0 auto;padding:48px 20px;line-height:1.6}.doc a{text-decoration:underline}.doc ul{padding-left:1.2em}.doc h1{font-size:28px;margin-bottom:16px}.doc h2{font-size:18px;margin:28px 0 8px}.doc p{margin:0 0 12px}</style></noscript>
+<script>
+// outreach beacon (2026-12-19): a company that opens bitz.ge through a tracked link (bitz.ge/go/<company>, see tools/pages.mjs) arrives with
+// utm tags. This tells the office on Luka's laptop which company is on the site and which pages it opens, for the rest of the visit.
+// Nothing about the visitor is stored or sent: the company tag, the source, the page, the language and the screen width. No cookies.
+// The tags are taken off the address bar. When the office is offline the call fails silently and the site is unaffected.
+(() => { try {
+  const q = new URLSearchParams(location.search); const K = 'bitzGo'; let v = null;
+  if (q.get('utm_medium') === 'outreach' && q.get('utm_campaign')) {
+    v = { c: q.get('utm_campaign').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 40), s: (q.get('utm_source') || '').replace(/[^a-z]/g, '').slice(0, 20), t: Date.now() };
+    try { sessionStorage.setItem(K, JSON.stringify(v)); } catch (e) {}
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => q.delete(k));
+    history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  } else { try { v = JSON.parse(sessionStorage.getItem(K) || 'null'); } catch (e) {} }
+  if (!v || !v.c || Date.now() - v.t > 6 * 3600e3) return;
+  let last = '';
+  const ping = () => { const p = location.pathname; if (p === last) return; last = p;
+    fetch('https://agents.bitz.ge/office/visit', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'text/plain' },
+      body: JSON.stringify({ campaign: v.c, source: v.s, path: p, lang: document.documentElement.lang, w: innerWidth }) }).catch(() => {}); };
+  const push = history.pushState.bind(history); history.pushState = function () { push.apply(history, arguments); setTimeout(ping, 50); };
+  addEventListener('popstate', () => setTimeout(ping, 50)); ping();
+} catch (e) {} })();
+</script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
 <script src="assets/vendor/gsap.min.js"></script>
 <script src="assets/vendor/lenis.min.js"></script>
