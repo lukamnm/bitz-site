@@ -530,16 +530,16 @@ async function sendMail(card, btn, when) {
   const linked = !box.querySelector(".subject");
   const to = box.querySelector(".to").value.trim(), subject = linked ? "" : box.querySelector(".subject").value.trim(), text = box.querySelector(".body").value;
   if (!to || (!linked && !subject) || !text.trim()) { toast("To, subject and text are needed"); return; }
-  const slotText = snap.nextSlot ? tbilisi(snap.nextSlot) : "the next Tue to Thu 10:30 Tbilisi";
-  if (!confirm(linked ? "Mark the LinkedIn message to " + to.split(" (")[0] + " as sent?" : when === "slot" ? "Approve this mail to " + to + " and send it at " + slotText + "?" : "Send this mail to " + to + " right now?")) return;
+  const slotWhen = snap.nextSlot ? slotText(snap.nextSlot) : "the next Tue to Thu 10:30 Tbilisi";
+  if (!confirm(linked ? "Mark the LinkedIn message to " + to.split(" (")[0] + " as sent?" : when === "slot" ? "Approve this mail to " + to + " and send it at " + slotWhen + "?" : "Send this mail to " + to + " right now?")) return;
   btn.disabled = true; btn.textContent = when === "slot" ? "scheduling" : "sending";
   try { const r = await api("/requests/" + id + "/send", { method: "POST", body: JSON.stringify({ to, subject, text, when: when || "now" }) }); leave(card); toast(linked ? "Recorded. Dato tracks the follow-up." : r.scheduled ? "Approved. Goes out " + r.atText + ". You can pull it back below until then." : "Sent to " + to + " (" + r.sent + ")"); refresh(); }
   catch (err) { alert("Not sent: " + err.message); btn.disabled = false; btn.textContent = when === "slot" ? "Send at the good slot" : "Send now"; }
 }
-function tbilisi(iso) { const d = new Date(new Date(iso).getTime() + 4 * 3600 * 1000); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()] + " " + d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()] + " " + String(d.getUTCHours()).padStart(2,"0") + ":" + String(d.getUTCMinutes()).padStart(2,"0") + " Tbilisi"; }
+function slotText(iso) { const d = new Date(new Date(iso).getTime() + 4 * 3600 * 1000); return ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()] + " " + d.getUTCDate() + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()] + " " + String(d.getUTCHours()).padStart(2,"0") + ":" + String(d.getUTCMinutes()).padStart(2,"0") + " Tbilisi"; }
 function outboxHtml() {
   const items = snap.outbox || []; if (!items.length) return "";
-  return `<div class="card outbox"><div class="meta"><b>Scheduled mail</b><span>${items.length}</span><span>goes out at the good slot, Tue to Thu 10:30</span></div>` + items.map(o => `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="what" style="margin:0">${esc(o.subject)} <span class="hint">to ${esc(o.to)}, ${tbilisi(o.sendAt)}</span></span><button class="ghost small" data-act="outboxcancel" data-id="${o.id}">pull back</button></div>`).join("") + `</div>`;
+  return `<div class="card outbox"><div class="meta"><b>Scheduled mail</b><span>${items.length}</span><span>goes out at the good slot, Tue to Thu 10:30</span></div>` + items.map(o => `<div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap"><span class="what" style="margin:0">${esc(o.subject)} <span class="hint">to ${esc(o.to)}, ${slotText(o.sendAt)}</span></span><button class="ghost small" data-act="outboxcancel" data-id="${o.id}">pull back</button></div>`).join("") + `</div>`;
 }
 async function answerRequest(card, text) {
   const id = card.dataset.id, btn = card.querySelector('[data-act="answer"]') || card.querySelector('[data-act="upload"]');
