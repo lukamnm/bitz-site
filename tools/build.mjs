@@ -62,9 +62,16 @@ write('data/profile.json', { profile: page('profile'), contact: page('contact') 
 
 // ---------------------------------------------------------------- search texts of the site's own pages (home, blog list, Profile, Contact)
 {
-  const f = 'content/pages/seo.json', { en = {}, ka = {} } = fs.existsSync(f) ? read(f) : {};
-  const both = k => ({ en: seo(en[k]) || { title: '', description: '' }, ge: seo(ka[k]) || null });
-  write('data/site.json', { pages: { home: both('home'), blog: both('blog'), about: both('about'), contact: both('contact') } });
+  const f = 'content/pages/seo.json', all = fs.existsSync(f) ? read(f) : {}, { en = {}, ka = {} } = all;
+  // optional share image per page and language ("og"), plus a file-wide default (top-level "og": a path); pages.mjs picks ka, then en, then the default, then today's cover
+  const ogPath = v => (typeof v === 'string' && v.trim() ? v.trim() : null);
+  const both = k => {
+    const e = seo(en[k]) || { title: '', description: '' }, g = seo(ka[k]) || null;
+    if (ogPath(en[k]?.og)) e.og = ogPath(en[k].og);
+    if (g && ogPath(ka[k]?.og)) g.og = ogPath(ka[k].og);
+    return { en: e, ge: g };
+  };
+  write('data/site.json', { ...(ogPath(all.og) ? { og: ogPath(all.og) } : {}), pages: { home: both('home'), blog: both('blog'), about: both('about'), contact: both('contact') } });
 }
 
 console.log(`built: ${projects.length} projects (${projects.filter(p => p.featured).length} on the strip), ${stories.length} blog posts, ${groups.length} shot groups (${groups.reduce((n, g) => n + g.items.length, 0)} clips), profile + contact`);

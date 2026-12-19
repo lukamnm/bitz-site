@@ -249,6 +249,7 @@ collections:
             fields:
               - { name: title, label: Search title, widget: string, i18n: true }
               - { name: description, label: Search description, widget: text, i18n: true }
+              - { name: og, label: 'Share image (1200x630)', widget: image, i18n: true, required: false, media_folder: /assets/img, public_folder: /assets/img, hint: 'Optional. Shown when the page is shared. Empty: the Georgian page uses the English image, then the default cover.' }
           - name: blog
             label: Blog list
             widget: object
@@ -256,6 +257,7 @@ collections:
             fields:
               - { name: title, label: Search title, widget: string, i18n: true }
               - { name: description, label: Search description, widget: text, i18n: true }
+              - { name: og, label: 'Share image (1200x630)', widget: image, i18n: true, required: false, media_folder: /assets/img, public_folder: /assets/img, hint: 'Optional. Shown when the page is shared. Empty: the Georgian page uses the English image, then the default cover.' }
           - name: about
             label: Profile
             widget: object
@@ -263,6 +265,7 @@ collections:
             fields:
               - { name: title, label: Search title, widget: string, i18n: true }
               - { name: description, label: Search description, widget: text, i18n: true }
+              - { name: og, label: 'Share image (1200x630)', widget: image, i18n: true, required: false, media_folder: /assets/img, public_folder: /assets/img, hint: 'Optional. Shown when the page is shared. Empty: the Georgian page uses the English image, then the default cover.' }
           - name: contact
             label: Contact
             widget: object
@@ -270,6 +273,7 @@ collections:
             fields:
               - { name: title, label: Search title, widget: string, i18n: true }
               - { name: description, label: Search description, widget: text, i18n: true }
+              - { name: og, label: 'Share image (1200x630)', widget: image, i18n: true, required: false, media_folder: /assets/img, public_folder: /assets/img, hint: 'Optional. Shown when the page is shared. Empty: the Georgian page uses the English image, then the default cover.' }
       - name: contact
         label: Contact
         file: content/pages/contact.json

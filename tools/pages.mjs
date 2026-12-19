@@ -38,7 +38,41 @@ const projectImages = p => [p.cover, ...(p.gallery || []).map(galleryImg)].filte
 const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'Bitz', alternateName: 'bitz', url: abs(''), logo: abs('assets/img/logo.svg'),
   founder: { '@id': people['@id'] }, sameAs: people.sameAs };
 
+// share image of a site page (home, blog, about, contact): the page's own "og" for the language, else the English one, else the file-wide default, else null (the caller keeps today's cover)
+const ogOf = (key, L) => {
+  const e = site.pages[key], v = (L === 'ka' && e.ge?.og) || e.en?.og || site.og;
+  return typeof v === 'string' && v.trim() ? v.trim().replace(/^\/+/, '') : null;
+};
+// pixel size of a local png / jpg / webp, read from the file header (no dependency); null for anything else or when unreadable
+function imageSize(rel) {
+  try {
+    const f = path.join(OUT, String(rel || '').split(/[?#]/)[0].replace(/^\/+/, ''));
+    if (!/\.(png|jpe?g|webp)$/i.test(f) || !fs.existsSync(f)) return null;
+    const fd = fs.openSync(f, 'r'); let b;
+    try { b = Buffer.alloc(65536); b = b.subarray(0, fs.readSync(fd, b, 0, b.length, 0)); } finally { fs.closeSync(fd); }
+    if (b.length > 24 && b.readUInt32BE(0) === 0x89504e47) return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
+    if (b.length > 30 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') {
+      const k = b.toString('latin1', 12, 16);
+      if (k === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+      if (k === 'VP8L') { const v = b.readUInt32LE(21); return { w: (v & 0x3fff) + 1, h: ((v >> 14) & 0x3fff) + 1 }; }
+      if (k === 'VP8X') return { w: b.readUIntLE(24, 3) + 1, h: b.readUIntLE(27, 3) + 1 };
+      return null;
+    }
+    if (b[0] === 0xff && b[1] === 0xd8) {
+      for (let i = 2; i + 9 < b.length;) {
+        if (b[i] !== 0xff) { i++; continue; }
+        const m = b[i + 1];
+        if (m === 0xff) { i++; continue; }
+        if (m >= 0xc0 && m <= 0xcf && m !== 0xc4 && m !== 0xc8 && m !== 0xcc) return { w: b.readUInt16BE(i + 7), h: b.readUInt16BE(i + 5) };
+        i += 2 + b.readUInt16BE(i + 2);
+      }
+    }
+  } catch {}
+  return null;
+}
+
 function head(pg) {
+  const sz = /^https?:/.test(pg.image || '') ? null : imageSize(pg.image);
   const alt = pg.alt, can = abs(pg.path);
   const L = pg.lang, ogl = L === 'ka' ? 'ka_GE' : 'en_US';
   return [
@@ -52,6 +86,8 @@ function head(pg) {
     `<meta property="og:type" content="${pg.type}">`, `<meta property="og:site_name" content="bitz">`,
     `<meta property="og:title" content="${esc(pg.title)}">`, `<meta property="og:description" content="${esc(pg.description)}">`,
     `<meta property="og:url" content="${esc(can)}">`, `<meta property="og:image" content="${esc(abs(pg.image))}">`,
+    `<meta property="og:image:alt" content="${esc(pg.title)}">`,
+    sz ? `<meta property="og:image:width" content="${sz.w}">` : '', sz ? `<meta property="og:image:height" content="${sz.h}">` : '',
     `<meta property="og:locale" content="${ogl}">`, alt[L === 'ka' ? 'en' : 'ka'] != null ? `<meta property="og:locale:alternate" content="${L === 'ka' ? 'en_US' : 'ka_GE'}">` : '',
     pg.published ? `<meta property="article:published_time" content="${esc(pg.published)}">` : '',
     `<meta name="twitter:card" content="summary_large_image">`, `<meta name="twitter:title" content="${esc(pg.title)}">`,
@@ -80,8 +116,8 @@ const featured = projects.filter(p => p.featured);
 for (const L of ['en', 'ka']) {
   const w = W[L], sp = sitePage('home', L);
   // home
-  pages.push({ path: pre(L), lang: L, alt: { en: '', ka: 'ge/' }, type: 'website', title: sp.title, description: sp.description, image: cover(featured[0] || projects[0]),
-    images: featured.map(cover),
+  pages.push({ path: pre(L), lang: L, alt: { en: '', ka: 'ge/' }, type: 'website', title: sp.title, description: sp.description, image: ogOf('home', L) || cover(featured[0] || projects[0]),
+    images: [ogOf('home', L), ...featured.map(cover)].filter(Boolean),
     ld: [people, org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'Bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
     doc: `<h1>${esc(short(sp.title))}</h1><p>${esc(pick(overlays.profile?.lead, L))}</p>`
       + `<section><h2>${w.work}</h2><ul>${featured.map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)} - ${esc(P(p, L).blurb)}</li>`).join('')}</ul></section>`
@@ -89,8 +125,8 @@ for (const L of ['en', 'ka']) {
       + `<section><h2>${w.posts}</h2><ul>${stories.filter(s => L === 'en' || s.url.ge).map(s => `<li>${a(L === 'ka' ? s.url.ge : s.url.en, Sx(s, L).title)}</li>`).join('')}</ul></section>` });
   // blog list
   const bp = sitePage('blog', L), list = stories.filter(s => L === 'en' || s.url.ge);
-  pages.push({ path: pre(L) + 'stories/', lang: L, alt: { en: 'stories/', ka: 'ge/stories/' }, type: 'website', title: bp.title, description: bp.description, image: list[0] ? list[0].cover : cover(projects[0]),
-    images: list.map(s => s.cover).filter(Boolean),
+  pages.push({ path: pre(L) + 'stories/', lang: L, alt: { en: 'stories/', ka: 'ge/stories/' }, type: 'website', title: bp.title, description: bp.description, image: ogOf('blog', L) || (list[0] ? list[0].cover : cover(projects[0])),
+    images: [ogOf('blog', L), ...list.map(s => s.cover)].filter(Boolean),
     ld: [people, { '@type': 'Blog', url: abs(pre(L) + 'stories/'), name: short(bp.title), inLanguage: L, author: { '@id': people['@id'] },
       blogPost: list.map(s => ({ '@type': 'BlogPosting', headline: Sx(s, L).title, url: abs(L === 'ka' ? s.url.ge : s.url.en), datePublished: s.date })) }],
     doc: `<h1>${esc(short(bp.title))}</h1><p>${esc(bp.description)}</p><ul>${list.map(s => `<li><article><h2>${a(L === 'ka' ? s.url.ge : s.url.en, Sx(s, L).title)}</h2><time datetime="${esc(s.date)}">${esc(s.date.slice(0, 10))}</time><p>${esc(Sx(s, L).excerpt)}</p></article></li>`).join('')}</ul>` });
@@ -98,7 +134,8 @@ for (const L of ['en', 'ka']) {
   for (const [key, ov] of [['about', 'profile'], ['contact', 'contact']]) {
     const o = overlays[ov], t = sitePage(key, L);
     if (!o) continue;
-    pages.push({ path: pre(L) + key + '/', lang: L, alt: { en: key + '/', ka: 'ge/' + key + '/' }, type: key === 'about' ? 'profile' : 'website', title: t.title, description: t.description, image: cover(featured[0] || projects[0]),
+    pages.push({ path: pre(L) + key + '/', lang: L, alt: { en: key + '/', ka: 'ge/' + key + '/' }, type: key === 'about' ? 'profile' : 'website', title: t.title, description: t.description, image: ogOf(key, L) || cover(featured[0] || projects[0]),
+      images: ogOf(key, L) ? [ogOf(key, L)] : undefined,
       ld: [people, { '@type': key === 'about' ? 'AboutPage' : 'ContactPage', url: abs(pre(L) + key + '/'), name: short(t.title), inLanguage: L, about: { '@id': people['@id'] } }],
       doc: `<h1>${esc(short(t.title))}</h1><p>${esc(pick(o.lead, L))}</p>${pick(o.meta, L) ? `<p>${esc(pick(o.meta, L))}</p>` : ''}<ul>${o.links.map(l => `<li>${a(pick(l.href, L), pick(l.label, L))}</li>`).join('')}</ul>` });
   }
