@@ -241,6 +241,7 @@ a{color:inherit;text-decoration:none}
 .pr .txt .cred b,.pr .txt .cred a{font-weight:500;color:var(--ink)}
 .pr .txt h2{font-size:clamp(20px,2vw,56px);line-height:1.15;letter-spacing:-.035em;color:var(--ink);font-weight:500;margin:0 0 .8vw;text-wrap:balance}   /* articles: section headings as the old blog set them (36 over 15 px body) */
 .pr .txt:has(h2){padding-top:2.6vw}
+@media (min-width:768px){.pr:has(#pBody .txt h2) .txt{font-size:clamp(15px,1.05vw,28px);color:#333;font-weight:400}}   /* articles at desktop and tablet: darker body, at least 15px (T-0080); About and projects keep the reference body */
 #close,.xbtn{
   position:absolute;top:1.45vw;right:1.56vw;width:clamp(44px,2.6vw,56px);height:clamp(44px,2.6vw,56px);border-radius:50%;border:0;
   background:#111;color:#fff;cursor:pointer;z-index:2;font-size:20px;line-height:1;display:grid;place-items:center;
