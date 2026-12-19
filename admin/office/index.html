@@ -182,8 +182,8 @@
   .month .cell:hover { border-color:#555; } .month .cell.pad { opacity:.28; cursor:default; } .month .cell.today { border-color:#fff; } .month .cell.wknd { background:#121212; } .month .cell.sel { border-color:var(--blue); }
   .month .cell b { display:block; color:var(--fg); font-size:12px; margin-bottom:3px; } .month .cell.holiday b { color:#c9a0ff; }
   .month .cell .ev { display:block; margin-top:3px; padding:2px 5px; border-radius:6px; background:#222; color:var(--fg); font-size:10.5px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .month .cell .ev.brief { background:#2b2410; color:var(--warn); } .month .cell .ev.made, .month .cell .ev.scheduled { background:#10281a; color:var(--ok); } .month .cell .ev.desk { background:#2a1414; color:var(--bad); } .month .cell .ev.task { background:#14202c; color:var(--blue); } .month .cell .ev.mail { background:#10281a; color:var(--ok); } .month .cell .ev.report { background:#1c1c1c; color:var(--mute); } .month .cell .ev.holiday { background:#241a2c; color:#c9a0ff; } .month .cell .ev.posted { opacity:.55; }
-  .month .cell .dots i.brief { background:var(--warn); } .month .cell .dots i.task { background:var(--blue); } .month .cell .dots i.mail, .month .cell .dots i.made { background:var(--ok); } .month .cell .dots i.holiday { background:#c9a0ff; } .month .cell .dots i.desk { background:var(--bad); }
+  .month .cell .ev.brief { background:#2b2410; color:var(--warn); } .month .cell .ev.made, .month .cell .ev.scheduled { background:#10281a; color:var(--ok); } .month .cell .ev.due { background:#2a1414; color:var(--bad); } .month .cell .ev.task { background:#14202c; color:var(--blue); } .month .cell .ev.mail { background:#10281a; color:var(--ok); } .month .cell .ev.report { background:#1c1c1c; color:var(--mute); } .month .cell .ev.holiday { background:#241a2c; color:#c9a0ff; } .month .cell .ev.posted { opacity:.55; }
+  .month .cell .dots i.brief { background:var(--warn); } .month .cell .dots i.task { background:var(--blue); } .month .cell .dots i.mail, .month .cell .dots i.made { background:var(--ok); } .month .cell .dots i.holiday { background:#c9a0ff; } .month .cell .dots i.due { background:var(--bad); }
   .month .cell .more { display:block; margin-top:3px; font-size:10px; }
   .month .cell .dots { display:none; }
   @media (max-width:640px) { .month .cell { min-height:46px; padding:4px 3px; text-align:center; } .month .cell .ev, .month .cell .more { display:none; } .month .cell .dots { display:flex; justify-content:center; gap:3px; flex-wrap:wrap; } .month .cell .dots i { width:6px; height:6px; border-radius:50%; background:#555; } }
@@ -212,8 +212,8 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .day .more { display:block; margin-top:5px; font-size:11px; color:var(--mute); }
   .card.flash { border-color:#fff; }
   .day .dots { display:none; gap:4px; flex-wrap:wrap; } .day .dots i { width:7px; height:7px; border-radius:50%; background:#555; } .day .dots i.brief { background:var(--warn); } .day .dots i.due { background:var(--bad); } .day .dots i.made, .day .dots i.scheduled { background:var(--ok); }
-  .day .ev.task { background:#14202c; color:var(--blue); } .day .ev.mail { background:#10281a; color:var(--ok); } .day .ev.report { background:#1c1c1c; color:var(--mute); } .day .ev.holiday { background:#241a2c; color:#c9a0ff; } .day .ev.desk { background:#2a1414; color:var(--bad); }
-  .day .dots i.task { background:var(--blue); } .day .dots i.mail { background:var(--ok); } .day .dots i.holiday { background:#c9a0ff; } .day .dots i.desk { background:var(--bad); }
+  .day .ev.task { background:#14202c; color:var(--blue); } .day .ev.mail { background:#10281a; color:var(--ok); } .day .ev.report { background:#1c1c1c; color:var(--mute); } .day .ev.holiday { background:#241a2c; color:#c9a0ff; }
+  .day .dots i.task { background:var(--blue); } .day .dots i.mail { background:var(--ok); } .day .dots i.holiday { background:#c9a0ff; }
   .day .ev.brief { background:#2b2410; color:var(--warn); } .day .ev.made, .day .ev.scheduled { background:#10281a; color:var(--ok); } .day .ev.due { background:#2a1414; color:var(--bad); } .day .ev.posted { opacity:.6; }
   .fold .foldbtn { background:none; border:0; color:inherit; padding:0; font:inherit; font-size:12px; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:var(--mute); display:flex; gap:10px; align-items:center; width:100%; cursor:pointer; }
   .fold .foldbtn:hover { transform:none; color:var(--fg); }
@@ -657,7 +657,7 @@ function renderTicker() {
   $("ticker").innerHTML = all.map(e => `<div class="${e.says ? "says" : ""}"><span>${tbilisi(e.t)}</span><b>${esc(NAME[e.seat] || e.seat)}</b><span>${esc(tidy(e.text))}</span></div>`).join("");
 }
 // one list for everything dated: snap.agenda from the office (content, desk cards, tasks, mails, the Monday report, holidays)
-const KIND_CLS = { content: (e) => e.status || "brief", desk: () => "desk", task: () => "task", mail: () => "mail", report: () => "report", holiday: () => "holiday" };
+const KIND_CLS = { content: (e) => e.status || "brief", desk: () => "due", task: () => "task", mail: () => "mail", report: () => "report", holiday: () => "holiday" };
 const agendaOf = (iso) => (snap.agenda || []).filter(e => e.date === iso).map(e => { const who = e.seat ? (NAME[e.seat] || e.seat) : ""; const pf = e.kind === "content" ? [e.platform, e.status].filter(Boolean).join(" ") : e.kind === "desk" ? "your desk" : e.kind === "task" ? who : e.kind === "mail" ? (e.time || "") + " mail" : e.kind === "report" ? e.time + " " + who : "holiday";
   return { cls: KIND_CLS[e.kind] ? KIND_CLS[e.kind](e) : "", pf, text: (e.kind === "task" ? "" : who && e.kind !== "report" && e.kind !== "content" ? who + ": " : "") + e.text, full: [pf, e.id, e.text].filter(Boolean).join(" - "), req: e.kind === "desk" ? e.id : "", kind: e.kind }; });
 const tbToday = () => new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00");
