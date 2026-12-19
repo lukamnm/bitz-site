@@ -1104,8 +1104,21 @@ function rasterBlock(el) {
     let m;
     while ((m = re.exec(s))) {
       range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
-      const rr = range.getClientRects()[0]; if (!rr) continue;
-      x.fillText(up ? m[0].toUpperCase() : m[0], rr.left - R.left, rr.top - R.top + ascent);
+      const rects = range.getClientRects(), rr = rects[0]; if (!rr) continue;
+      if (rects.length < 2) { x.fillText(up ? m[0].toUpperCase() : m[0], rr.left - R.left, rr.top - R.top + ascent); continue; }
+      // a word the browser broke at a hyphen sits on two lines: draw each piece at its own line, not the whole word on the first
+      let a = 0;
+      while (a < m[0].length) {
+        range.setStart(n, m.index + a); range.setEnd(n, m.index + a + 1);
+        const r1 = range.getClientRects()[0]; let b = a + 1;
+        if (!r1) { a = b; continue; }
+        for (; b < m[0].length; b++) {
+          range.setStart(n, m.index + b); range.setEnd(n, m.index + b + 1);
+          const r2 = range.getClientRects()[0]; if (r2 && Math.abs(r2.top - r1.top) > 2) break;
+        }
+        const piece = m[0].slice(a, b); x.fillText(up ? piece.toUpperCase() : piece, r1.left - R.left, r1.top - R.top + ascent);
+        a = b;
+      }
     }
     if (/underline/.test(cs.textDecorationLine) || n.parentElement.closest('a')) {   // links: one underline per line box, where the DOM would draw it
       const fs = parseFloat(cs.fontSize), off = parseFloat(cs.textUnderlineOffset) || fs * 0.16, th = Math.max(1, parseFloat(cs.textDecorationThickness) || 1);
