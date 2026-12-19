@@ -47,7 +47,7 @@ window.__bitzLanding = location.href;   // the address as it arrived, with its u
 // plus the site's own events: project_view, story_view, blog_view, profile_view, contact_view, lang_switch, nav_click, shot_nav,
 // live_project_click, outbound_click, contact_click. ?internal=1 once marks this browser as internal traffic. ?preview measures nothing.
 // Microsoft Clarity (heatmaps, recordings) loads only when its id is filled in. The ids are recorded in tools/analytics.json too.
-window.BITZ_ANALYTICS = { ga4: 'G-8FL7DF2ZR0', clarity: '' };
+window.BITZ_ANALYTICS = { ga4: 'G-8FL7DF2ZR0', clarity: 'zvnjz58yce' };
 (() => { try {
   const A = window.BITZ_ANALYTICS, landing = window.__bitzLanding || location.href, Q = new URLSearchParams(location.search);
   if (!A.ga4 || Q.has('preview')) return;

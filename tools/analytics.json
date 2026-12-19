@@ -9,8 +9,8 @@
     "reader": "bitz-analytics-reader@bitz-agents-504909.iam.gserviceaccount.com (read-only service account, .secrets/ga-service-account.json)"
   },
   "clarity": {
-    "projectId": "",
-    "note": "Microsoft Clarity: free heatmaps and session recordings. Luka creates the project at clarity.microsoft.com and gives the id; the page loads it only when filled in."
+    "projectId": "zvnjz58yce",
+    "note": "Microsoft Clarity (heatmaps, session recordings), project created by Luka 2026-12-19; the page loads it from window.BITZ_ANALYTICS.clarity in index.html."
   },
   "searchConsole": {
     "site": "sc-domain:bitz.ge or https://bitz.ge/ as in tools/gdata.js"
