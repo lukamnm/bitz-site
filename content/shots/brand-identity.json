@@ -8,6 +8,11 @@
         "title": "Brace",
         "mp4": "/assets/video/shots/logo-reveal.mp4",
         "sound": true
+      },
+      {
+        "title": "The moment a logo becomes a system",
+        "mp4": "/assets/video/shots/logo-mark-loop.mp4",
+        "sound": true
       }
     ]
   },
