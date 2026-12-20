@@ -25,8 +25,8 @@
       }
     ],
     "form": {
-      "title": "Have a project in mind?",
-      "text": "Tell me what you are building and I will get back to you within a business day.",
+      "title": "Like this work? Let's talk about yours.",
+      "text": "Tell me what you are making and I will answer within a business day.",
       "name": "Name",
       "email": "Email",
       "message": "Tell me about your project",
@@ -63,7 +63,7 @@
       }
     ],
     "form": {
-      "title": "პროექტი გაქვს ჩაფიქრებული?",
+      "title": "მოგეწონა ნამუშევარი? შენს პროექტზეც ვისაუბროთ.",
       "text": "მომწერე, რაზე მუშაობ, და ერთ სამუშაო დღეში გიპასუხებ.",
       "name": "სახელი",
       "email": "ელ.ფოსტა",
