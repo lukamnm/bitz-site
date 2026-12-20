@@ -1532,7 +1532,11 @@ function fillDisc(what) {
   disc.classList.toggle('withform', withForm);
   if (withForm) fillAsk({ slug: 'contact' }, true); else if (ask.parentNode !== prc) ask.hidden = true;
   $('#discLead').textContent = L(o.lead); $('#discMeta').textContent = L(o.meta);
-  $('#discLinks').innerHTML = o.links.map(l => { const h = L(l.href) || ''; return `<li><a href="${h}"${/^(mailto|tel):/i.test(h) ? '' : ' target="_blank" rel="noopener"'}>${L(l.label)}</a></li>`; }).join('');
+  const isCv = l => /\.pdf(\?|#|$)/i.test(L(l.href) || '');   // the CV (a PDF) is its own accent button above the row of contact links
+  const cvl = o.links.find(isCv), cva = $('#discCv');
+  cva.hidden = !cvl;
+  if (cvl) { cva.textContent = L(cvl.label); cva.href = L(cvl.href); cva.target = '_blank'; cva.rel = 'noopener'; }
+  $('#discLinks').innerHTML = o.links.filter(l => l !== cvl).map(l => { const h = L(l.href) || ''; return `<li><a href="${h}"${/^(mailto|tel):/i.test(h) ? '' : ' target="_blank" rel="noopener"'}>${L(l.label)}</a></li>`; }).join('');
   if (S.mobile) fitDisc();
 }
 // the contact form at the end of a project page: texts from Contact > Form in the current language; a fresh form per project,

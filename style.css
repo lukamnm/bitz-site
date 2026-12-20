@@ -91,6 +91,12 @@ a{color:inherit;text-decoration:none}
 .discIn .links a{transition:opacity .3s ease-out;position:relative}
 .discIn .links a::before{content:"";position:absolute;left:50%;top:50%;width:max(calc(100% + 16px),44px);height:44px;transform:translate(-50%,-50%)}   /* 44 px tall, 8 px past each side so neighbours in the row (16 px apart) just touch */
 .discIn .links a:hover{opacity:.6}
+/* the CV: a filled white pill (same look as the form's send button), apart from the contact links */
+.discIn .cv{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 1.6em;border-radius:999px;background:#fff;color:#000;
+  font-size:clamp(11px,.7333vw,22px);text-transform:uppercase;font-feature-settings:"case" on;letter-spacing:0;transition:opacity .3s ease-out}
+.discIn .cv[hidden]{display:none}
+.disc.on .cv{pointer-events:auto}
+.discIn .cv:hover{opacity:.8}
 /* Contact with the message form: a larger circle (the form is the same #ask block the projects end with, recoloured for the black disc) */
 .disc.withform{width:clamp(520px,min(46vw,94vh),1100px)}
 .disc.withform .discIn{width:70%;gap:clamp(10px,1.1vw,20px)}
