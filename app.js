@@ -973,6 +973,7 @@ function buildLoop() {
   sizeLoop(); syncSound();
 }
 function sizeLoop() {
+  prc.style.setProperty('--pvh', pr.clientHeight + 'px');   // the form at the end of a project fills one screen, so the loop's copy of the top never shows beside it
   const dup = prc.querySelector('.dup'); if (!dup) return;
   const padTop = parseFloat(getComputedStyle(prc).paddingTop) || 0;
   dup.style.height = Math.max(0, pr.clientHeight - padTop) + 'px';   // minus .prc padding-top: total scroll range = one period + one viewport
@@ -1526,6 +1527,9 @@ function setMode(m) {
 const L = v => (v && typeof v === 'object' && !Array.isArray(v)) ? (v[lang] || v.en) : v;
 function fillDisc(what) {
   const o = overlays?.[what]; if (!o) return;
+  const withForm = what === 'contact' && !!o.form;      // Contact carries the message form (the same one as at the end of a project)
+  disc.classList.toggle('withform', withForm);
+  if (withForm) fillAsk({ slug: 'contact' }, true); else if (ask.parentNode !== prc) ask.hidden = true;
   $('#discLead').textContent = L(o.lead); $('#discMeta').textContent = L(o.meta);
   $('#discLinks').innerHTML = o.links.map(l => `<li><a href="${L(l.href)}" target="_blank" rel="noopener">${L(l.label)}</a></li>`).join('');
   if (S.mobile) fitDisc();
@@ -1534,10 +1538,13 @@ function fillDisc(what) {
 // what was typed survives a language switch; posted to contact.php on the host (the dev server answers it locally)
 const ask = $('#ask'), cform = $('#cform'), cnote = cform.querySelector('.note'), cbtn = cform.querySelector('button');
 let cfTexts = null, cfFor = null;
-function fillAsk(p) {
+function fillAsk(p, inDisc = false) {
   const t = !p.story && overlays?.contact?.form;
   cfTexts = t || null; ask.hidden = !t;
   if (!t) return;
+  // one form, two homes: the end of a project panel (before the loop's copy) or the Contact circle (on phones its own sheet under the circle)
+  const host = inDisc ? $(S.mobile ? '#discForm .dfs' : '.discIn') : prc;
+  if (ask.parentNode !== host) host.insertBefore(ask, inDisc ? null : prc.querySelector('.dup'));
   $('#askTitle').textContent = L(t.title) || ''; $('#askText').textContent = L(t.text) || '';
   for (const k of ['name', 'email', 'message']) cform.elements[k].placeholder = L(t[k]) || '';
   cbtn.textContent = L(t.send) || 'Send';
@@ -1668,6 +1675,8 @@ function openHole(on, what = hole.what || 'profile') {
   if (on && S.mobile) mlens();                          // phones: the same glass lens as desktop, over a snapshot of the list
   hole.open = on;
   disc.toggleAttribute('inert', !on); disc.setAttribute('aria-hidden', String(!on)); disc.classList.toggle('on', on);
+  const dform = $('#discForm'), formOn = on && hole.what === 'contact';
+  dform.toggleAttribute('inert', !formOn); dform.setAttribute('aria-hidden', String(!formOn)); dform.classList.toggle('on', formOn);
   const D = RM ? 0 : 1;
   hole.from = null; hole.m = 1;                        // (m / from: kept for a hole that grows out of another element)
   gsap.to(hole, { p: on ? 1 : 0, duration: (on ? 0.85 : 0.65) * D, ease: on ? 'power3.inOut' : 'power3.in', overwrite: 'auto' });
@@ -1682,7 +1691,7 @@ for (const [sel, what] of [['a[data-ui="profile"]', 'profile'], ['a[data-ui="con
   $(sel).addEventListener('click', e => { e.preventDefault(); if (S.open !== null) return; openHole(!(hole.open && hole.what === what), what); });
 }
 addEventListener('click', e => {                     // a click outside the disc closes it (links and the corner labels keep working)
-  if (!hole.open || e.target.closest('.nav, .disc a')) return;
+  if (!hole.open || e.target.closest('.nav, .disc a, .ask')) return;
   const r = disc.getBoundingClientRect(); if (Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) <= r.width / 2) return;
   openHole(false);
 });
