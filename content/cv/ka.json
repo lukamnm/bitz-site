@@ -1,0 +1,87 @@
+{
+  "_comment": "Source of the Georgian CV. Edit this file, then run: node tools/in.js newsite tools/cv.mjs  (writes assets/docs/resume-ge-2026.pdf). Headings are set in uppercase (Mtavruli) by the template, so write them in normal Mkhedruli.",
+  "lang": "ka",
+  "output": "assets/docs/resume-ge-2026.pdf",
+  "name": ["ლუკა", "გაბიძაშვილი"],
+  "title": "Full Stack დიზაინერი",
+  "contact": {
+    "phone": { "label": "მობ.ნომერი", "value": "995 595 38 01 02" },
+    "email": { "label": "ელ-ფოსტა", "value": "chat@bitz.ge" },
+    "location": { "label": "ლოკაცია", "value": "თბილისი" }
+  },
+  "profile": {
+    "heading": "პროფილი",
+    "text": "Full Stack დიზაინერი 10+ წლიანი გამოცდილებით, კრეატიული გუნდების მართვის და მაღალი ხარისხის 2D/3D ვიზუალური მასალების, მოძრავი გრაფიკის და მომხმარებლის გამოცდილების შექმნაში"
+  },
+  "education": {
+    "heading": "განათლება",
+    "items": [
+      { "years": "2014 - 2017", "school": "თბილისის სახელმწიფო უნივერსიტეტი", "field": "კომპიუტერული მეცნიერებები" },
+      { "years": "2017 - 2019", "school": "ილიას სახელმწიფო უნივერსიტეტი", "field": "კომპიუტერული გრაფიკა" }
+    ]
+  },
+  "certificates": {
+    "heading": "სერთიფიკატები",
+    "items": [
+      { "title": "Adobe-ს სერტიფიცირებული პროფესიონალი", "text": "Adobe-ს საერთაშორისო ტესტირების შედეგად მინიჭებული სტატუსი." },
+      { "title": "მარკეტინგისა და კომუნიკაციის სტრატეგია.", "text": "ტრენერი: კახა მაღრაძე." },
+      { "title": "დიზაინ ფიქრი", "text": "ტრენერი: ეკა ყიფიანი" }
+    ]
+  },
+  "experience": {
+    "heading": "კორპორატიული სამუშაო გამოცდილება",
+    "items": [
+      { "company": "იმედი L", "years": "2026 - ამ დრომდე", "role": "Lead დიზაინერი", "text": "ჰოლდინგის ციფრული და საბრენდო მიმართულებების ვიზუალური დიზაინის ხელმძღვანელობა და ერთიანი დიზაინ სტანდარტების დანერგვა." },
+      { "company": "Adgeeks", "years": "2026 - 2026", "role": "დიზაინის სამსახურის უფროსი", "text": "სააგენტოს დიზაინის გუნდის მართვა და სარეკლამო კამპანიების კრეატიული შესრულების ხელმძღვანელობა ბრიფიდან საბოლოო მიწოდებამდე." },
+      { "company": "მონსერო", "years": "2024 - 2025", "role": "პროდუქტისა და ვიზუალური დიზაინის დირექტორი", "text": "პროდუქტისა და ვიზუალური დიზაინის გუნდების შექმნა და მართვა. თანმიმდევრულობის შენარჩუნებაზე ზრუნვა." },
+      { "company": "ორდიფაი", "years": "2023 - 2025", "role": "დიზაინის სამსახურის უფროსი", "text": "მიმდინარე კრეატიული და დიზაინერული პროექტების ზედამხედველობა და არტ-დაირექშენი." },
+      { "company": "ალდაგი", "years": "2020 - 2024", "role": "დიზაინის სამსახურის უფროსი", "text": "მიმდინარე კრეატიული და დიზაინერული პროექტების ზედამხედველობა და არტ-დაირექშენი." },
+      { "company": "არტინფო საქართველო", "years": "2016 - 2018", "role": "გრაფიკული დიზაინერი", "text": "სხვადასხვა კომპანიებისათვის, ციფრული და საბეჭდი მასალის დამზადება" }
+    ]
+  },
+  "skills": {
+    "heading": "პროგრამული უნარები & გამოცდილება",
+    "software": {
+      "heading": "პროგრამული უნარები",
+      "items": [
+        { "name": "Photoshop", "level": 98 }, { "name": "Illustrator", "level": 98 }, { "name": "After Effects", "level": 92 },
+        { "name": "Premiere", "level": 89 }, { "name": "Audition", "level": 58 }, { "name": "Animate", "level": 53 },
+        { "name": "Figma", "level": 95 }, { "name": "Blender", "level": 95 }, { "name": "HTML", "level": 71 },
+        { "name": "CSS", "level": 71 }, { "name": "AI Tools", "level": 96 }
+      ]
+    },
+    "experience": {
+      "heading": "გამოცდილება",
+      "items": [
+        { "name": "Leading teams", "level": 91 }, { "name": "Graphic Design", "level": 97 }, { "name": "UI/UX", "level": 94 },
+        { "name": "3D Design", "level": 89 }, { "name": "Branding", "level": 96 }, { "name": "Logo Design", "level": 94 },
+        { "name": "Motion Design", "level": 87 }, { "name": "Marketing", "level": 77 }
+      ]
+    },
+    "note": "კორპორატიული სამუშაო გამოცდილების გარდა, მაქვს მრავალმხრივი Freelance კარიერა და გამოცდილება როგორც დიდ კომპანიებთან ასევე მცირე ბიზნესებთან."
+  },
+  "page2": {
+    "badges": [
+      { "image": "assets/docs/cv/badge-illustrator.png", "title": "Adobe Certified Professional in Graphic Design & Illustration Using Adobe Illustrator", "issuer": "Issued by Adobe" },
+      { "image": "assets/docs/cv/badge-photoshop.png", "title": "Adobe Certified Professional in Visual Design Using Adobe Photoshop", "issuer": "Issued by Adobe" },
+      { "image": "assets/docs/cv/badge-visual-design.png", "title": "Adobe Certified Professional in Visual Design", "issuer": "Issued by Adobe" }
+    ],
+    "divider": "ნახე მეტი",
+    "paragraphs": [
+      "10+ წლიანი გამოცდილება დიზაინის სფეროში, რომელიც აერთიანებს ვიზუალური დიზაინის, ბრენდინგის, UI/UX დიზაინის და 3D ვიზუალიზაციის კომპეტენციებს. Moncero-ში, Chief Design Officer-ის რანგში ვქმნიდი და ვმართავდი პროდუქტისა და ვიზუალური დიზაინის გუნდებს და მათთან ერთად ვახორციელებდი პროექტებს, როგორც Web3 და კრიპტო სფეროში, ასევე ვქმნიდით სხვადასხვა სფეროს მენეჯმენტ სისტემებს (HRMS, HMS, ჰოსპიტალური სისტემები).",
+      "Web3-ში შევქმენით Telegram თამაში Nordom Gates, რომელსაც 6,000,000-ზე მეტი მომხმარებელი ჰყავდა. ასევე ვარ Web3 ციფრული სააგენტო Oasis-ის თანადამფუძნებელი და ამავე პროექტის ფარგლებში ვმუშაობ სხვადასხვა მცირე და მსხვილ კრიპტო კომპანიებთან, ბრენდინგსა და დიზაინ სისტემებზე."
+    ],
+    "stats": [
+      { "value": "10+", "label": "წლიანი\nგამოცდილება" },
+      { "value": "350+", "label": "დასრულებული\nპროექტი" },
+      { "value": "50+", "label": "ვიზუალური\nიდენტობა" }
+    ]
+  },
+  "footer": {
+    "links": [
+      { "icon": "bitz", "href": "https://bitz.ge/ge/" },
+      { "icon": "messenger", "href": "https://m.me/gabeatzzz" },
+      { "icon": "linkedin", "href": "https://www.linkedin.com/in/bitzzz/" }
+    ]
+  }
+}
