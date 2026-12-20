@@ -1,11 +1,11 @@
 {
  "profile": {
   "lead": {
-   "en": "Bitz is my one-person design studio in Tbilisi. I'm Luka Gabidzashvili, a full-stack designer with 10+ years of experience. I make branding, 3D, animation, UI/UX and websites. I work fluently with AI tools and modern technologies.",
+   "en": "Bitz is my one-person design studio. I'm Luka Gabidzashvili, a full-stack designer with 10+ years of experience. I make branding, 3D, animation, UI/UX and websites. I work fluently with AI tools and modern technologies.",
    "ge": "Bitz ჩემი ერთკაციანი დიზაინ სტუდიაა. მე ლუკა გაბიძაშვილი ვარ, Full Stack დიზაინერი 10+ წლიანი გამოცდილებით. ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას, UI/UX და ვებგვერდებს. თავისუფლად ვმუშაობ AI ხელსაწყოებთან და თანამედროვე ტექნოლოგიებთან."
   },
   "meta": {
-   "en": "Adobe Certified Professional - full-stack designer - Tbilisi",
+   "en": "Adobe Certified Professional - full-stack designer",
    "ge": "Adobe Certified Professional - full-stack დიზაინერი"
   },
   "links": [
@@ -63,8 +63,8 @@
  },
  "contact": {
   "lead": {
-   "en": "Looking to hire a designer in Tbilisi for your brand, product, or next campaign? You're in the right place.",
-   "ge": "დიზაინერს ეძებ ბრენდისთვის, პროდუქტისთვის ან ახალი კამპანიისთვის? სწორ ადგილას ხარ."
+   "en": "I design brands, 3D, motion and interfaces for your next campaign or product. Write what you are making, and we can talk for 20 minutes.",
+   "ge": "ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას და ინტერფეისებს შენი ახალი კამპანიისთვის ან პროდუქტისთვის. მომწერე, რაზე მუშაობ, და 20-წუთიან ქოლზე ვისაუბროთ."
   },
   "meta": {
    "en": "chat@bitz.ge - +995 595 38 01 02",
@@ -124,12 +124,12 @@
   ],
   "form": {
    "title": {
-    "en": "Have a project in mind?",
-    "ge": "პროექტი გაქვს ჩაფიქრებული?"
+    "en": "Like this work? Let's talk about yours.",
+    "ge": "მოგეწონა ნამუშევარი? შენს პროექტზეც ვისაუბროთ."
    },
    "text": {
-    "en": "Tell me what you are building and I will get back to you within a business day.",
-    "ge": "მომწერე, რაზე მუშაობ, და ერთ სამუშაო დღეში გიპასუხებ."
+    "en": "Tell me what you are making and I will answer within a business day.",
+    "ge": "მომწერე, რაზე მუშაობ, და ვეცდები მალევე გიპასუხო."
    },
    "name": {
     "en": "Name",

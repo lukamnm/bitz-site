@@ -33,7 +33,7 @@ if (count($hits) >= 5) $out(false, 'rate', 429);
 $hits[] = time();
 @file_put_contents($ledger, implode("\n", $hits));
 $subject = "bitz.ge: message from $name";
-$body = "Name: $name\nEmail: $email\nLanguage: $lang\nPage: " . $line('page', 300) . "\nIP: $ip\n\n$message\n";
+$body = "Name: $name\nEmail: $email\nLanguage: $lang\nPage: " . $line('page', 300) . "\nSource: site\nIP: $ip\n\n$message\n";
 $sent = false;
 for ($dir = __DIR__, $i = 0; $i < 4; $i++, $dir = dirname($dir)) {                            // WordPress above this folder?
   if (!is_file("$dir/wp-load.php")) continue;
