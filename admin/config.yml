@@ -207,9 +207,9 @@ collections:
         file: content/taxonomy/categories.json
         format: json
         fields:
-          - { name: projects, label: Project categories, label_singular: Category, widget: list, summary: '{{name}}', fields: [{ name: name, label: Name, widget: string }] }
-          - { name: blog, label: Blog categories, label_singular: Category, widget: list, summary: '{{name}}', fields: [{ name: name, label: Name, widget: string }] }
-          - { name: shots, label: Shot categories, label_singular: Category, widget: list, summary: '{{name}}', fields: [{ name: name, label: Name, widget: string }] }
+          - { name: projects, label: Project categories, label_singular: Category, widget: list, summary: '{{name}}', fields: [{ name: name, label: Name, widget: string }, { name: ka, label: Georgian name, widget: string, required: false }] }
+          - { name: blog, label: Blog categories, label_singular: Category, widget: list, summary: '{{name}}', fields: [{ name: name, label: Name, widget: string }, { name: ka, label: Georgian name, widget: string, required: false }] }
+          - { name: shots, label: Shot categories, label_singular: Category, widget: list, summary: '{{name}}', fields: [{ name: name, label: Name, widget: string }, { name: ka, label: Georgian name, widget: string, required: false }] }
 
   # ------------------------------------------------------------------ the Profile and Contact circles
   - name: pages

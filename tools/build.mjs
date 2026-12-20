@@ -74,4 +74,11 @@ write('data/profile.json', { profile: page('profile'), contact: page('contact') 
   write('data/site.json', { ...(ogPath(all.og) ? { og: ogPath(all.og) } : {}), pages: { home: both('home'), blog: both('blog'), about: both('about'), contact: both('contact') } });
 }
 
+// ---------------------------------------------------------------- category labels (English name -> Georgian name, read by app.js and pages.mjs on /ge/ pages)
+{
+  const f = 'content/taxonomy/categories.json', all = fs.existsSync(f) ? read(f) : {}, map = {};
+  for (const list of Object.values(all)) for (const c of list || []) if (c && c.name && c.ka) map[c.name] = c.ka;
+  write('data/taxonomy.json', map);
+}
+
 console.log(`built: ${projects.length} projects (${projects.filter(p => p.featured).length} on the strip), ${stories.length} blog posts, ${groups.length} shot groups (${groups.reduce((n, g) => n + g.items.length, 0)} clips), profile + contact`);
