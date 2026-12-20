@@ -348,12 +348,12 @@
    "en": {
     "title": "Soft UI 2.0: Human-Feeling Interfaces | Bitz Design Blog",
     "description": "Soft UI is replacing flat minimalism with tactile, human interfaces. What this design trend means for your next UI/UX redesign, from designer Luka.",
-    "image": "https://bitz.ge/wp-content/uploads/2023/10/soft-ui-2.0-header.jpg"
+    "image": "assets/og/softui-og.png?v=70ddf980"
    },
    "ge": {
     "title": "Soft UI 2.0: ადამიანური ინტერფეისი UI/UX დიზაინში | Bitz",
     "description": "ბრტყელ მინიმალიზმს Soft UI 2.0 ცვლის: სიღრმე, შეხების შეგრძნება და მოძრაობა. რას ნიშნავს ეს ტრენდი UI/UX დიზაინისთვის და თქვენი მომავალი რედიზაინისთვის.",
-    "image": null
+    "image": "assets/og/softui-og.png?v=70ddf980"
    }
   },
   "url": {
@@ -470,12 +470,12 @@
    "en": {
     "title": "Why Brands Need a Motion Layer Now, Not Just a Logo | Bitz",
     "description": "Motion-first branding is no longer optional. Learn why modern brands need to design for movement from day one - and how to do it without breaking budgets.",
-    "image": "https://bitz.ge/wp-content/uploads/2023/10/motion-blog-header-fixed.jpg"
+    "image": "assets/og/motion-layer-og.png?v=ffce4b56"
    },
    "ge": {
     "title": "ბრენდს მოძრაობაც სჭირდება და არა მხოლოდ ლოგო | Bitz",
     "description": "დღეს ბრენდი ეკრანებზე ცხოვრობს, სადაც ყველაფერი მოძრაობს. რატომ უნდა ჩაიდოს მოძრაობა იდენტობაში პირველივე დღიდან და როგორ, დიდი ბიუჯეტის გარეშე.",
-    "image": null
+    "image": "assets/og/motion-layer-og.png?v=ffce4b56"
    }
   },
   "url": {
