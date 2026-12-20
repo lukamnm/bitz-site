@@ -34,10 +34,8 @@
       { "company": "Imedi L", "years": "2026 - Present", "role": "Lead Designer", "text": "Leading visual and product design as well as digital and brand design across the holding, and setting unified design standards." },
       { "company": "Adgeeks", "years": "2026", "role": "Head of Design Department", "text": "Managing the agency's design team and directing creative execution for advertising campaigns from brief to final delivery." },
       { "company": "Moncero", "years": "2024 - 2026", "role": "Chief Design Officer", "text": "Built and managed product and visual design teams while ensuring consistency across all outputs." },
-      { "company": "Ordify", "years": "2024 - 2025", "role": "Head of Design Department", "text": "Supervision and art direction of creative and design projects from concept to completion." },
-      { "company": "Aldagi", "years": "2020 - 2024", "role": "Head of Design Department", "text": "Supervision and art direction of creative and design projects from concept to completion." },
-      { "company": "Artinfo Georgia", "years": "2016 - 2018", "role": "Graphic Designer", "text": "Production of digital and print design materials for various companies and campaigns." }
-    ]
+      { "company": "Ordify", "years": "2024 - 2025", "role": "Head of Design Department", "text": "Supervision and art direction of creative and design projects from concept to completion. Held alongside Aldagi and, later, Moncero." },
+      { "company": "Aldagi", "years": "2020 - 2024", "role": "Head of Design Department", "text": "Supervision and art direction of creative and design projects from concept to completion." }    ]
   },
   "skills": {
     "heading": "Software skills & experience",
@@ -58,7 +56,7 @@
         { "name": "Motion Design", "level": 87 }, { "name": "Marketing", "level": 77 }
       ]
     },
-    "note": "In addition to corporate roles, I have built a diverse freelance career, collaborating with both large companies and small businesses."
+    "note": "In addition to corporate roles, I have built a diverse freelance career, collaborating with both large companies and small businesses. I work with AI tools and decide every step."
   },
   "page2": {
     "badges": [
@@ -69,7 +67,7 @@
     "divider": "See More",
     "paragraphs": [
       "Full-Stack Designer with over 10 years of experience in visual design, branding, UI/UX, and 3D visualization. Currently Lead Designer at Imedi L. Before that, as Chief Design Officer at Moncero, a company whose projects included Nordom Exchange and Nordom Gates, I built and managed product and visual design teams, delivering work across Web3, crypto, and enterprise systems (HRMS, HMS, hospital management platforms).",
-      "At Moncero I led design for Nordom Exchange and Nordom Gates, products with 6 million users worldwide. I also co-founded a Web3 digital agency, where I worked with both small and large crypto companies on branding, design systems, and digital products."
+      "At Moncero I led design for Nordom Exchange and Nordom Gates, products with 6 million users worldwide. I also ran a web agency alongside full-time roles, where I worked with both small and large crypto companies on branding, design systems, and digital products."
     ],
     "stats": [
       { "value": "10+", "label": "Years of\nexperience" },
