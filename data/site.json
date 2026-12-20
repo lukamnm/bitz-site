@@ -1,51 +1,60 @@
 {
+ "og": "assets/og/main-og.png?v=27c64a39",
  "pages": {
   "home": {
    "en": {
     "title": "Luka Gabidzashvili - Branding & Graphic Design | Bitz",
     "description": "Portfolio of Luka Gabidzashvili, a full-stack designer: branding, graphic design, 3D, motion and UI/UX for brands that want to stand out in Georgia.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    },
    "ge": {
     "title": "ლუკა გაბიძაშვილი - ბრენდინგი და გრაფიკული დიზაინი | Bitz",
     "description": "ლუკა გაბიძაშვილის პორტფოლიო, დიზაინერი თბილისიდან: ბრენდინგი, გრაფიკული დიზაინი, 3D, ანიმაცია და UI/UX ბრენდებისთვის, რომლებსაც საქართველოში გამორჩევა სურთ.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    }
   },
   "blog": {
    "en": {
     "title": "Design Insights & Creative Process | Bitz Design Blog",
     "description": "Behind-the-scenes design thinking on branding, motion, 3D and UI/UX, written by designer Luka Gabidzashvili of Bitz for brands and creative teams.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    },
    "ge": {
     "title": "ბლოგი - დიზაინის ტრენდები და შემოქმედებითი პროცესი | Bitz",
     "description": "ბლოგი დიზაინის ტრენდებზე, ბრენდინგზე, ანიმაციაზე, 3D-სა და UI/UX-ზე - თბილისელი დიზაინერის, ლუკა გაბიძაშვილის ჩანაწერები ბრენდებისა და კრეატიული გუნდებისთვის.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    }
   },
   "about": {
    "en": {
     "title": "About Luka Gabidzashvili - Full-Stack Designer | Bitz",
     "description": "Luka Gabidzashvili runs Bitz, a one-person design studio. 10+ years of branding, 3D, animation, UI/UX and websites, working fluently with AI tools.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    },
    "ge": {
     "title": "ლუკა გაბიძაშვილი - full-stack დიზაინერი თბილისში | Bitz",
     "description": "Bitz ლუკა გაბიძაშვილის ერთკაციანი დიზაინ სტუდიაა თბილისში. ლუკა 10+ წელია აკეთებს ბრენდინგს, 3D-ს, ანიმაციას, UI/UX-ს და ვებგვერდებს, AI ხელსაწყოებით.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    }
   },
   "contact": {
    "en": {
     "title": "Contact Luka - Branding, 3D, Motion and UI/UX | Bitz",
     "description": "Start a branding, graphic design, 3D, motion or UI/UX project with Luka. Tell me what you are building and I will get back to you within a business day.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    },
    "ge": {
     "title": "დამიკავშირდი - ბრენდინგი და დიზაინი | Bitz",
     "description": "ბრენდინგის, გრაფიკული დიზაინის, 3D-ის, ანიმაციის ან UI/UX პროექტი გაქვს? მომწერე, რაზე მუშაობ, და ერთ სამუშაო დღეში გიპასუხებ.",
-    "image": null
+    "image": null,
+    "og": "assets/og/main-og.png?v=27c64a39"
    }
   }
  }

@@ -156,7 +156,7 @@ for (const L of ['en', 'ka']) {
   for (const s of stories) {
     const u = L === 'ka' ? s.url.ge : s.url.en; if (!u) continue;
     const t = Sx(s, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.excerpt;
-    pages.push({ path: u, lang: L, alt: { en: s.url.en, ka: s.url.ge }, type: 'article', title, description: desc, image: s.cover || cover(projects[0]), published: s.date, images: [s.cover].filter(Boolean),
+    pages.push({ path: u, lang: L, alt: { en: s.url.en, ka: s.url.ge }, type: 'article', title, description: desc, image: (t.seo.image && !/^https?:/.test(t.seo.image) ? t.seo.image : null) || s.cover || cover(projects[0]), published: s.date, images: [s.cover].filter(Boolean),
       ld: [people, { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
         image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).join(', ') || undefined },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.blog, item: abs(pre(L) + 'stories/') }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
