@@ -1,53 +1,23 @@
 {
   "projects": [
-    {
-      "name": "3D Design"
-    },
-    {
-      "name": "Branding"
-    },
-    {
-      "name": "Graphic Design"
-    },
-    {
-      "name": "Motion Graphic"
-    },
-    {
-      "name": "Web Design"
-    },
-    {
-      "name": "UI/UX"
-    }
+    { "name": "3D Design", "ka": "3D დიზაინი" },
+    { "name": "Branding", "ka": "ბრენდინგი" },
+    { "name": "Graphic Design", "ka": "გრაფიკული დიზაინი" },
+    { "name": "Motion Graphic", "ka": "ანიმაცია" },
+    { "name": "Web Design", "ka": "ვებდიზაინი" },
+    { "name": "UI/UX", "ka": "UI/UX" }
   ],
   "blog": [
-    {
-      "name": "3D & Product Design"
-    },
-    {
-      "name": "Branding"
-    },
-    {
-      "name": "Design Process"
-    },
-    {
-      "name": "Motion Design"
-    },
-    {
-      "name": "UI/UX"
-    }
+    { "name": "3D & Product Design", "ka": "3D და პროდუქტის დიზაინი" },
+    { "name": "Branding", "ka": "ბრენდინგი" },
+    { "name": "Design Process", "ka": "დიზაინის პროცესი" },
+    { "name": "Motion Design", "ka": "ანიმაცია" },
+    { "name": "UI/UX", "ka": "UI/UX" }
   ],
   "shots": [
-    {
-      "name": "3D and Visualization"
-    },
-    {
-      "name": "Brand Identity"
-    },
-    {
-      "name": "Digital Product"
-    },
-    {
-      "name": "Motion and Animation"
-    }
+    { "name": "3D and Visualization", "ka": "3D და ვიზუალიზაცია" },
+    { "name": "Brand Identity", "ka": "ბრენდის იდენტობა" },
+    { "name": "Digital Product", "ka": "ციფრული პროდუქტი" },
+    { "name": "Motion and Animation", "ka": "ანიმაცია" }
   ]
 }

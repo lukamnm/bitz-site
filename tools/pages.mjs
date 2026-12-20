@@ -14,6 +14,10 @@ const OUT = path.resolve(process.argv[2] || '');
 if (!process.argv[2] || !fs.existsSync(path.join(OUT, 'index.html'))) { console.error('usage: node tools/pages.mjs <stagedDir with index.html>'); process.exit(1); }
 const J = f => JSON.parse(fs.readFileSync(path.join(OUT, 'data', f), 'utf8'));
 const projects = J('projects.json'), stories = J('stories.json'), overlays = J('profile.json'), site = J('site.json');
+const taxonomy = fs.existsSync(path.join(OUT, 'data', 'taxonomy.json')) ? J('taxonomy.json') : {};   // English category name -> Georgian name
+const KA_MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
+const catL = (c, L) => (L === 'ka' && taxonomy[c]) || c;
+const dateL = (d, L) => { const m = L === 'ka' && /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); return m ? `${+m[3]} ${KA_MONTHS[+m[2] - 1]}, ${m[1]}` : String(d || '').slice(0, 10); };   // "19 აგვისტო, 2026" on /ge/, 2026-08-19 on /en/
 const TEMPLATE = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -129,7 +133,7 @@ for (const L of ['en', 'ka']) {
     images: [ogOf('blog', L), ...list.map(s => s.cover)].filter(Boolean),
     ld: [people, { '@type': 'Blog', url: abs(pre(L) + 'stories/'), name: short(bp.title), inLanguage: L, author: { '@id': people['@id'] },
       blogPost: list.map(s => ({ '@type': 'BlogPosting', headline: Sx(s, L).title, url: abs(L === 'ka' ? s.url.ge : s.url.en), datePublished: s.date })) }],
-    doc: `<h1>${esc(short(bp.title))}</h1><p>${esc(bp.description)}</p><ul>${list.map(s => `<li><article><h2>${a(L === 'ka' ? s.url.ge : s.url.en, Sx(s, L).title)}</h2><time datetime="${esc(s.date)}">${esc(s.date.slice(0, 10))}</time><p>${esc(Sx(s, L).excerpt)}</p></article></li>`).join('')}</ul>` });
+    doc: `<h1>${esc(short(bp.title))}</h1><p>${esc(bp.description)}</p><ul>${list.map(s => `<li><article><h2>${a(L === 'ka' ? s.url.ge : s.url.en, Sx(s, L).title)}</h2><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(Sx(s, L).excerpt)}</p></article></li>`).join('')}</ul>` });
   // profile + contact
   for (const [key, ov] of [['about', 'profile'], ['contact', 'contact']]) {
     const o = overlays[ov], t = sitePage(key, L);
@@ -143,7 +147,7 @@ for (const L of ['en', 'ka']) {
   for (const p of projects) {
     const u = L === 'ka' ? p.url.ge : p.url.en; if (!u) continue;
     const t = P(p, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.blurb;
-    const meta = [p.client && `<li>${w.client}: ${esc(p.client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.join(', '))}</li>`].filter(Boolean).join('');
+    const meta = [p.client && `<li>${w.client}: ${esc(p.client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.map(c => catL(c, L)).join(', '))}</li>`].filter(Boolean).join('');
     pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: projectImages(p),
       ld: [people, { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
         image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, keywords: (p.cats || []).join(', ') || undefined,
@@ -160,7 +164,7 @@ for (const L of ['en', 'ka']) {
       ld: [people, { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
         image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).join(', ') || undefined },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.blog, item: abs(pre(L) + 'stories/') }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
-      doc: `<article><h1>${esc(t.title)}</h1><time datetime="${esc(s.date)}">${esc(s.date.slice(0, 10))}</time><p>${esc(t.excerpt)}</p>${paras(t.sections)}</article><p>${a(pre(L) + 'stories/', w.blog)}</p>` });
+      doc: `<article><h1>${esc(t.title)}</h1><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(t.excerpt)}</p>${paras(t.sections)}</article><p>${a(pre(L) + 'stories/', w.blog)}</p>` });
   }
 }
 // the Georgian home / list / profile pages always exist; a page whose Georgian twin is missing (a post without a translation) has alt.ka = null
