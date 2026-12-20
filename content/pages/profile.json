@@ -4,6 +4,10 @@
     "meta": "Adobe Certified Professional - full-stack designer - Tbilisi",
     "links": [
       {
+        "label": "Email",
+        "href": "mailto:chat@bitz.ge"
+      },
+      {
         "label": "View CV",
         "href": "/assets/docs/resume-en-2026.pdf"
       },
@@ -18,10 +22,6 @@
       {
         "label": "Facebook",
         "href": "https://www.facebook.com/gabeatzzz/"
-      },
-      {
-        "label": "Email",
-        "href": "mailto:chat@bitz.ge"
       }
     ]
   },
