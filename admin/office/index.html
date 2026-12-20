@@ -515,7 +515,7 @@ function workHtml(r) {
   const due = dueLabel(r);
   return `<div><div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${ago(r.created) === "now" ? "just now" : ago(r.created).match(/^\d/) ? ago(r.created) + " ago" : ago(r.created)}</span>${due ? `<span class="due ${due.cls}">${due.text}</span>` : ""}${r.task ? `<span>${esc(r.task)}</span>` : ""}</div>
     <div class="what">${esc(shortNames(r.what, r.files))}</div>${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>${filesHtml(r)}${linkedText(r)}</div>
-    <div class="side"><label class="drop"><input type="file"><span class="label">Drop the file here or click to pick</span><div class="picked"></div></label><div class="bar"><i></i></div>
+    <div class="side"><label class="drop"><input type="file" multiple><span class="label">Drop the files here or click to pick (several at once is fine)</span><div class="picked"></div></label><div class="bar"><i></i></div>
     <textarea rows="2" placeholder="a note for the seat (optional)"></textarea><div class="row" style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost small" data-act="no">no, drop it</button><button data-act="upload" disabled>Upload and hand over</button></div></div>`;
 }
 function renderWork() {
@@ -525,7 +525,7 @@ function renderWork() {
   for (const r of open) { seen.add(r.id); let card = host.querySelector(`.card[data-id="${r.id}"]`); if (!card) { card = document.createElement("div"); card.className = "card"; card.dataset.id = r.id; card.innerHTML = workHtml(r); host.appendChild(card); hydrateFiles(card); } const d = card.querySelector(".due"); const due = dueLabel(r); if (d && due) { d.textContent = due.text; d.className = "due " + due.cls; } }
   for (const card of [...host.querySelectorAll(".card")]) if (!seen.has(card.dataset.id) && !card.classList.contains("leaving")) card.remove();
 }
-$("work").addEventListener("change", (e) => { if (e.target.type !== "file") return; const card = e.target.closest(".card"), f = e.target.files[0]; card.querySelector(".picked").textContent = f ? f.name + " (" + Math.round(f.size / 1024) + " KB)" : ""; card.querySelector('[data-act="upload"]').disabled = !f; });
+$("work").addEventListener("change", (e) => { if (e.target.type !== "file") return; const card = e.target.closest(".card"), fs = [...e.target.files]; card.querySelector(".picked").textContent = fs.map(f => f.name + " (" + Math.round(f.size / 1024) + " KB)").join(", "); card.querySelector('[data-act="upload"]').disabled = !fs.length; card.querySelector('[data-act="upload"]').textContent = fs.length > 1 ? "Upload " + fs.length + " files and hand over" : "Upload and hand over"; });
 $("work").addEventListener("dragover", (e) => { const d = e.target.closest(".drop"); if (d) { e.preventDefault(); d.classList.add("over"); } });
 $("work").addEventListener("dragleave", (e) => { const d = e.target.closest(".drop"); if (d) d.classList.remove("over"); });
 $("work").addEventListener("drop", (e) => { const d = e.target.closest(".drop"); if (!d) return; e.preventDefault(); d.classList.remove("over"); const inp = d.querySelector("input"); inp.files = e.dataTransfer.files; inp.dispatchEvent(new Event("change", { bubbles: true })); });
@@ -533,14 +533,19 @@ $("work").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return; const card = e.target.closest(".card"), id = card.dataset.id;
   if (b.dataset.act === "no") { if (!confirm("Tell " + id + " no and drop it?")) return; answerRequest(card, "no, dropping this one" + (card.querySelector("textarea").value.trim() ? ": " + card.querySelector("textarea").value.trim() : "")); return; }
   if (b.dataset.act === "upload") {
-    const f = card.querySelector("input[type=file]").files[0]; if (!f) return;
-    b.disabled = true; b.textContent = "uploading"; const bar = card.querySelector(".bar i");
-    const xhr = new XMLHttpRequest(); xhr.open("POST", API + "/requests/" + id + "/upload");
-    xhr.setRequestHeader("Authorization", "Bearer " + token); xhr.setRequestHeader("X-File-Name", f.name); xhr.setRequestHeader("X-Note", encodeURIComponent(card.querySelector("textarea").value.trim())); xhr.setRequestHeader("Content-Type", f.type || "application/octet-stream");
-    xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) bar.style.transform = "scaleX(" + (ev.loaded / ev.total).toFixed(3) + ")"; };
-    xhr.onload = () => { if (xhr.status === 200) { leave(card); toast("Uploaded. " + (NAME[(snap.requests.find(r => r.id === id) || {}).seat] || "The seat") + " takes it from here."); refresh(); } else { alert("Upload failed: " + xhr.status + " " + xhr.responseText.slice(0, 200)); b.disabled = false; b.textContent = "Upload and hand over"; } };
-    xhr.onerror = () => { alert("Upload failed (network)"); b.disabled = false; b.textContent = "Upload and hand over"; };
-    xhr.send(f);
+    const files = [...card.querySelector("input[type=file]").files]; if (!files.length) return;
+    b.disabled = true; const bar = card.querySelector(".bar i"), note = encodeURIComponent(card.querySelector("textarea").value.trim());
+    // one request per file; every file but the last carries X-More, so the card is handed over once, with all the files listed
+    const sendOne = (i) => new Promise((resolve, reject) => {
+      const f = files[i], last = i === files.length - 1; b.textContent = files.length > 1 ? "uploading " + (i + 1) + " of " + files.length : "uploading";
+      const xhr = new XMLHttpRequest(); xhr.open("POST", API + "/requests/" + id + "/upload");
+      xhr.setRequestHeader("Authorization", "Bearer " + token); xhr.setRequestHeader("X-File-Name", f.name); xhr.setRequestHeader("X-Note", note); xhr.setRequestHeader("Content-Type", f.type || "application/octet-stream"); if (!last) xhr.setRequestHeader("X-More", "1");
+      xhr.upload.onprogress = (ev) => { if (ev.lengthComputable) bar.style.transform = "scaleX(" + ((i + ev.loaded / ev.total) / files.length).toFixed(3) + ")"; };
+      xhr.onload = () => xhr.status === 200 ? resolve() : reject(new Error(xhr.status + " " + xhr.responseText.slice(0, 200)));
+      xhr.onerror = () => reject(new Error("network")); xhr.send(f);
+    });
+    (async () => { try { for (let i = 0; i < files.length; i++) await sendOne(i); leave(card); toast("Uploaded " + (files.length > 1 ? files.length + " files. " : ". ") + (NAME[(snap.requests.find(r => r.id === id) || {}).seat] || "The seat") + " takes it from here."); refresh(); }
+      catch (e) { alert("Upload failed: " + e.message); b.disabled = false; b.textContent = "Upload and hand over"; } })();
   }
 });
 const leave = (card) => { if (!card || card.classList.contains("leaving")) return; card.classList.add("leaving"); setTimeout(() => card.remove(), 150); };
