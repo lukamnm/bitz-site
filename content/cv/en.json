@@ -1,0 +1,87 @@
+{
+  "_comment": "Source of the English CV. Edit this file, then run: node tools/in.js newsite tools/cv.mjs  (writes assets/docs/resume-en-2026.pdf). Headings are set in uppercase by the template, so write them in normal case.",
+  "lang": "en",
+  "output": "assets/docs/resume-en-2026.pdf",
+  "name": ["Luka", "Gabidzashvili"],
+  "title": "Full Stack Designer",
+  "contact": {
+    "phone": { "label": "Phone", "value": "995 595 38 01 02" },
+    "email": { "label": "E-mail", "value": "chat@bitz.ge" },
+    "location": { "label": "Location", "value": "Tbilisi" }
+  },
+  "profile": {
+    "heading": "Profile",
+    "text": "I'm a Full-Stack Designer with over 10 years of experience. Over the years, I've led creative teams and worked hands-on to craft 2D and 3D visuals, motion graphics, and user experiences that feel both polished and practical."
+  },
+  "education": {
+    "heading": "Education",
+    "items": [
+      { "years": "2014 - 2017", "school": "Tbilisi State University", "field": "Computer Science" },
+      { "years": "2017 - 2019", "school": "Ilia State University", "field": "Computer graphics" }
+    ]
+  },
+  "certificates": {
+    "heading": "Certificates",
+    "items": [
+      { "title": "Adobe Certified Professional", "text": "Status achieved through successful completion of Adobe's international certification exams." },
+      { "title": "Marketing and communication strategy.", "text": "Trainer: Kakha Maghradze" },
+      { "title": "Design Thinking", "text": "Trainer: Eka Kipiani" }
+    ]
+  },
+  "experience": {
+    "heading": "Corporate work experience",
+    "items": [
+      { "company": "Imedi L", "years": "2026 - Present", "role": "Lead Designer", "text": "Leading visual and product design across the holding's broadcast, digital and brand channels while setting unified design standards." },
+      { "company": "Adgeeks", "years": "2026 - 2026", "role": "Head of Design Department", "text": "Managing the agency's design team and directing creative execution for advertising campaigns from brief to final delivery." },
+      { "company": "Moncero", "years": "2024 - 2025", "role": "Chief Design Officer", "text": "Experienced in creating and managing product and visual design teams while ensuring consistency across all outputs." },
+      { "company": "Ordify", "years": "2023 - 2025", "role": "Head of Design Department", "text": "Supervision and art direction of creative and design projects from concept to completion." },
+      { "company": "Aldagi", "years": "2020 - 2024", "role": "Head of Design Department", "text": "Supervision and art direction of creative and design projects from concept to completion." },
+      { "company": "Artinfo Georgia", "years": "2016 - 2018", "role": "Graphic Designer", "text": "Production of digital and print design materials for various companies and campaigns." }
+    ]
+  },
+  "skills": {
+    "heading": "Software skills & experience",
+    "software": {
+      "heading": "Software skills",
+      "items": [
+        { "name": "Photoshop", "level": 98 }, { "name": "Illustrator", "level": 98 }, { "name": "After Effects", "level": 92 },
+        { "name": "Premiere", "level": 89 }, { "name": "Audition", "level": 58 }, { "name": "Animate", "level": 53 },
+        { "name": "Figma", "level": 95 }, { "name": "Blender", "level": 95 }, { "name": "HTML", "level": 71 },
+        { "name": "CSS", "level": 71 }, { "name": "AI Tools", "level": 96 }
+      ]
+    },
+    "experience": {
+      "heading": "Experience",
+      "items": [
+        { "name": "Leading teams", "level": 91 }, { "name": "Graphic Design", "level": 97 }, { "name": "UI/UX", "level": 94 },
+        { "name": "3D Design", "level": 89 }, { "name": "Branding", "level": 96 }, { "name": "Logo Design", "level": 94 },
+        { "name": "Motion Design", "level": 87 }, { "name": "Marketing", "level": 77 }
+      ]
+    },
+    "note": "In addition to corporate roles, I have built a diverse freelance career, collaborating with both large companies and small businesses."
+  },
+  "page2": {
+    "badges": [
+      { "image": "assets/docs/cv/badge-illustrator.png", "title": "Adobe Certified Professional in Graphic Design & Illustration Using Adobe Illustrator", "issuer": "Issued by Adobe" },
+      { "image": "assets/docs/cv/badge-photoshop.png", "title": "Adobe Certified Professional in Visual Design Using Adobe Photoshop", "issuer": "Issued by Adobe" },
+      { "image": "assets/docs/cv/badge-visual-design.png", "title": "Adobe Certified Professional in Visual Design", "issuer": "Issued by Adobe" }
+    ],
+    "divider": "See More",
+    "paragraphs": [
+      "Full-Stack Designer with over 10 years of experience in visual design, branding, UI/UX, and 3D visualization. Currently serving as Chief Design Officer at Moncero, where I've built and managed product and visual design teams, delivering projects across Web3, crypto, and enterprise systems (HRMS, HMS, hospital management platforms).",
+      "In the Web3 space, I led the design of Nordom Gates, a Telegram game that reached more than 6 million users. I am also co-founder of the Web3 digital agency Oasis, where I collaborate with both small and large crypto companies to develop branding, design systems, and digital products."
+    ],
+    "stats": [
+      { "value": "10+", "label": "Years Work\nExperience" },
+      { "value": "350+", "label": "Successful\nproject" },
+      { "value": "50+", "label": "Visual\nIdentity" }
+    ]
+  },
+  "footer": {
+    "links": [
+      { "icon": "bitz", "href": "https://bitz.ge" },
+      { "icon": "messenger", "href": "https://m.me/gabeatzzz" },
+      { "icon": "linkedin", "href": "https://www.linkedin.com/in/bitzzz/" }
+    ]
+  }
+}
