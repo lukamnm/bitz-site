@@ -9,7 +9,7 @@
       },
       {
         "label": "Call",
-        "href": "tel:+995 595380102"
+        "href": "tel:+995595380102"
       },
       {
         "label": "Instagram",
@@ -32,7 +32,7 @@
       "message": "Tell me about your project",
       "send": "Send",
       "fill": "Please fill in your name, email and message.",
-      "sending": "Sending",
+      "sending": "Sending...",
       "sent": "Thanks! I will get back to you within a business day.",
       "error": "Could not send. Email me directly at chat@bitz.ge."
     }
