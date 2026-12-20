@@ -1532,7 +1532,7 @@ function fillDisc(what) {
   disc.classList.toggle('withform', withForm);
   if (withForm) fillAsk({ slug: 'contact' }, true); else if (ask.parentNode !== prc) ask.hidden = true;
   $('#discLead').textContent = L(o.lead); $('#discMeta').textContent = L(o.meta);
-  $('#discLinks').innerHTML = o.links.map(l => `<li><a href="${L(l.href)}" target="_blank" rel="noopener">${L(l.label)}</a></li>`).join('');
+  $('#discLinks').innerHTML = o.links.map(l => { const h = L(l.href) || ''; return `<li><a href="${h}"${/^(mailto|tel):/i.test(h) ? '' : ' target="_blank" rel="noopener"'}>${L(l.label)}</a></li>`; }).join('');
   if (S.mobile) fitDisc();
 }
 // the contact form at the end of a project page: texts from Contact > Form in the current language; a fresh form per project,
@@ -1547,7 +1547,7 @@ function fillAsk(p, inDisc = false) {
   const host = inDisc ? $(S.mobile ? '#discForm .dfs' : '.discIn') : prc;
   if (ask.parentNode !== host) host.insertBefore(ask, inDisc ? null : prc.querySelector('.dup'));
   $('#askTitle').textContent = L(t.title) || ''; $('#askText').textContent = L(t.text) || '';
-  for (const k of ['name', 'email', 'message']) cform.elements[k].placeholder = L(t[k]) || '';
+  for (const k of ['name', 'email', 'message']) { const f = cform.elements[k]; f.placeholder = L(t[k]) || ''; f.setAttribute('aria-label', f.placeholder); }
   cbtn.textContent = L(t.send) || 'Send';
   if (cfFor !== p.slug) { cfFor = p.slug; cform.reset(); cform.classList.remove('sent'); cbtn.disabled = false; cnote.textContent = ''; cform.dataset.t = Date.now(); }
 }
