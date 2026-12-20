@@ -11,8 +11,18 @@
   "links": [
    {
     "label": {
+     "en": "Email",
+     "ge": "ელ.ფოსტა"
+    },
+    "href": {
+     "en": "mailto:chat@bitz.ge",
+     "ge": "mailto:chat@bitz.ge"
+    }
+   },
+   {
+    "label": {
      "en": "View CV",
-     "ge": "ნახე CV"
+     "ge": "CV-ის ნახვა"
     },
     "href": {
      "en": "assets/docs/resume-en-2026.pdf?v=c9fd3787",
@@ -48,23 +58,13 @@
      "en": "https://www.facebook.com/gabeatzzz/",
      "ge": "https://www.facebook.com/gabeatzzz/"
     }
-   },
-   {
-    "label": {
-     "en": "Email",
-     "ge": "ელ.ფოსტა"
-    },
-    "href": {
-     "en": "mailto:chat@bitz.ge",
-     "ge": "mailto:chat@bitz.ge"
-    }
    }
   ]
  },
  "contact": {
   "lead": {
    "en": "Looking to hire a designer in Tbilisi for your brand, product, or next campaign? You're in the right place.",
-   "ge": "ბრენდისთვის, პროდუქტისთვის თუ შემდეგი კამპანიისთვის დიზაინერს ეძებ თბილისში? სწორ ადგილას ხარ - დამიკავშირდი ნებისმიერი ფორმით."
+   "ge": "დიზაინერს ეძებ ბრენდისთვის, პროდუქტისთვის ან ახალი კამპანიისთვის? სწორ ადგილას ხარ."
   },
   "meta": {
    "en": "chat@bitz.ge - +995 595 38 01 02",
@@ -87,8 +87,8 @@
      "ge": "დარეკვა"
     },
     "href": {
-     "en": "tel:+995 595380102",
-     "ge": "tel:+995 595380102"
+     "en": "tel:+995595380102",
+     "ge": "tel:+995595380102"
     }
    },
    {
@@ -125,11 +125,11 @@
   "form": {
    "title": {
     "en": "Have a project in mind?",
-    "ge": "გაქვს პროექტი?"
+    "ge": "პროექტი გაქვს ჩაფიქრებული?"
    },
    "text": {
     "en": "Tell me what you are building and I will get back to you within a business day.",
-    "ge": "მომწერე, რას აკეთებ, და ერთ სამუშაო დღეში გიპასუხებ."
+    "ge": "მომწერე, რაზე მუშაობ, და ერთ სამუშაო დღეში გიპასუხებ."
    },
    "name": {
     "en": "Name",
@@ -141,7 +141,7 @@
    },
    "message": {
     "en": "Tell me about your project",
-    "ge": "მომიყევი შენი პროექტის შესახებ"
+    "ge": "მომიყევი შენს პროექტზე"
    },
    "send": {
     "en": "Send",
@@ -149,19 +149,19 @@
    },
    "fill": {
     "en": "Please fill in your name, email and message.",
-    "ge": "გთხოვ შეავსე სახელი, ელ.ფოსტა და შეტყობინება."
+    "ge": "გთხოვ, შეავსე სახელი, ელ.ფოსტა და შეტყობინება."
    },
    "sending": {
-    "en": "Sending",
-    "ge": "იგზავნება"
+    "en": "Sending...",
+    "ge": "იგზავნება..."
    },
    "sent": {
     "en": "Thanks! I will get back to you within a business day.",
-    "ge": "მადლობა! ერთ სამუშაო დღეში დაგიკავშირდები."
+    "ge": "მადლობა! ერთ სამუშაო დღეში გიპასუხებ."
    },
    "error": {
     "en": "Could not send. Email me directly at chat@bitz.ge.",
-    "ge": "ვერ გაიგზავნა. მომწერე პირდაპირ chat@bitz.ge-ზე."
+    "ge": "შეტყობინება ვერ გაიგზავნა. პირდაპირ მომწერე chat@bitz.ge-ზე."
    }
   }
  }

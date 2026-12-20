@@ -26,25 +26,25 @@
   },
   "about": {
    "en": {
-    "title": "About Luka - Full-Stack Designer in Tbilisi | Bitz",
-    "description": "Luka Gabidzashvili is a full-stack designer in Tbilisi working across branding, graphic design, 3D, motion and UI/UX. Meet him and his approach.",
+    "title": "Profile of Luka - Full-Stack Designer in Tbilisi | Bitz",
+    "description": "Luka Gabidzashvili runs Bitz, a one-person design studio in Tbilisi. 10+ years of branding, 3D, animation, UI/UX and websites, with AI tools.",
     "image": null
    },
    "ge": {
     "title": "ლუკა გაბიძაშვილი - full-stack დიზაინერი თბილისში | Bitz",
-    "description": "ლუკა გაბიძაშვილი full-stack დიზაინერია თბილისში: ბრენდინგი, გრაფიკული დიზაინი, 3D, ანიმაცია და UI/UX. ჩემი გამოცდილება და მიდგომები დიზაინში.",
+    "description": "Bitz ლუკა გაბიძაშვილის ერთკაციანი დიზაინ სტუდიაა თბილისში. ლუკა 10+ წელია აკეთებს ბრენდინგს, 3D-ს, ანიმაციას, UI/UX-ს და ვებგვერდებს, AI ხელსაწყოებით.",
     "image": null
    }
   },
   "contact": {
    "en": {
-    "title": "Contact Luka - Branding & Design Studio in Tbilisi | Bitz",
-    "description": "Start a branding, graphic design, 3D, motion or UI/UX project with Luka in Tbilisi, Georgia. Tell him about your project and he will reply soon.",
+    "title": "Contact Luka - Branding & Design in Tbilisi | Bitz",
+    "description": "Start a branding, graphic design, 3D, motion or UI/UX project in Tbilisi. Tell me what you are building and I will get back to you within a business day.",
     "image": null
    },
    "ge": {
-    "title": "კონტაქტი - ბრენდინგი და დიზაინი თბილისში | Bitz",
-    "description": "დამიკავშირდი, თუ გსურს ბრენდინგი, გრაფიკული დიზაინი, 3D, ანიმაცია ან UI/UX პროექტი თბილისში. მომიყევი შენი პროექტის შესახებ და მალევე გიპასუხებ.",
+    "title": "დამიკავშირდი - ბრენდინგი და დიზაინი | Bitz",
+    "description": "ბრენდინგის, გრაფიკული დიზაინის, 3D-ის, ანიმაციის ან UI/UX პროექტი გაქვს? მომწერე, რაზე მუშაობ, და ერთ სამუშაო დღეში გიპასუხებ.",
     "image": null
    }
   }
