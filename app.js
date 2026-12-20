@@ -476,7 +476,8 @@ function bake(c) {
   // no darkening gradient: the reference's title scrim is off (u_scrim 0), the image keeps its colours and the title relies on its shadow
   // label like the reference: title only, regular weight, bottom-left; a small black arrow disc bottom-right
   // reference card title: 1.2vw on screen with -0.05em tracking; the card is 0.76vh wide, so as a share of the texture: 0.012 * (vw/vh) / 0.76
-  const m = 0.045 * cw, tf = Math.min(0.045, 0.012 * (innerWidth / innerHeight) / 0.76) * cw;
+  // floor of 12 css px on screen (T-0103): on a tall viewport the aspect term made the title 4-6 px
+  const m = 0.045 * cw, tf0 = Math.min(0.045, 0.012 * (innerWidth / innerHeight) / 0.76) * cw, tf = Math.min(0.045 * cw, Math.max(tf0, 12 * cw / (S.W / pxToWorld())));
   x.textBaseline = 'alphabetic'; x.fillStyle = '#fff';
   x.shadowColor = 'rgba(0,0,0,.45)'; x.shadowBlur = 0.01 * cw;
   x.font = `400 ${tf}px Moncero, Inter, system-ui, sans-serif`;
