@@ -4,6 +4,10 @@
     "meta": "Adobe Certified Professional - full-stack designer - Tbilisi",
     "links": [
       {
+        "label": "Email",
+        "href": "mailto:chat@bitz.ge"
+      },
+      {
         "label": "View CV",
         "href": "/assets/docs/resume-en-2026.pdf"
       },
@@ -18,10 +22,6 @@
       {
         "label": "Facebook",
         "href": "https://www.facebook.com/gabeatzzz/"
-      },
-      {
-        "label": "Email",
-        "href": "mailto:chat@bitz.ge"
       }
     ]
   },
@@ -29,6 +29,10 @@
     "lead": "Bitz ჩემი ერთკაციანი დიზაინ სტუდიაა. მე ლუკა გაბიძაშვილი ვარ, Full Stack დიზაინერი 10+ წლიანი გამოცდილებით. ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას, UI/UX და ვებგვერდებს. თავისუფლად ვმუშაობ AI ხელსაწყოებთან და თანამედროვე ტექნოლოგიებთან.",
     "meta": "Adobe Certified Professional - full-stack დიზაინერი",
     "links": [
+      {
+        "label": "ელ.ფოსტა",
+        "href": "mailto:chat@bitz.ge"
+      },
       {
         "label": "CV-ის ნახვა",
         "href": "/assets/docs/resume-ge-2026.pdf"
@@ -44,10 +48,6 @@
       {
         "label": "Facebook",
         "href": "https://www.facebook.com/gabeatzzz/"
-      },
-      {
-        "label": "ელ.ფოსტა",
-        "href": "mailto:chat@bitz.ge"
       }
     ]
   }

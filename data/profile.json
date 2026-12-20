@@ -11,6 +11,16 @@
   "links": [
    {
     "label": {
+     "en": "Email",
+     "ge": "ელ.ფოსტა"
+    },
+    "href": {
+     "en": "mailto:chat@bitz.ge",
+     "ge": "mailto:chat@bitz.ge"
+    }
+   },
+   {
+    "label": {
      "en": "View CV",
      "ge": "CV-ის ნახვა"
     },
@@ -47,16 +57,6 @@
     "href": {
      "en": "https://www.facebook.com/gabeatzzz/",
      "ge": "https://www.facebook.com/gabeatzzz/"
-    }
-   },
-   {
-    "label": {
-     "en": "Email",
-     "ge": "ელ.ფოსტა"
-    },
-    "href": {
-     "en": "mailto:chat@bitz.ge",
-     "ge": "mailto:chat@bitz.ge"
     }
    }
   ]
