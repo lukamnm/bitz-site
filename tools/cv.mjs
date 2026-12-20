@@ -120,6 +120,13 @@ h2{margin:0 0 14pt;font-size:12pt;font-weight:700;line-height:14pt;letter-spacin
 .ka .job p{line-height:10pt}
 .ka .skills h3{margin-bottom:12pt}
 .ka .skills .row{height:14pt}
+/* Georgian skill names are longer: a wider label and a shorter bar, Georgian only */
+.ka .skills .row{font-size:7.4pt}
+.ka .skills .col:first-child{width:124pt}
+.ka .skills .col:first-child .row span{width:76pt}
+.ka .skills .col:first-child .bar{max-width:38pt}
+.ka .skills .col:last-child .row span{width:91pt}
+.ka .skills .col:last-child .bar{max-width:40pt;min-width:20pt}
 `;
 }
 
