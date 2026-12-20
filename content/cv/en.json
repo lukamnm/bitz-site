@@ -31,7 +31,6 @@
   "experience": {
     "heading": "Corporate work experience",
     "items": [
-      { "company": "Bitz", "years": "2026 - Present", "role": "Designer", "text": "Brand, web, 3D and motion design for clients." },
       { "company": "Imedi L", "years": "2026 - Present", "role": "Lead Designer", "text": "Leading visual and product design as well as digital and brand design across the holding, and setting unified design standards." },
       { "company": "Adgeeks", "years": "2026", "role": "Head of Design Department", "text": "Managing the agency's design team and directing creative execution for advertising campaigns from brief to final delivery." },
       { "company": "Moncero", "years": "2024 - 2026", "role": "Chief Design Officer", "text": "Built and managed product and visual design teams while ensuring consistency across all outputs." },
