@@ -29,7 +29,7 @@ const kaOf = { project: p => p.url.ge, post: s => s.url.ge };
 const people = (() => {
   const links = (overlays.profile?.links || []).concat(overlays.contact?.links || []).map(l => l.href?.en).filter(h => /^https?:/.test(h || ''));
   return { '@type': 'Person', '@id': `${ORIGIN}/#luka`, name: 'Luka Gabidzashvili', alternateName: 'Bitz', jobTitle: 'Full-stack designer', url: abs(''),
-    address: { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' }, sameAs: [...new Set(links)] };
+    address: { '@type': 'PostalAddress', addressCountry: 'GE' }, sameAs: [...new Set(links)] };
 })();
 const cover = p => (p.home?.img || p.cover || 'assets/img/logo.svg');
 // gallery items are image paths (strings) or video objects { video, poster, sound }; for image lists a video stands in by its poster, never as the object itself
