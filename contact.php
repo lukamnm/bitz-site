@@ -20,9 +20,10 @@ $email = $line('email', 200);
 $message = trim($cut((string) ($d['message'] ?? ''), 5000));
 $lang = ($d['lang'] ?? 'en') === 'ge' ? 'ge' : 'en';
 // bots: the hidden field must stay empty, and nobody writes a message in under three seconds (both answered with a quiet ok)
-if (($d['website'] ?? '') !== '') $out(true);
+// every quiet drop is written to the PHP error log, so a real person caught by a filter (browser autofill fills "website") can be seen
+if (($d['website'] ?? '') !== '' || ($d['hp_note'] ?? '') !== '') { error_log('bitz contact: dropped by honeypot, from ' . $line('email', 200)); $out(true); }
 $t = (int) ($d['t'] ?? 0);
-if ($t > 0 && (int) round(microtime(true) * 1000) - $t < 3000) $out(true);
+if ($t > 0 && (int) round(microtime(true) * 1000) - $t < 3000) { error_log('bitz contact: dropped as too fast, from ' . $line('email', 200)); $out(true); }
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $out(false, 'fields', 400);
 // five messages per hour per address
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
