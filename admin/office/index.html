@@ -227,17 +227,20 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .fold.open .chev { transform:rotate(45deg); }
   .fold .foldbody { display:none; margin-top:14px; } .fold.open .foldbody { display:block; }
   .fold h2 { margin:0; }
+  * { scrollbar-width:thin; scrollbar-color:#3a3a3a transparent; }
+  *::-webkit-scrollbar { width:6px; height:6px; } *::-webkit-scrollbar-track { background:transparent; }
+  *::-webkit-scrollbar-thumb { background:#3a3a3a; border-radius:999px; } *::-webkit-scrollbar-thumb:hover { background:#6a6a6a; }
+  *::-webkit-scrollbar-corner { background:transparent; }
   .deck { display:grid; gap:18px; grid-template-columns:minmax(0,1fr); }
   .deckL, .deckR { display:contents; }
   .deck section { min-width:0; }
   #deskSec { order:1; } #inboxSec { order:2; } .deckR .rail:first-child { order:3; } #noticeSec { order:4; } #workSec { order:5; }
   .rail { padding:14px 16px; } .rail h2 { margin-bottom:10px; }
   #msg { min-height:56px; }
-  #jobs, #notices, #inbox { max-height:70vh; overflow:auto; padding-right:2px; scrollbar-width:thin; }
+  #jobs, #notices, #inbox { max-height:70vh; overflow:auto; padding-right:6px; }
   @media (min-width:1100px) {
     .deck { grid-template-columns:minmax(0,1fr) 440px; align-items:start; }
-    .deckL { display:grid; gap:18px; min-width:0; } .deckR { display:grid; gap:14px; position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; scrollbar-width:thin; padding-right:2px; }
-    #desk { max-height:calc(100vh - 220px); overflow:auto; padding-right:4px; scrollbar-width:thin; }
+    .deckL { display:grid; gap:18px; min-width:0; } .deckR { display:grid; gap:14px; position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; padding-right:6px; }
     #jobs { max-height:240px; } #notices { max-height:300px; } #inbox { max-height:420px; }
     .deckR .rail:first-child { order:0; } #inboxSec { order:1; } #noticeSec { order:2; }
   }
