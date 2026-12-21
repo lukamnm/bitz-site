@@ -5,7 +5,7 @@
   "name": ["ლუკა", "გაბიძაშვილი"],
   "title": "Full-Stack დიზაინერი",
   "contact": {
-    "phone": { "label": "მობ.ნომერი", "value": "995 595 38 01 02" },
+    "phone": { "label": "მობ.ნომერი", "value": "+995 595 38 01 02" },
     "email": { "label": "ელ-ფოსტა", "value": "chat@bitz.ge" },
     "location": { "label": "ლოკაცია", "value": "თბილისი" }
   },
