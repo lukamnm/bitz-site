@@ -150,7 +150,7 @@ for (const L of ['en', 'ka']) {
     const meta = [p.client && `<li>${w.client}: ${esc(p.client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.map(c => catL(c, L)).join(', '))}</li>`].filter(Boolean).join('');
     pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: projectImages(p),
       ld: [people, { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
-        image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, keywords: (p.cats || []).join(', ') || undefined,
+        image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, keywords: (p.cats || []).map(c => catL(c, L)).join(', ') || undefined,
         creator: { '@id': people['@id'] }, ...(p.client ? { sourceOrganization: { '@type': 'Organization', name: p.client } } : {}), ...(p.link ? { sameAs: p.link } : {}) },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.home, item: abs(pre(L)) }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
       doc: `<article><h1>${esc(t.title)}</h1><p>${esc(t.blurb)}</p>${meta ? `<ul>${meta}</ul>` : ''}${paras(t.sections)}${creditsOf(p, L)}${p.link ? `<p>${a(p.link, w.live)}</p>` : ''}</article>`
@@ -162,7 +162,7 @@ for (const L of ['en', 'ka']) {
     const t = Sx(s, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.excerpt;
     pages.push({ path: u, lang: L, alt: { en: s.url.en, ka: s.url.ge }, type: 'article', title, description: desc, image: (t.seo.image && !/^https?:/.test(t.seo.image) ? t.seo.image : null) || s.cover || cover(projects[0]), published: s.date, images: [s.cover].filter(Boolean),
       ld: [people, { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
-        image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).join(', ') || undefined },
+        image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).map(c => catL(c, L)).join(', ') || undefined },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.blog, item: abs(pre(L) + 'stories/') }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
       doc: `<article><h1>${esc(t.title)}</h1><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(t.excerpt)}</p>${paras(t.sections)}</article><p>${a(pre(L) + 'stories/', w.blog)}</p>` });
   }
