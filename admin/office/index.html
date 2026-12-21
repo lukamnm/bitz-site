@@ -580,7 +580,7 @@ function renderInbox() {
     return `<div class="mailc${active ? " live" : ""}${isOpen ? " open" : ""}" data-id="${m.id}">
       <div class="mhead"><span class="mfrom">${who(m)}</span><span class="mtime">${esc(tbilisi(m.at))}</span></div>
       <div class="msubj">${esc(m.subject || "(no subject)")}</div>
-      <div class="mtags"><span class="tag">${m.mailbox}@</span>${m.replied ? `<span class="tag good">replied</span>` : `<span class="tag ${st[1]}">${esc(st[0])}</span>`}${m.attachments ? `<span>${m.attachments} attachment${m.attachments > 1 ? "s" : ""}</span>` : ""}<span style="margin-left:auto">${m.id}</span></div>
+      <div class="mtags">${m.site ? `<span class="tag warn">website form</span>` : ``}<span class="tag">${m.mailbox}@</span>${m.replied ? `<span class="tag good">replied</span>` : `<span class="tag ${st[1]}">${esc(st[0])}</span>`}${m.attachments ? `<span>${m.attachments} attachment${m.attachments > 1 ? "s" : ""}</span>` : ""}<span style="margin-left:auto">${m.id}</span></div>
       <div class="ntext long">${esc(m.text || "")}</div><button class="nmore" type="button" data-act="more">${isOpen ? "Show less" : "Read the mail"}</button>
       ${isOpen ? `<div class="maddr">${esc(m.from)}${m.note ? " · " + esc(m.note) : ""}</div>` : ""}
       ${m.card ? `<div class="mnote"><button class="ghost small" type="button" data-act="gocard" data-card="${m.card}">Dato's reply is on your desk (${m.card})</button></div>` : ""}

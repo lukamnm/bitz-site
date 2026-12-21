@@ -23,7 +23,7 @@ $lang = ($d['lang'] ?? 'en') === 'ge' ? 'ge' : 'en';
 // every quiet drop is written to the PHP error log, so a real person caught by a filter (browser autofill fills "website") can be seen
 if (($d['website'] ?? '') !== '' || ($d['hp_note'] ?? '') !== '') { error_log('bitz contact: dropped by honeypot, from ' . $line('email', 200)); $out(true); }
 $t = (int) ($d['t'] ?? 0);
-if ($t > 0 && (int) round(microtime(true) * 1000) - $t < 3000) { error_log('bitz contact: dropped as too fast, from ' . $line('email', 200)); $out(true); }
+if ($t > 0 && (int) round(microtime(true) * 1000) - $t < 1500) { error_log('bitz contact: dropped as too fast, from ' . $line('email', 200)); $out(true); }
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $out(false, 'fields', 400);
 // five messages per hour per address
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
@@ -42,7 +42,7 @@ for ($dir = __DIR__, $i = 0; $i < 4; $i++, $dir = dirname($dir)) {              
   ob_start();
   try { require_once "$dir/wp-load.php"; } catch (Throwable $e) { error_log('bitz contact: wp-load failed: ' . $e->getMessage()); }
   ob_end_clean();
-  if (function_exists('wp_mail')) $sent = (bool) wp_mail(TO, $subject, $body, ["Reply-To: $name <$email>"]);
+  if (function_exists('wp_mail')) $sent = (bool) wp_mail(TO, $subject, $body, ["From: $name via bitz.ge <accounts@" . FROM_DOMAIN . ">", "Reply-To: $name <$email>"]);
   break;
 }
 if (!$sent) $sent = @mail(TO, $subject, $body, ['From' => 'bitz.ge <noreply@' . FROM_DOMAIN . '>', 'Reply-To' => "$name <$email>"]);
