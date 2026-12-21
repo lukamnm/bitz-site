@@ -5,7 +5,7 @@
   "name": ["Luka", "Gabidzashvili"],
   "title": "Full-Stack Designer",
   "contact": {
-    "phone": { "label": "Phone", "value": "995 595 38 01 02" },
+    "phone": { "label": "Phone", "value": "+995 595 38 01 02" },
     "email": { "label": "E-mail", "value": "chat@bitz.ge" },
     "location": { "label": "Location", "value": "Tbilisi" }
   },
