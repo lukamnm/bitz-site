@@ -227,13 +227,35 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .fold.open .chev { transform:rotate(45deg); }
   .fold .foldbody { display:none; margin-top:14px; } .fold.open .foldbody { display:block; }
   .fold h2 { margin:0; }
+  .deck { display:grid; gap:18px; grid-template-columns:minmax(0,1fr); }
+  .deckL, .deckR { display:contents; }
+  .deck section { min-width:0; }
+  #deskSec { order:1; } #inboxSec { order:2; } .deckR .rail:first-child { order:3; } #noticeSec { order:4; } #workSec { order:5; }
+  .rail { padding:14px 16px; } .rail h2 { margin-bottom:10px; }
+  #msg { min-height:56px; }
+  #jobs, #notices, #inbox { max-height:70vh; overflow:auto; padding-right:2px; scrollbar-width:thin; }
+  @media (min-width:1100px) {
+    .deck { grid-template-columns:minmax(0,1fr) 440px; align-items:start; }
+    .deckL { display:grid; gap:18px; min-width:0; } .deckR { display:grid; gap:14px; position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; scrollbar-width:thin; padding-right:2px; }
+    #desk { max-height:calc(100vh - 220px); overflow:auto; padding-right:4px; scrollbar-width:thin; }
+    #jobs { max-height:240px; } #notices { max-height:300px; } #inbox { max-height:420px; }
+  }
+  .mailc { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:8px; min-width:0; overflow:hidden; }
+  .mailc .ntext, .notice .ntext { overflow-wrap:anywhere; }
+  .mailc.live { border-left:3px solid var(--warn); }
+  .mailc .mfrom { font-weight:700; font-size:14px; } .mailc .msubj { font-size:14px; margin:2px 0 6px; }
+  .mailc .ntext { max-height:4.4em; } .mailc.open .ntext { max-height:none; } .mailc .ntext.long:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2em; background:linear-gradient(transparent, var(--panel2)); } .mailc.open .ntext.long:after { display:none; }
+  .mailc .mact { display:flex; gap:6px; align-items:center; margin-top:8px; flex-wrap:wrap; } .mailc .mact textarea { flex:1; width:0; min-width:0; min-height:38px; font-size:14px; padding:8px 10px; } .mailc .mnote { margin-top:8px; }
+  .tag.good { color:var(--ok); border-color:rgba(61,220,132,.4); } .tag.warn { color:var(--warn); border-color:rgba(243,178,58,.4); } .tag.blue { color:var(--blue); border-color:rgba(90,169,255,.4); }
+  .card.flash { border-color:var(--blue); box-shadow:0 0 0 2px rgba(90,169,255,.35); }
+  .mrest { margin-top:6px; } .mrest summary { cursor:pointer; font-size:12px; margin-bottom:8px; }
   .notice { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:8px; min-width:0; }
   .notice.unseen { border-left:3px solid var(--blue); }
   .notice .nmeta { display:flex; gap:10px; align-items:center; font-size:12px; color:var(--mute); margin-bottom:6px; flex-wrap:wrap; }
   .notice .nmeta .tag { margin-left:0; } .notice .nmeta .seenbtn { margin-left:auto; }
   .notice .ntext { font-size:14px; line-height:1.45; white-space:pre-wrap; word-break:break-word; max-height:7.2em; overflow:hidden; position:relative; }
   .notice.open .ntext { max-height:none; } .notice .ntext.long:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2.4em; background:linear-gradient(transparent, var(--panel2)); } .notice.open .ntext.long:after { display:none; }
-  .notice .nmore { background:none; border:0; color:var(--blue); padding:4px 0 0; font:inherit; font-size:12px; cursor:pointer; }
+  .notice .nmore, .mailc .nmore { background:none; border:0; color:var(--blue); padding:4px 0 0; font:inherit; font-size:12px; cursor:pointer; }
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:12px 0; }
   .kpis.small { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin:0 0 4px; }
   .kpi { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-width:0; }
@@ -370,32 +392,40 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
     <div class="seatlist" id="seatlist"></div>
   </section>
 
+  <div class="deck">
+    <div class="deckL">
+    <section id="deskSec">
+      <h2>Your desk <span id="deskCount" class="muted"></span></h2>
+      <div class="cards" id="desk"></div>
+      <details style="margin-top:10px"><summary class="muted">answered</summary><div class="cards" id="deskDone" style="margin-top:8px"></div></details>
+    </section>
   <section id="workSec">
     <h2>Calendar, the whole team <span id="workCount" class="muted"></span><button class="ghost small" id="calOpen" type="button" style="margin-left:auto">Full calendar</button></h2>
     <div class="strip" id="strip"></div>
     <div class="agenda" id="agenda"></div>
     <div class="cards work" id="work"></div>
   </section>
-
-  <div class="two">
-    <section>
-      <h2>Your desk <span id="deskCount" class="muted"></span></h2>
-      <div class="cards" id="desk"></div>
-      <details style="margin-top:10px"><summary class="muted">answered</summary><div class="cards" id="deskDone" style="margin-top:8px"></div></details>
-    </section>
-    <section>
+    </div>
+    <aside class="deckR">
+    <section class="rail">
       <h2>Talk to Gocha</h2>
-      <textarea id="msg" rows="3" placeholder="Give a task, ask a question, decide something. Gocha answers here and in Telegram."></textarea>
+      <textarea id="msg" rows="2" placeholder="Give a task, ask a question, decide something. Gocha answers here and in Telegram."></textarea>
       <div class="shots" id="msgShots" style="margin-top:8px"></div><input type="file" id="msgAttach" accept="image/*" multiple hidden>
       <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap"><span class="hint muted" style="font-size:12px">Ctrl+Enter sends, paste a screenshot to attach it</span><div style="display:flex;gap:8px"><button class="ghost small" id="msgAttachBtn" type="button">Screenshot</button><button id="send">Send to Gocha</button></div></div>
       <div class="cards jobs" id="jobs" style="margin-top:12px"></div>
     </section>
+    <section class="rail" id="inboxSec">
+      <h2>Inbox <span id="inboxCount" class="muted"></span></h2>
+      <div class="muted" style="font-size:12px;margin-bottom:10px">chat@ and accounts@. Reply, Book a call or your own words go to Dato; his draft comes back to your desk with a Send button.</div>
+      <div id="inbox"></div>
+    </section>
+    <section class="rail" id="noticeSec">
+      <h2>Messages from the team <span class="muted" id="noticeCount"></span><button class="ghost small" type="button" id="noticesSeen" style="margin-left:auto">Mark all seen</button></h2>
+      <div id="notices"></div>
+    </section>
+    </aside>
   </div>
 
-  <section class="fold" data-fold="notices">
-    <h2><button class="foldbtn" type="button">Messages from the team <span class="muted" id="noticeCount"></span><span class="chev"></span></button></h2>
-    <div class="foldbody"><div class="muted" style="margin-bottom:10px">Everything the team sends you on Telegram lands here too: Gocha's replies, mail that arrived, sends, companies that opened the site.</div><div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="ghost small" type="button" id="noticesSeen">Mark all seen</button></div><div id="notices"></div></div>
-  </section>
   <section class="fold" data-fold="tasks">
     <h2><button class="foldbtn" type="button">Tasks <span class="muted" id="taskCount"></span><span class="chev"></span></button></h2>
     <div class="foldbody"><div class="cols" id="tasks"></div></div>
@@ -533,10 +563,43 @@ function cardHtml(r) {
     ${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>${r.seat === "analytics" ? `<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="ghost small openfold" type="button" data-fold="analytics">Open the charts</button></div>` : ""}${filesHtml(r)}${linkedText(r)}
     ${(r.branches && r.branches.length) ? `<div class="answer"><div class="row" style="justify-content:flex-start"><button data-act="review">Review the text side by side</button><span class="hint">${r.branches.length} drafts. You read Zurab\x27s version, correct what you want, and one tap publishes.</span></div></div>` : ""}${r.mail && r.mail.manual ? `<div class="mail"><div class="hdr"><label>To</label><input class="to" value="${esc(r.mail.to)}" readonly>${r.mail.search ? `<label>Find</label><a class="tool" href="${esc(r.mail.search)}" target="_blank" rel="noopener">Open ${platformName(r.mail)} ${/linkedin/.test(r.mail.search) && /search/.test(r.mail.search) ? "search for" : "profile of"} ${esc(r.mail.to.split(" (")[0])}</a>` : ""}</div>${briefHtml(r.mail)}<textarea class="body">${esc(r.mail.body)}</textarea><div class="row"><span class="from">${platformName(r.mail)} message. Copy it, paste it to them on ${platformName(r.mail)}, then tap. If you cannot find the person, answer "not found" below.</span><button class="ghost small" data-act="mailcopy">Copy text</button><button data-act="mailsend">I sent it</button></div></div>` : r.mail ? `<div class="mail"><div class="hdr"><label>To</label><input class="to" value="${esc(r.mail.to)}" placeholder="name@company.com"><label>Subject</label><input class="subject" value="${esc(r.mail.subject)}"></div>${briefHtml(r.mail)}<textarea class="body">${esc(r.mail.body)}</textarea><div class="row"><span class="from">from ${esc(r.mail.mailbox === "accounts" ? "accounts@bitz.ge" : "chat@bitz.ge")}${r.mail.inReplyTo ? ", reply in the thread of " + esc(r.mail.inReplyTo) : ""}. Edit anything, then approve. Your edits teach Dato.</span><button class="ghost" data-act="mailslot" title="Tue to Thu 10:30 Tbilisi, the window that gets read">Send at the good slot</button><button data-act="mailsend">Send now</button></div></div>` : ""}<div class="answer"><textarea rows="2" placeholder="${r.mail ? "or a note for Dato instead of sending" : "your answer, a decision, or a file name"}"></textarea><div class="shots"></div><input type="file" class="attach" accept="image/*" multiple hidden><div class="row">${quick}<span class="hint">Ctrl+Enter, paste a screenshot</span><button class="ghost small" data-act="attach" title="attach screenshots so the seat sees what you mean">Screenshot</button><button class="ghost small" data-act="later">later</button><button data-act="answer">Answer</button></div></div>`;
 }
+const MSTAT = { new: ["new", "warn"], inquiry: ["inquiry", "warn"], reply: ["reply in a thread", "warn"], personal: ["for you", "warn"], supplier: ["supplier", ""], newsletter: ["newsletter", ""], spam: ["spam", ""], internal: ["internal", ""], working: ["Dato is on it", "blue"], archived: ["left", ""] };
+const mailNeedsYou = (m) => !m.replied && !["archived", "spam", "newsletter", "supplier", "internal", "working"].includes(m.status) && !m.card;
+function renderInbox() {
+  const host = $("inbox"); if (!host) return; const all = snap.mail || []; const todo = all.filter(mailNeedsYou);
+  $("inboxCount").textContent = todo.length ? todo.length + " to handle" : (all.length ? "nothing waiting" : "");
+  document.title = (todo.length ? "(" + todo.length + ") " : "") + "bitz studio - office";
+  const sig = all.map(m => m.id + m.status + (m.replied ? "r" : "") + (m.card || "") + (m.draft ? "d" : "")).join(","); if (host.dataset.sig === sig) return; host.dataset.sig = sig;
+  const openIds = new Set([...host.querySelectorAll(".mailc.open")].map(x => x.dataset.id)), drafts = {}; for (const t of host.querySelectorAll(".mailc textarea")) if (t.value) drafts[t.closest(".mailc").dataset.id] = t.value;
+  const who = (m) => esc((m.from || "").split("<")[0].replace(/"/g, "").trim() || m.fromAddress);
+  const one = (m) => { const st = MSTAT[m.replied ? "replied" : m.status] || [m.status, ""]; const active = mailNeedsYou(m) || m.status === "working";
+    return `<div class="mailc${active ? " live" : ""}${openIds.has(m.id) ? " open" : ""}" data-id="${m.id}">
+      <div class="nmeta"><span class="tag">${m.mailbox}@</span><span>${esc(tbilisi(m.at))}</span>${m.replied ? `<span class="tag good">replied</span>` : `<span class="tag ${st[1]}">${esc(st[0])}</span>`}${m.attachments ? `<span>${m.attachments} attachment${m.attachments > 1 ? "s" : ""}</span>` : ""}<span class="muted" style="margin-left:auto">${m.id}</span></div>
+      <div class="mfrom">${who(m)} <span class="muted">${esc(m.fromAddress)}</span></div>
+      <div class="msubj">${esc(m.subject || "(no subject)")}</div>
+      <div class="ntext long">${esc(m.text || "")}</div><button class="nmore" type="button" data-act="more">${openIds.has(m.id) ? "Show less" : "Show all"}</button>
+      ${m.note ? `<div class="muted" style="font-size:12px;margin-top:6px">${esc(m.note)}</div>` : ""}
+      ${m.card ? `<div class="mnote"><button class="ghost small" type="button" data-act="gocard" data-card="${m.card}">Dato's reply is on your desk (${m.card})</button></div>` : ""}
+      ${(!m.replied && m.status !== "archived") ? `<div class="mact"><button class="small" type="button" data-act="reply">Reply</button><button class="ghost small" type="button" data-act="call">Book a call</button><button class="ghost small" type="button" data-act="ignore">Leave it</button></div>
+      <div class="mact"><textarea class="minstr" rows="1" placeholder="Or tell the team in your words what to do with this mail">${esc(drafts[m.id] || "")}</textarea><button class="ghost small" type="button" data-act="custom">Send</button></div>` : ""}
+    </div>`; };
+  const live = all.filter(m => mailNeedsYou(m) || m.status === "working" || m.card), rest = all.filter(m => !live.includes(m));
+  host.innerHTML = (live.length ? live.map(one).join("") : `<div class="muted">No mail waiting for you.</div>`) + (rest.length ? `<details class="mrest"><summary class="muted">handled, ${rest.length}</summary>${rest.map(one).join("")}</details>` : "");
+}
+$("inbox").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act]"); if (!b) return; const c = b.closest(".mailc"); const id = c.dataset.id; const act = b.dataset.act;
+  if (act === "more") { c.classList.toggle("open"); b.textContent = c.classList.contains("open") ? "Show less" : "Show all"; return; }
+  if (act === "gocard") { const card = document.querySelector(`#desk .card[data-id="${b.dataset.card}"]`); if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600); } else toast("That card is not on the desk any more"); return; }
+  const text = act === "custom" ? c.querySelector(".minstr").value.trim() : ""; if (act === "custom" && !text) { toast("Write what the team should do first"); return; }
+  if (act === "ignore" && !confirm("Leave this mail without an answer?")) return;
+  for (const x of c.querySelectorAll("button")) x.disabled = true;
+  try { await api("/mail/" + id + "/act", { method: "POST", body: JSON.stringify({ action: act, text }) }); toast(act === "ignore" ? "Left it." : "Dato has your instruction; the reply comes to your desk."); host_refresh(); }
+  catch (err) { toast("Could not do that: " + err.message); for (const x of c.querySelectorAll("button")) x.disabled = false; }
+});
+function host_refresh() { $("inbox").dataset.sig = ""; refresh(); }
 function renderNotices() {
   const host = $("notices"); if (!host) return; const list = (snap.notices || []).slice().reverse(); const unseen = list.filter(n => !n.seen).length;
   $("noticeCount").textContent = unseen ? unseen + " new" : (list.length ? "all seen" : "");
-  const fold = host.closest(".fold"); if (unseen && !fold.dataset.autoOpened) { fold.classList.add("open"); fold.dataset.autoOpened = "1"; }
   const SRC = { office: "office", telegram: "Telegram chat" };
   const sig = list.map(n => n.id + (n.seen ? "s" : "u")).join(","); if (host.dataset.sig === sig) return; host.dataset.sig = sig;
   const openIds = new Set([...host.querySelectorAll(".notice.open")].map(x => x.dataset.id));
@@ -917,7 +980,7 @@ document.addEventListener("click", (e) => {
   const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy Georgian", 1200); };
   (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(txt) : Promise.reject()).then(done, () => { const r = document.createRange(); r.selectNodeContents(src); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(r); try { document.execCommand("copy"); done(); } catch {} });
 }, true);
-function render() { renderFloor(); renderAnalytics(); if ($("calmodal") && !$("calmodal").hidden) renderCal(); renderDesk(); renderNotices(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
+function render() { renderFloor(); renderAnalytics(); if ($("calmodal") && !$("calmodal").hidden) renderCal(); renderDesk(); renderNotices(); renderInbox(); renderJobs(); renderTasks(); renderTicker(); renderSide(); kaTools(document); if (selected) openPanel(selected); }
 function setOpen(ok, msg) { $("dotOpen").className = "dot " + (ok ? "ok" : "bad"); $("openText").textContent = msg; }
 async function refresh() {
   if (!token || document.hidden) return;
