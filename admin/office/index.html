@@ -239,13 +239,14 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
     .deckL { display:grid; gap:18px; min-width:0; } .deckR { display:grid; gap:14px; position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; scrollbar-width:thin; padding-right:2px; }
     #desk { max-height:calc(100vh - 220px); overflow:auto; padding-right:4px; scrollbar-width:thin; }
     #jobs { max-height:240px; } #notices { max-height:300px; } #inbox { max-height:420px; }
+    .deckR .rail:first-child { order:0; } #inboxSec { order:1; } #noticeSec { order:2; }
   }
   .mailc { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:8px; min-width:0; overflow:hidden; }
-  .mailc .ntext, .notice .ntext { overflow-wrap:anywhere; }
   .mailc.live { border-left:3px solid var(--warn); }
-  .mailc .mfrom { font-weight:700; font-size:14px; } .mailc .msubj { font-size:14px; margin:2px 0 6px; }
-  .mailc .ntext { max-height:4.4em; } .mailc.open .ntext { max-height:none; } .mailc .ntext.long:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2em; background:linear-gradient(transparent, var(--panel2)); } .mailc.open .ntext.long:after { display:none; }
-  .mailc .mact { display:flex; gap:6px; align-items:center; margin-top:8px; flex-wrap:wrap; } .mailc .mact textarea { flex:1; width:0; min-width:0; min-height:38px; font-size:14px; padding:8px 10px; } .mailc .mnote { margin-top:8px; }
+  .mailc .mhead { display:flex; justify-content:space-between; gap:10px; align-items:baseline; } .mailc .mfrom { font-weight:700; font-size:14px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .mailc .mtime { font-size:12px; color:var(--mute); flex:none; }
+  .mailc .msubj { font-size:14px; margin:2px 0 6px; } .mailc .mtags { display:flex; gap:6px; align-items:center; font-size:12px; color:var(--mute); margin-bottom:8px; flex-wrap:wrap; } .mailc .maddr { font-size:12px; color:var(--mute); margin-top:6px; overflow-wrap:anywhere; }
+  .mailc .ntext { max-height:3em; color:#cfcfcf; } .mailc:not(.open) .ntext { white-space:normal; }
+  .mailc .mact { display:flex; gap:6px; align-items:center; margin-top:8px; flex-wrap:wrap; } .mailc .mact textarea { flex:1; width:0; min-width:0; min-height:40px; font-size:14px; padding:8px 10px; } .mailc .mact[hidden] { display:none; } .mailc .mnote { margin-top:8px; }
   .tag.good { color:var(--ok); border-color:rgba(61,220,132,.4); } .tag.warn { color:var(--warn); border-color:rgba(243,178,58,.4); } .tag.blue { color:var(--blue); border-color:rgba(90,169,255,.4); }
   .card.flash { border-color:var(--blue); box-shadow:0 0 0 2px rgba(90,169,255,.35); }
   .mrest { margin-top:6px; } .mrest summary { cursor:pointer; font-size:12px; margin-bottom:8px; }
@@ -253,9 +254,9 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .notice.unseen { border-left:3px solid var(--blue); }
   .notice .nmeta { display:flex; gap:10px; align-items:center; font-size:12px; color:var(--mute); margin-bottom:6px; flex-wrap:wrap; }
   .notice .nmeta .tag { margin-left:0; } .notice .nmeta .seenbtn { margin-left:auto; }
-  .notice .ntext { font-size:14px; line-height:1.45; white-space:pre-wrap; word-break:break-word; max-height:7.2em; overflow:hidden; position:relative; }
-  .notice.open .ntext { max-height:none; } .notice .ntext.long:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2.4em; background:linear-gradient(transparent, var(--panel2)); } .notice.open .ntext.long:after { display:none; }
-  .notice .nmore, .mailc .nmore { background:none; border:0; color:var(--blue); padding:4px 0 0; font:inherit; font-size:12px; cursor:pointer; }
+  .ntext { font-size:14px; line-height:1.45; white-space:pre-wrap; word-break:break-word; overflow-wrap:anywhere; max-height:7.2em; overflow:hidden; position:relative; }
+  .open > .ntext { max-height:none; } .ntext.long:after { content:""; position:absolute; left:0; right:0; bottom:0; height:2.4em; background:linear-gradient(transparent, var(--panel2)); } .open > .ntext.long:after { display:none; }
+  .nmore { background:none; border:0; color:var(--blue); padding:4px 0 0; font:inherit; font-size:12px; cursor:pointer; }
   .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:12px 0; }
   .kpis.small { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin:0 0 4px; }
   .kpi { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-width:0; }
@@ -572,23 +573,24 @@ function renderInbox() {
   const sig = all.map(m => m.id + m.status + (m.replied ? "r" : "") + (m.card || "") + (m.draft ? "d" : "")).join(","); if (host.dataset.sig === sig) return; host.dataset.sig = sig;
   const openIds = new Set([...host.querySelectorAll(".mailc.open")].map(x => x.dataset.id)), drafts = {}; for (const t of host.querySelectorAll(".mailc textarea")) if (t.value) drafts[t.closest(".mailc").dataset.id] = t.value;
   const who = (m) => esc((m.from || "").split("<")[0].replace(/"/g, "").trim() || m.fromAddress);
-  const one = (m) => { const st = MSTAT[m.replied ? "replied" : m.status] || [m.status, ""]; const active = mailNeedsYou(m) || m.status === "working";
-    return `<div class="mailc${active ? " live" : ""}${openIds.has(m.id) ? " open" : ""}" data-id="${m.id}">
-      <div class="nmeta"><span class="tag">${m.mailbox}@</span><span>${esc(tbilisi(m.at))}</span>${m.replied ? `<span class="tag good">replied</span>` : `<span class="tag ${st[1]}">${esc(st[0])}</span>`}${m.attachments ? `<span>${m.attachments} attachment${m.attachments > 1 ? "s" : ""}</span>` : ""}<span class="muted" style="margin-left:auto">${m.id}</span></div>
-      <div class="mfrom">${who(m)} <span class="muted">${esc(m.fromAddress)}</span></div>
+  const one = (m) => { const st = MSTAT[m.status] || [m.status, ""]; const active = mailNeedsYou(m) || m.status === "working"; const isOpen = openIds.has(m.id);
+    return `<div class="mailc${active ? " live" : ""}${isOpen ? " open" : ""}" data-id="${m.id}">
+      <div class="mhead"><span class="mfrom">${who(m)}</span><span class="mtime">${esc(tbilisi(m.at))}</span></div>
       <div class="msubj">${esc(m.subject || "(no subject)")}</div>
-      <div class="ntext long">${esc(m.text || "")}</div><button class="nmore" type="button" data-act="more">${openIds.has(m.id) ? "Show less" : "Show all"}</button>
-      ${m.note ? `<div class="muted" style="font-size:12px;margin-top:6px">${esc(m.note)}</div>` : ""}
+      <div class="mtags"><span class="tag">${m.mailbox}@</span>${m.replied ? `<span class="tag good">replied</span>` : `<span class="tag ${st[1]}">${esc(st[0])}</span>`}${m.attachments ? `<span>${m.attachments} attachment${m.attachments > 1 ? "s" : ""}</span>` : ""}<span style="margin-left:auto">${m.id}</span></div>
+      <div class="ntext long">${esc(m.text || "")}</div><button class="nmore" type="button" data-act="more">${isOpen ? "Show less" : "Read the mail"}</button>
+      ${isOpen ? `<div class="maddr">${esc(m.from)}${m.note ? " · " + esc(m.note) : ""}</div>` : ""}
       ${m.card ? `<div class="mnote"><button class="ghost small" type="button" data-act="gocard" data-card="${m.card}">Dato's reply is on your desk (${m.card})</button></div>` : ""}
-      ${(!m.replied && m.status !== "archived") ? `<div class="mact"><button class="small" type="button" data-act="reply">Reply</button><button class="ghost small" type="button" data-act="call">Book a call</button><button class="ghost small" type="button" data-act="ignore">Leave it</button></div>
-      <div class="mact"><textarea class="minstr" rows="1" placeholder="Or tell the team in your words what to do with this mail">${esc(drafts[m.id] || "")}</textarea><button class="ghost small" type="button" data-act="custom">Send</button></div>` : ""}
+      ${(!m.replied && m.status !== "archived") ? `<div class="mact"><button class="small" type="button" data-act="reply">Reply</button><button class="ghost small" type="button" data-act="call">Book a call</button><button class="ghost small" type="button" data-act="ignore">Leave it</button><button class="ghost small" type="button" data-act="instruct">Your words</button></div>
+      <div class="mact" ${drafts[m.id] ? "" : "hidden"}><textarea class="minstr" rows="1" placeholder="Tell Dato what to do with this mail">${esc(drafts[m.id] || "")}</textarea><button class="small" type="button" data-act="custom">Send</button></div>` : ""}
     </div>`; };
   const live = all.filter(m => mailNeedsYou(m) || m.status === "working" || m.card), rest = all.filter(m => !live.includes(m));
   host.innerHTML = (live.length ? live.map(one).join("") : `<div class="muted">No mail waiting for you.</div>`) + (rest.length ? `<details class="mrest"><summary class="muted">handled, ${rest.length}</summary>${rest.map(one).join("")}</details>` : "");
 }
 $("inbox").addEventListener("click", async (e) => {
   const b = e.target.closest("[data-act]"); if (!b) return; const c = b.closest(".mailc"); const id = c.dataset.id; const act = b.dataset.act;
-  if (act === "more") { c.classList.toggle("open"); b.textContent = c.classList.contains("open") ? "Show less" : "Show all"; return; }
+  if (act === "more") { c.classList.toggle("open"); $("inbox").dataset.sig = ""; renderInbox(); return; }
+  if (act === "instruct") { const box = c.querySelector(".mact[hidden], .mact:has(.minstr)"); box.hidden = false; box.querySelector("textarea").focus(); return; }
   if (act === "gocard") { const card = document.querySelector(`#desk .card[data-id="${b.dataset.card}"]`); if (card) { card.scrollIntoView({ behavior: "smooth", block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1600); } else toast("That card is not on the desk any more"); return; }
   const text = act === "custom" ? c.querySelector(".minstr").value.trim() : ""; if (act === "custom" && !text) { toast("Write what the team should do first"); return; }
   if (act === "ignore" && !confirm("Leave this mail without an answer?")) return;
