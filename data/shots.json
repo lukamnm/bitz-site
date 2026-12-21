@@ -98,6 +98,17 @@
      "video": {
       "mp4": "assets/video/shots/logo-reveal.mp4?v=9ac1d425"
      }
+    },
+    {
+     "id": "logo-mark-loop",
+     "title": {
+      "en": "The moment a logo becomes a system",
+      "ge": "როცა ლოგო სისტემად იქცევა"
+     },
+     "sound": true,
+     "video": {
+      "mp4": "assets/video/shots/logo-mark-loop.mp4?v=def3c04c"
+     }
     }
    ]
   },

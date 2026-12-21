@@ -19,6 +19,10 @@ const firstDraft = PREVIEW ? new Promise(res => { if (previewDraft) return res(p
 
 const data = await (await fetch('data/projects.json')).json();
 let overlays = await fetch('data/profile.json').then(r => r.json()).catch(() => null);   // Profile / Contact hole content (both languages)
+const taxonomy = await fetch('data/taxonomy.json').then(r => r.json()).catch(() => ({}));   // English category name -> Georgian name
+const KA_MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
+const kaCat = c => (lang === 'ge' && taxonomy[c]) || c;                                    // /ge/ pages show the Georgian label, English stays as is
+const kaDate = y => { const m = lang === 'ge' && /^(\d{4})-(\d{2})-(\d{2})/.exec(y || ''); return m ? `${+m[3]} ${KA_MONTHS[+m[2] - 1]}, ${m[1]}` : y; };   // "2026-08-19" -> "19 აგვისტო, 2026"
 const shotsData = await fetch('data/shots.json').then(r => r.json()).catch(() => ({ groups: [] }));
 // stories ride the same strip and panel as projects: each one becomes a card (cover + title) whose panel shows the article
 const storyCard = s => ({
@@ -990,7 +994,7 @@ function fill(p) {
   $('#pTitle').textContent = t.title;
   $('#pBlurb').textContent = t.blurb;
   $('#pChips').innerHTML = (p.link ? `<li class="lnk"><a href="${p.link}" target="_blank" rel="noopener" aria-label="Open live project">&#8599;</a></li>` : '') +
-    [p.year, p.client, ...p.cats].filter(Boolean).map(t => `<li>${t}</li>`).join('');
+    [kaDate(p.year), p.client, ...p.cats.map(kaCat)].filter(Boolean).map(t => `<li>${t}</li>`).join('');
   spin.classList.add('on');
   hero.onload = () => spin.classList.remove('on');
   hero.src = p.cover; hero.alt = t.title + ' cover';
@@ -1532,7 +1536,11 @@ function fillDisc(what) {
   disc.classList.toggle('withform', withForm);
   if (withForm) fillAsk({ slug: 'contact' }, true); else if (ask.parentNode !== prc) ask.hidden = true;
   $('#discLead').textContent = L(o.lead); $('#discMeta').textContent = L(o.meta);
-  $('#discLinks').innerHTML = o.links.map(l => { const h = L(l.href) || ''; return `<li><a href="${h}"${/^(mailto|tel):/i.test(h) ? '' : ' target="_blank" rel="noopener"'}>${L(l.label)}</a></li>`; }).join('');
+  const isCv = l => /\.pdf(\?|#|$)/i.test(L(l.href) || '');   // the CV (a PDF) is its own accent button above the row of contact links
+  const cvl = o.links.find(isCv), cva = $('#discCv');
+  cva.hidden = !cvl;
+  if (cvl) { cva.textContent = L(cvl.label); cva.href = L(cvl.href); cva.target = '_blank'; cva.rel = 'noopener'; }
+  $('#discLinks').innerHTML = o.links.filter(l => l !== cvl).map(l => { const h = L(l.href) || ''; return `<li><a href="${h}"${/^(mailto|tel):/i.test(h) ? '' : ' target="_blank" rel="noopener"'}>${L(l.label)}</a></li>`; }).join('');
   if (S.mobile) fitDisc();
 }
 // the contact form at the end of a project page: texts from Contact > Form in the current language; a fresh form per project,
