@@ -89,6 +89,9 @@ export function overlay(en = {}, ka = {}) {
   return {
     lead: { en: en.lead || '', ge: ka.lead || null }, meta: { en: en.meta || '', ge: ka.meta || null },
     links: (en.links || []).map((l, k) => ({ label: { en: l.label, ge: ka.links?.[k]?.label || null }, href: { en: rel(l.href), ge: rel(ka.links?.[k]?.href || l.href) } })),
+    // client quotes (Profile): the words are the client's own, so a missing Georgian quote falls back to the English one (ge: null)
+    ...(en.testimonials?.items?.length ? { testimonials: { title: { en: en.testimonials.title || '', ge: ka.testimonials?.title || null },
+      items: en.testimonials.items.map((t, k) => Object.fromEntries(['quote', 'name', 'role', 'project', 'date'].map(f => [f, { en: t[f] || '', ge: ka.testimonials?.items?.[k]?.[f] || null }]))) } } : {}),
     ...(en.form ? { form: Object.fromEntries(Object.keys(en.form).map(k => [k, { en: en.form[k] || '', ge: ka.form?.[k] || null }])) } : {}),
   };
 }

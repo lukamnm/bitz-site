@@ -25,8 +25,8 @@
      "ge": "CV-ის ნახვა"
     },
     "href": {
-     "en": "assets/docs/resume-en-2026.pdf?v=bfb898b4",
-     "ge": "assets/docs/resume-ge-2026.pdf?v=6d611ee9"
+     "en": "assets/docs/resume-en-2026.pdf?v=8a83d6bf",
+     "ge": "assets/docs/resume-ge-2026.pdf?v=bb526280"
     }
    },
    {
@@ -59,7 +59,125 @@
      "ge": "https://www.facebook.com/gabeatzzz/"
     }
    }
-  ]
+  ],
+  "testimonials": {
+   "title": {
+    "en": "Kind words",
+    "ge": "რას ამბობენ კლიენტები"
+   },
+   "items": [
+    {
+     "quote": {
+      "en": "Working with Luka was awesome. His creative flair gave my project a real boost, he got what I wanted right away and he never missed a deadline. I totally recommend him!",
+      "ge": null
+     },
+     "name": {
+      "en": "Mariam B.",
+      "ge": null
+     },
+     "role": {
+      "en": "Motion Graphic designer",
+      "ge": null
+     },
+     "project": {
+      "en": "",
+      "ge": null
+     },
+     "date": {
+      "en": "Mar 2023",
+      "ge": "მარტი 2023"
+     }
+    },
+    {
+     "quote": {
+      "en": "Great work! Thank you for your help with our project. We really appreciate your creativity and attention to detail. Highly recommended",
+      "ge": null
+     },
+     "name": {
+      "en": "Nodar M.",
+      "ge": null
+     },
+     "role": {
+      "en": "Digital Marketer",
+      "ge": null
+     },
+     "project": {
+      "en": "UI/UX design for Credo Bank",
+      "ge": null
+     },
+     "date": {
+      "en": "Mar 2023",
+      "ge": "მარტი 2023"
+     }
+    },
+    {
+     "quote": {
+      "en": "We hired Luca to create an animated video explaining how electric vehicle charging apps and business modules work. Also other various graphic images for social media. He offered the best quality and price. Working with Luca is incredibly comfortable and fun.",
+      "ge": null
+     },
+     "name": {
+      "en": "Avtandil S.",
+      "ge": null
+     },
+     "role": {
+      "en": "Director of Corporate Departament",
+      "ge": null
+     },
+     "project": {
+      "en": "E-Space Motion Graphic & UI/UX Design",
+      "ge": null
+     },
+     "date": {
+      "en": "Mar 2023",
+      "ge": "მარტი 2023"
+     }
+    },
+    {
+     "quote": {
+      "en": "Throughout our collaboration, I've been impressed by Luka's ability to create visually striking, impactful designs that embody our brand and effectively communicate marketing messages. His commitment to meeting deadlines and ensuring top-quality design projects is commendable.",
+      "ge": null
+     },
+     "name": {
+      "en": "Giga K.",
+      "ge": null
+     },
+     "role": {
+      "en": "Head of Digital Departament",
+      "ge": null
+     },
+     "project": {
+      "en": "UI/UX design for application",
+      "ge": null
+     },
+     "date": {
+      "en": "Mar 2023",
+      "ge": "მარტი 2023"
+     }
+    },
+    {
+     "quote": {
+      "en": "I really appreciate the effort Luka put into understanding our brand's values and vision. The designs he has created reflect them perfectly.",
+      "ge": null
+     },
+     "name": {
+      "en": "Salome J.",
+      "ge": null
+     },
+     "role": {
+      "en": "Interior Designer",
+      "ge": null
+     },
+     "project": {
+      "en": "Cafe & Take away, interior design",
+      "ge": null
+     },
+     "date": {
+      "en": "Mar 2023",
+      "ge": "მარტი 2023"
+     }
+    }
+   ]
+  }
  },
  "contact": {
   "lead": {

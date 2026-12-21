@@ -1541,8 +1541,41 @@ function fillDisc(what) {
   cva.hidden = !cvl;
   if (cvl) { cva.textContent = L(cvl.label); cva.href = L(cvl.href); cva.target = '_blank'; cva.rel = 'noopener'; }
   $('#discLinks').innerHTML = o.links.filter(l => l !== cvl).map(l => { const h = L(l.href) || ''; return `<li><a href="${h}"${/^(mailto|tel):/i.test(h) ? '' : ' target="_blank" rel="noopener"'}>${L(l.label)}</a></li>`; }).join('');
+  fillQuotes(what === 'profile' ? o.testimonials : null);
   if (S.mobile) fitDisc();
 }
+// Profile: client quotes. A pill under the links swaps the circle's text for one quote at a time (all five sit in one grid cell so the
+// circle never changes height), with the date on each; the client's words stay in English on the Georgian page unless a Georgian quote is entered
+const Q = { n: 0, items: [], open: false };
+const QUI = { en: { prev: 'Previous quote', next: 'Next quote', back: 'Back' }, ge: { prev: 'წინა ციტატა', next: 'შემდეგი ციტატა', back: 'უკან' } };
+function fillQuotes(t) {
+  const items = t?.items || [];
+  Q.items = items; if (!items.length) Q.open = false;
+  $('#discQopen').hidden = !items.length;
+  disc.classList.toggle('q', Q.open && !!items.length);
+  $('#discQ').hidden = !(Q.open && items.length);
+  if (!items.length) return;
+  const ui = QUI[lang] || QUI.en, title = L(t.title) || '';
+  $('#discQopen').textContent = title; $('#qTitle').textContent = title; $('#qBack').textContent = ui.back;
+  $('#qPrev').setAttribute('aria-label', ui.prev); $('#qNext').setAttribute('aria-label', ui.next);
+  const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  $('#qList').innerHTML = items.map((q, k) => `<figure${k === Q.n ? ' class="on"' : ''}><blockquote>${esc(L(q.quote))}</blockquote><figcaption><b>${esc(L(q.name))}</b>${[L(q.role), L(q.project)].filter(Boolean).map(x => `<span>${esc(x)}</span>`).join('')}<time>${esc(L(q.date))}</time></figcaption></figure>`).join('');
+  showQuote(Q.n);
+}
+function showQuote(n) {
+  Q.n = (n + Q.items.length) % Q.items.length;
+  [...$('#qList').children].forEach((f, k) => { f.classList.toggle('on', k === Q.n); f.setAttribute('aria-hidden', k === Q.n ? 'false' : 'true'); });
+  $('#qCount').textContent = `${Q.n + 1} / ${Q.items.length}`;
+}
+function toggleQuotes(on) {
+  Q.open = on; fillQuotes(overlays?.profile?.testimonials);
+  if (S.mobile) fitDisc();
+  (on ? $('#qBack') : $('#discQopen')).focus({ preventScroll: true });
+}
+$('#discQopen').addEventListener('click', () => toggleQuotes(true));
+$('#qBack').addEventListener('click', () => toggleQuotes(false));
+$('#qPrev').addEventListener('click', () => showQuote(Q.n - 1));
+$('#qNext').addEventListener('click', () => showQuote(Q.n + 1));
 // the contact form at the end of a project page: texts from Contact > Form in the current language; a fresh form per project,
 // what was typed survives a language switch; posted to contact.php on the host (the dev server answers it locally)
 const ask = $('#ask'), cform = $('#cform'), cnote = cform.querySelector('.note'), cbtn = cform.querySelector('button');
@@ -1574,8 +1607,8 @@ cform.addEventListener('submit', async e => {
 });
 // phones: shrink the circle's text until the whole block (text, meta, links) fits inside the round shape: (w/2)^2 + (h/2)^2 <= r^2
 function fitDisc() {
-  const inn = $('.discIn'), lead = $('#discLead');
-  lead.style.fontSize = '';
+  const inn = $('.discIn'), lead = disc.classList.contains('q') ? $('#discQ') : $('#discLead');
+  $('#discLead').style.fontSize = ''; $('#discQ').style.fontSize = '';
   const r = disc.getBoundingClientRect().width / 2, w = inn.getBoundingClientRect().width / 2;
   const hMax = 2 * Math.sqrt(Math.max(0, r * r - w * w)) - 12;
   let fs = parseFloat(getComputedStyle(lead).fontSize);
@@ -1682,7 +1715,7 @@ function openHole(on, what = hole.what || 'profile') {
   if (on && hole.open && hole.what === what) return openHole(false);
   if (on) { hole.what = what; fillDisc(what); if (S.hover >= 0) setHover(-1, $('#gl')); }
   if (on && S.mobile) mlens();                          // phones: the same glass lens as desktop, over a snapshot of the list
-  hole.open = on;
+  hole.open = on; if (!on) Q.open = false;
   disc.toggleAttribute('inert', !on); disc.setAttribute('aria-hidden', String(!on)); disc.classList.toggle('on', on);
   const dform = $('#discForm'), formOn = on && hole.what === 'contact';
   dform.toggleAttribute('inert', !formOn); dform.setAttribute('aria-hidden', String(!formOn)); dform.classList.toggle('on', formOn);

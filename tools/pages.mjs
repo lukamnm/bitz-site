@@ -141,7 +141,8 @@ for (const L of ['en', 'ka']) {
     pages.push({ path: pre(L) + key + '/', lang: L, alt: { en: key + '/', ka: 'ge/' + key + '/' }, type: key === 'about' ? 'profile' : 'website', title: t.title, description: t.description, image: ogOf(key, L) || cover(featured[0] || projects[0]),
       images: ogOf(key, L) ? [ogOf(key, L)] : undefined,
       ld: [people, { '@type': key === 'about' ? 'AboutPage' : 'ContactPage', url: abs(pre(L) + key + '/'), name: short(t.title), inLanguage: L, about: { '@id': people['@id'] } }],
-      doc: `<h1>${esc(short(t.title))}</h1><p>${esc(pick(o.lead, L))}</p>${pick(o.meta, L) ? `<p>${esc(pick(o.meta, L))}</p>` : ''}${o.links.filter(l => /\.pdf(\?|#|$)/i.test(pick(l.href, L) || '')).slice(0, 1).map(l => `<p class="cv">${a(pick(l.href, L), pick(l.label, L))}</p>`).join('')}<ul>${o.links.filter(l => !/\.pdf(\?|#|$)/i.test(pick(l.href, L) || '')).map(l => `<li>${a(pick(l.href, L), pick(l.label, L))}</li>`).join('')}</ul>` });
+      doc: `<h1>${esc(short(t.title))}</h1><p>${esc(pick(o.lead, L))}</p>${pick(o.meta, L) ? `<p>${esc(pick(o.meta, L))}</p>` : ''}${o.links.filter(l => /\.pdf(\?|#|$)/i.test(pick(l.href, L) || '')).slice(0, 1).map(l => `<p class="cv">${a(pick(l.href, L), pick(l.label, L))}</p>`).join('')}<ul>${o.links.filter(l => !/\.pdf(\?|#|$)/i.test(pick(l.href, L) || '')).map(l => `<li>${a(pick(l.href, L), pick(l.label, L))}</li>`).join('')}</ul>`
+        + (o.testimonials ? `<section><h2>${esc(pick(o.testimonials.title, L))}</h2>${o.testimonials.items.map(t => `<figure><blockquote><p>${esc(pick(t.quote, L))}</p></blockquote><figcaption>${esc([pick(t.name, L), pick(t.role, L), pick(t.project, L)].filter(Boolean).join(', '))} - ${esc(pick(t.date, L))}</figcaption></figure>`).join('')}</section>` : '') });
   }
   // projects
   for (const p of projects) {

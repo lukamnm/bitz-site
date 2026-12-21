@@ -97,6 +97,27 @@ a{color:inherit;text-decoration:none}
 .discIn .cv[hidden]{display:none}
 .disc.on .cv{pointer-events:auto}
 .discIn .cv:hover{opacity:.8}
+/* Profile: client quotes. The pill opens them in the circle; the five quotes share one grid cell so the circle keeps its height */
+.discIn .qopen,.discIn .qback{min-height:44px;padding:0 1.4em;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:none;color:#fff;font:inherit;
+  font-size:clamp(11px,.7333vw,22px);text-transform:uppercase;font-feature-settings:"case" on;letter-spacing:0;cursor:pointer;transition:opacity .3s ease-out}
+.discIn .qopen[hidden],.discIn .quotes[hidden]{display:none}
+.discIn .qback{border-color:transparent;opacity:.8}
+.discIn .qopen:hover,.discIn .qback:hover{opacity:.6}
+.disc.q #discLead,.disc.q .meta,.disc.q .cv,.disc.q .links,.disc.q .qopen{display:none}
+.discIn .quotes{display:flex;flex-direction:column;align-items:center;gap:clamp(10px,1.2vw,18px);font-size:clamp(14px,1.0667vw,32px)}
+.discIn .quotes h2{font-size:clamp(10px,.6667vw,20px);font-weight:inherit;text-transform:uppercase;font-feature-settings:"case" on;letter-spacing:0;opacity:.8}
+.discIn .qlist{display:grid}
+.discIn .qlist figure{grid-area:1/1;margin:0;opacity:0;visibility:hidden;transition:opacity .35s ease-out,visibility .35s}
+.discIn .qlist figure.on{opacity:1;visibility:visible}
+.discIn .qlist blockquote{font-size:1em;line-height:1.4;letter-spacing:-.035em;text-wrap:balance}
+.discIn .qlist figcaption{display:flex;flex-direction:column;gap:.2em;margin-top:.9em;font-size:.72em;line-height:1.3;letter-spacing:0;opacity:.8}
+.discIn .qlist figcaption b{font-weight:inherit;text-transform:uppercase;font-feature-settings:"case" on;opacity:1}
+.discIn .qlist figcaption time{text-transform:uppercase;font-feature-settings:"case" on}
+.discIn .qnav{display:flex;align-items:center;gap:1.2em;font-size:.72em}
+.discIn .qb{width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;font:inherit;font-size:1.3em;cursor:pointer;transition:opacity .3s ease-out}
+.discIn .qb:hover{opacity:.6}
+.disc.on .qopen,.disc.on .qb,.disc.on .qback{pointer-events:auto}
+.discIn .qopen:focus-visible,.discIn .qb:focus-visible,.discIn .qback:focus-visible{outline:2px solid #fff;outline-offset:2px}
 /* Contact with the message form: a larger circle (the form is the same #ask block the projects end with, recoloured for the black disc) */
 .disc.withform{width:clamp(520px,min(46vw,94vh),1100px)}
 .disc.withform .discIn{width:70%;gap:clamp(10px,1.1vw,20px)}
@@ -375,6 +396,8 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   .discIn{width:68%;gap:16px}
   .discIn p{font-size:14px;line-height:1.42;letter-spacing:-.02em}   /* app.js fitDisc() steps it down on small screens */
   .discIn .meta,.discIn .links{font-size:10px}
+  .discIn .quotes{font-size:14px;gap:6px}
+  .discIn .qopen{font-size:10px}
   .discIn .links{gap:8px 16px}
   /* Contact on phones: the circle moves up and the form gets a black sheet that scrolls under it */
   .disc.withform{width:84vw;top:max(190px,28svh)}

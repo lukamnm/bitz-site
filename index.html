@@ -203,6 +203,17 @@ window.bitzLoader = (() => {
     <p class="meta" id="discMeta"></p>
     <a class="cv" id="discCv" hidden></a>
     <ul class="links" id="discLinks"></ul>
+    <button type="button" class="qopen" id="discQopen" hidden></button>
+    <section class="quotes" id="discQ" hidden aria-labelledby="qTitle">
+      <h2 id="qTitle"></h2>
+      <div class="qlist" id="qList" aria-live="polite"></div>
+      <div class="qnav">
+        <button type="button" class="qb" id="qPrev" aria-label="Previous">&#8592;</button>
+        <span id="qCount"></span>
+        <button type="button" class="qb" id="qNext" aria-label="Next">&#8594;</button>
+      </div>
+      <button type="button" class="qback" id="qBack"></button>
+    </section>
   </div>
 </div>
 <!-- phones: the Contact form sits in its own scrolling sheet under the circle (app.js moves #ask here); on desktop it lives inside the circle -->

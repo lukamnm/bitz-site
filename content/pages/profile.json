@@ -23,7 +23,47 @@
         "label": "Facebook",
         "href": "https://www.facebook.com/gabeatzzz/"
       }
-    ]
+    ],
+    "testimonials": {
+      "title": "Kind words",
+      "items": [
+        {
+          "quote": "Working with Luka was awesome. His creative flair gave my project a real boost, he got what I wanted right away and he never missed a deadline. I totally recommend him!",
+          "name": "Mariam B.",
+          "role": "Motion Graphic designer",
+          "project": "",
+          "date": "Mar 2023"
+        },
+        {
+          "quote": "Great work! Thank you for your help with our project. We really appreciate your creativity and attention to detail. Highly recommended",
+          "name": "Nodar M.",
+          "role": "Digital Marketer",
+          "project": "UI/UX design for Credo Bank",
+          "date": "Mar 2023"
+        },
+        {
+          "quote": "We hired Luca to create an animated video explaining how electric vehicle charging apps and business modules work. Also other various graphic images for social media. He offered the best quality and price. Working with Luca is incredibly comfortable and fun.",
+          "name": "Avtandil S.",
+          "role": "Director of Corporate Departament",
+          "project": "E-Space Motion Graphic & UI/UX Design",
+          "date": "Mar 2023"
+        },
+        {
+          "quote": "Throughout our collaboration, I've been impressed by Luka's ability to create visually striking, impactful designs that embody our brand and effectively communicate marketing messages. His commitment to meeting deadlines and ensuring top-quality design projects is commendable.",
+          "name": "Giga K.",
+          "role": "Head of Digital Departament",
+          "project": "UI/UX design for application",
+          "date": "Mar 2023"
+        },
+        {
+          "quote": "I really appreciate the effort Luka put into understanding our brand's values and vision. The designs he has created reflect them perfectly.",
+          "name": "Salome J.",
+          "role": "Interior Designer",
+          "project": "Cafe & Take away, interior design",
+          "date": "Mar 2023"
+        }
+      ]
+    }
   },
   "ka": {
     "lead": "Bitz ჩემი ერთკაციანი დიზაინ სტუდიაა. მე ლუკა გაბიძაშვილი ვარ, Full Stack დიზაინერი 10+ წლიანი გამოცდილებით. ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას, UI/UX და ვებგვერდებს. თავისუფლად ვმუშაობ AI ხელსაწყოებთან და თანამედროვე ტექნოლოგიებთან.",
@@ -49,6 +89,26 @@
         "label": "Facebook",
         "href": "https://www.facebook.com/gabeatzzz/"
       }
-    ]
+    ],
+    "testimonials": {
+      "title": "რას ამბობენ კლიენტები",
+      "items": [
+        {
+          "date": "მარტი 2023"
+        },
+        {
+          "date": "მარტი 2023"
+        },
+        {
+          "date": "მარტი 2023"
+        },
+        {
+          "date": "მარტი 2023"
+        },
+        {
+          "date": "მარტი 2023"
+        }
+      ]
+    }
   }
 }

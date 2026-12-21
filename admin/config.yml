@@ -235,6 +235,25 @@ collections:
             fields:
               - { name: label, label: Label, widget: string, i18n: true }
               - { name: href, label: 'Link (https://..., mailto:..., tel:... or a file like /assets/docs/resume.pdf)', widget: string, i18n: true }
+          - name: testimonials
+            label: Client quotes
+            widget: object
+            i18n: true
+            required: false
+            fields:
+              - { name: title, label: Heading of the quotes, widget: string, i18n: true }
+              - name: items
+                label: Quotes
+                label_singular: Quote
+                widget: list
+                i18n: true
+                summary: '{{name}}'
+                fields:
+                  - { name: quote, label: Quote (the client's own words; the Georgian page shows the English one when this is empty), widget: text, i18n: true }
+                  - { name: name, label: Name, widget: string, i18n: true }
+                  - { name: role, label: Role, widget: string, i18n: true, required: false }
+                  - { name: project, label: Project, widget: string, i18n: true, required: false }
+                  - { name: date, label: Date (for example Mar 2023), widget: string, i18n: true }
       - name: seo
         label: Search texts of the main pages
         file: content/pages/seo.json
