@@ -227,6 +227,30 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .fold.open .chev { transform:rotate(45deg); }
   .fold .foldbody { display:none; margin-top:14px; } .fold.open .foldbody { display:block; }
   .fold h2 { margin:0; }
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin:12px 0; }
+  .kpis.small { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); margin:0 0 4px; }
+  .kpi { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-width:0; }
+  .kpis.small .kpi { padding:10px 12px; }
+  .kpi .kv { font-size:26px; font-weight:700; letter-spacing:-.02em; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .kpis.small .kv { font-size:20px; }
+  .kpi .kl { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-top:4px; }
+  .kpi .kd { margin-top:8px; display:flex; gap:8px; align-items:baseline; font-size:12px; color:var(--mute); flex-wrap:wrap; }
+  .delta { display:inline-block; padding:1px 7px; border-radius:999px; font-size:11px; font-weight:700; }
+  .delta.good { color:var(--ok); background:rgba(61,220,132,.12); } .delta.worse { color:var(--bad); background:rgba(255,93,93,.12); } .delta.flat { color:var(--mute); background:rgba(138,138,138,.14); }
+  .chart { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px 8px; margin-bottom:12px; }
+  .chart-h { display:flex; justify-content:space-between; gap:10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:8px; }
+  .chart svg { width:100%; height:auto; display:block; }
+  .chart .bar { fill:var(--blue); } .chart .bar.wk { fill:#2f5f8f; } .chart .bar:hover { fill:#fff; }
+  .chart .bl { fill:var(--mute); font-size:12px; } .chart .bv { fill:#dfe9f5; font-size:12px; font-weight:700; }
+  .agrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
+  .acard { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-width:0; }
+  .acard h3 { margin:0 0 10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); font-weight:700; }
+  .hb { margin-bottom:9px; } .hb:last-child { margin-bottom:0; }
+  .hb-t { display:flex; justify-content:space-between; gap:10px; font-size:13px; margin-bottom:4px; } .hb-l { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .hb-v { flex:none; font-variant-numeric:tabular-nums; }
+  .hb-track { height:6px; background:#1f1f1f; border-radius:999px; overflow:hidden; } .hb-fill { height:100%; background:var(--blue); border-radius:999px; } .hb-fill.green { background:var(--ok); } .hb-fill.warn { background:var(--warn); }
+  .stack { display:flex; height:10px; border-radius:999px; overflow:hidden; background:#1f1f1f; margin:4px 0 10px; } .stack span { display:block; height:100%; }
+  .legend { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:12px; } .legend i { display:inline-block; width:8px; height:8px; border-radius:2px; margin-right:6px; vertical-align:middle; }
+  @media (max-width:600px) { .kpi .kv { font-size:22px; } .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .kpis.small { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   @media (max-width:640px) { .day { min-height:0; padding:8px 4px; font-size:11px; text-align:center; } .day b { font-size:13px; margin-bottom:4px; } .day b small { display:block; font-size:10px; } .day .dots { justify-content:center; } .day .ev { display:none; } .day .dots { display:flex; } .agenda { display:block; } }
   #review { position:fixed; inset:0; z-index:30; background:var(--bg); overflow:auto; -webkit-overflow-scrolling:touch; }
   #review .bar2 { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:10px; padding:12px 22px; background:rgba(0,0,0,.9); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); flex-wrap:wrap; }
@@ -737,24 +761,55 @@ function renderSide() {
 }
 function renderAnalytics() {
   const el = $("analytics"); if (!el) return; const a = snap.analytics;
-  if (!a || !a.overview) { el.innerHTML = `<div class="muted">Keti's numbers arrive here: Google Analytics 4 is on every page since 19 Dec, the last 7 days refresh every 6 hours. Until then: <code>node tools/gdata.js ga4 campaigns 7</code>.</div>`; return; }
+  if (!a || !a.overview) { el.innerHTML = `<div class="muted">Keti's numbers arrive here: Google Analytics 4 is on every page since 19 Dec, the last 7 days refresh every 6 hours.</div>`; return; }
   const pick = (v) => (v && typeof v === "object") ? (v.current != null ? v.current : v.cur != null ? v.cur : v.value) : v;
   const prev = (v) => (v && typeof v === "object") ? (v.previous != null ? v.previous : v.prev) : undefined;
+  const n = (x) => Number(x) || 0;
+  const fmtK = (k, v) => k === "engagementRate" ? Math.round(n(v) * 100) + "%" : k === "averageSessionDuration" ? (n(v) >= 60 ? Math.floor(n(v) / 60) + "m " + Math.round(n(v) % 60) + "s" : Math.round(n(v)) + "s") : k === "ctr" ? n(v) + "%" : k === "position" ? String(Math.round(n(v) * 10) / 10) : String(Math.round(n(v)));
+  const LBL = { sessions: "visits", totalUsers: "visitors", newUsers: "new visitors", screenPageViews: "page views", engagementRate: "engaged", averageSessionDuration: "time on site" };
+  // delta pill: green when the move is good (for search position a lower number is better)
+  const delta = (c, p, k, lowerIsBetter) => { if (p == null || c == null) return `<span class="delta flat">new</span>`; const d = n(c) - n(p); if (!d) return `<span class="delta flat">same</span>`; const good = lowerIsBetter ? d < 0 : d > 0; const pct = n(p) ? Math.round(Math.abs(d) / n(p) * 100) : null; return `<span class="delta ${good ? "good" : "worse"}">${d > 0 ? "&#9650;" : "&#9660;"} ${pct == null ? esc(fmtK(k, Math.abs(d))) : pct + "%"}</span><span class="was">was ${esc(fmtK(k, p))}</span>`; };
   const M = a.overview.metrics || {};
-  const kpis = Object.entries(M).slice(0, 6).map(([k, v]) => { const c = pick(v), p = prev(v); return `<div class="task"><b>${esc(String(c == null ? "-" : c))}</b> ${esc(k.replace(/([A-Z])/g, " $1").toLowerCase())}${p != null ? `<div class="m"><span>was ${esc(String(p))}</span></div>` : ""}</div>`; }).join("");
-  const srcs = ((a.campaigns && a.campaigns.campaigns) || []).slice(0, 8).map(c => `<div class="task">${esc(c.source)} / ${esc(c.medium)}${c.campaign && !/^\(/.test(c.campaign) ? " / " + esc(c.campaign) : ""}<div class="m"><span class="tag">${esc(String(c.sessions))} ${c.sessions === 1 ? "visit" : "visits"}</span><span>${esc(String(c.users))} ${c.users === 1 ? "visitor" : "visitors"}</span>${c.keyEvents ? `<span class="ok">${esc(String(c.keyEvents))} key events</span>` : ""}</div></div>`).join("");
-  const vis = Object.values(snap.visits || {}).sort((x, y) => (y.last || "").localeCompare(x.last || "")).slice(0, 8).map(v => `<div class="task">${esc(v.campaign)}<div class="m"><span class="ok">${esc(visitText(v))}</span></div></div>`).join("");
-  const land = ((a.landing && a.landing.landing) || []).slice(0, 5).map(l => `<div class="task">${esc(l.page)}<div class="m"><span class="tag">${esc(String(l.sessions))}</span><span>${esc(String(l.engagementRate))}% engaged</span></div></div>`).join("");
-  const want = ["page_view", "project_view", "contact_click", "live_project_click", "lang_switch", "story_view", "profile_view", "contact_view", "outbound_click"];
-  const evs = ((a.events && a.events.events) || []).filter(e => want.includes(e.event)).map(e => `<div class="task">${esc(e.event)}<div class="m"><span class="tag">${esc(String(e.count))}</span><span>${esc(String(e.users))} ${e.users === 1 ? "visitor" : "visitors"}</span></div></div>`).join("");
-  const proj = ((a.projects && a.projects.projects) || []).slice(0, 6).map(p => `<div class="task">${esc(p.page)}<div class="m"><span class="tag">${esc(String(p.views))} views</span><span>${esc(String(p.secondsPerUser))} s per visitor</span></div></div>`).join("");
-  const block = (title, html, empty) => `<div class="muted" style="margin:10px 0 4px">${title}</div>` + (html || `<div class="muted">${empty}</div>`);
-  el.innerHTML = `<div class="muted">last ${esc(String(a.days))} days to yesterday, GA4, updated ${esc(tbilisi(a.at))}</div>${kpis}`
-    + block("Where they came from (source / medium / campaign)", srcs, "no sessions yet")
-    + block("Outreach companies that opened the site", vis, "none yet")
-    + block("Landing pages", land, "nothing yet")
-    + block("What they did", evs, "no events yet: the tag went live on 19 Dec, GA4 shows a day's data by the next morning")
-    + block("Projects opened", proj, "none yet");
+  const kpis = `<div class="kpis">` + Object.keys(LBL).filter(k => M[k]).map(k => `<div class="kpi"><div class="kv">${esc(fmtK(k, pick(M[k])))}</div><div class="kl">${LBL[k]}</div><div class="kd">${delta(pick(M[k]), prev(M[k]), k)}</div></div>`).join("") + `</div>`;
+  // visits per day, 28 days
+  const days = (a.daily && a.daily.days) || [];
+  const chart = (() => { if (!days.length) return ""; const W = 600, H = 130, pad = 2.5, bw = W / days.length, max = Math.max(1, ...days.map(d => n(d.sessions)));
+    const bars = days.map((d, i) => { const h = Math.round(n(d.sessions) / max * (H - 34)), x = i * bw + pad, y = H - 16 - h, dt = new Date(d.date + "T00:00:00"), wk = dt.getDay() === 0 || dt.getDay() === 6;
+      return `<rect class="bar${wk ? " wk" : ""}" x="${x.toFixed(1)}" y="${y}" width="${(bw - pad * 2).toFixed(1)}" height="${Math.max(h, 1)}" rx="2"><title>${esc(d.date)}: ${n(d.sessions)} visits, ${n(d.users)} visitors, ${n(d.views)} page views</title></rect>` + (n(d.sessions) ? `<text class="bv" x="${(x + (bw - pad * 2) / 2).toFixed(1)}" y="${y - 4}" text-anchor="middle">${n(d.sessions)}</text>` : ""); }).join("");
+    const labels = days.map((d, i) => (i % 7 === 0 || i === days.length - 1) ? `<text class="bl" x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle">${esc(d.date.slice(8))}.${esc(d.date.slice(5, 7))}</text>` : "").join("");
+    const tot = days.reduce((s, d) => s + n(d.sessions), 0);
+    return `<div class="chart"><div class="chart-h"><span>Visits per day</span><span>${tot} in ${days.length} days, weekends darker</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="visits per day">${bars}${labels}</svg></div>`; })();
+  // horizontal bars
+  const hbars = (rows, label, val, sub, cls) => { if (!rows.length) return ""; const max = Math.max(1, ...rows.map(val)), tot = rows.reduce((s, r) => s + val(r), 0);
+    return rows.map(r => `<div class="hb"><div class="hb-t"><span class="hb-l">${label(r)}${sub && sub(r) ? ` <span class="muted">${sub(r)}</span>` : ""}</span><span class="hb-v">${val(r)}${tot ? ` <span class="muted">${Math.round(val(r) / tot * 100)}%</span>` : ""}</span></div><div class="hb-track"><div class="hb-fill${cls ? " " + cls : ""}" style="width:${Math.max(1.5, val(r) / max * 100)}%"></div></div></div>`).join(""); };
+  const card = (title, html, empty) => `<div class="acard"><h3>${title}</h3>${html || `<div class="muted">${empty}</div>`}</div>`;
+  const CH = { "Direct": "Direct (typed, bookmark, no tag)", "Unassigned": "Unknown (no tag)", "Organic Search": "Google search", "Organic Social": "Social", "Referral": "Other sites", "Email": "Email", "Paid Search": "Paid search", "Paid Social": "Paid social", "Cross-network": "Ads" };
+  const srcRows = ((a.sources && a.sources.sources) || []).slice(0, 8);
+  const srcs = hbars(srcRows, r => esc(CH[r.channel] || r.channel), r => n(r.sessions), r => r.source && !/^\(/.test(r.source) ? esc(r.source) : "");
+  const camps = ((a.campaigns && a.campaigns.campaigns) || []).filter(c => c.campaign && !/^\(/.test(c.campaign)).slice(0, 8);
+  const tracked = hbars(camps, c => esc(c.campaign), c => n(c.sessions), c => esc(c.source + " / " + c.medium), "green");
+  const land = hbars(((a.landing && a.landing.landing) || []).slice(0, 6), l => esc(l.page), l => n(l.sessions), l => Math.round(n(l.engagementRate)) + "% engaged");
+  const EV = { page_view: "page viewed", project_view: "project opened", contact_click: "contact clicked", live_project_click: "live project link", lang_switch: "language switched", story_view: "story opened", profile_view: "profile viewed", contact_view: "contact seen", outbound_click: "outbound link", cv_view: "CV opened", scroll: "scrolled deep" };
+  const evs = hbars(((a.events && a.events.events) || []).filter(e => EV[e.event]).slice(0, 9), e => esc(EV[e.event]), e => n(e.count), e => n(e.users) + (n(e.users) === 1 ? " visitor" : " visitors"), "warn");
+  const projName = (p) => { const ka = /^\/ge\//.test(p); return esc(p.replace(/^\/ge\//, "/").replace(/^\/portfolio\//, "").replace(/\/$/, "") || "/") + (ka ? ' <span class="muted">ka</span>' : ""); };
+  const proj = hbars(((a.projects && a.projects.projects) || []).slice(0, 7), p => projName(p.page), p => n(p.views), p => Math.round(n(p.secondsPerUser)) + " s each");
+  const devs = ((a.devices && a.devices.devices) || []); const dtot = devs.reduce((s, d) => s + n(d.sessions), 0); const DC = { desktop: "#5aa9ff", mobile: "#3ddc84", tablet: "#f3b23a" };
+  const devices = dtot ? `<div class="stack">${devs.map(d => `<span style="width:${n(d.sessions) / dtot * 100}%;background:${DC[d.device] || "#8a8a8a"}" title="${esc(d.device)}: ${n(d.sessions)}"></span>`).join("")}</div><div class="legend">${devs.map(d => `<span><i style="background:${DC[d.device] || "#8a8a8a"}"></i>${esc(d.device)} ${Math.round(n(d.sessions) / dtot * 100)}% <span class="muted">(${n(d.sessions)})</span></span>`).join("")}</div>` : "";
+  const countries = hbars(((a.countries && a.countries.countries) || []).slice(0, 6), c => esc(c.country), c => n(c.sessions), null);
+  const S = a.search && a.search.current ? a.search : null, SP = a.search && a.search.previous;
+  const search = S ? `<div class="kpis small">${[["clicks", "clicks"], ["impressions", "seen in results"], ["ctr", "click rate"], ["position", "avg position"]].map(([k, l]) => `<div class="kpi"><div class="kv">${esc(fmtK(k, S.current[k]))}</div><div class="kl">${l}</div><div class="kd">${delta(S.current[k], SP ? SP[k] : null, k, k === "position")}</div></div>`).join("")}</div><div class="muted" style="margin:8px 0 6px">Searches that showed bitz.ge, 28 days</div>` + (hbars(((a.queries && a.queries.queries) || []).slice(0, 8), q => esc(q.query), q => n(q.impressions), q => n(q.clicks) + (n(q.clicks) === 1 ? " click" : " clicks") + ", pos " + Math.round(n(q.position))) || `<div class="muted">no queries yet</div>`) : "";
+  const vis = Object.values(snap.visits || {}).sort((x, y) => (y.last || "").localeCompare(x.last || "")).slice(0, 8).map(v => `<div class="hb"><div class="hb-t"><span class="hb-l">${esc(v.campaign)}</span><span class="hb-v muted">${esc(visitText(v))}</span></div></div>`).join("");
+  el.innerHTML = `<div class="muted">last ${esc(String(a.days))} days to yesterday against the ${esc(String(a.days))} before, Google Analytics, updated ${esc(tbilisi(a.at))}</div>${kpis}${chart}<div class="agrid">`
+    + card("Where visits came from", srcs, "no visits yet")
+    + card("Tracked links (mail, posts, bio)", tracked, "no visit through a tracked link yet")
+    + card("Outreach companies that opened the site", vis, "none yet")
+    + card("Landing pages", land, "nothing yet")
+    + card("What they did", evs, "no events yet")
+    + card("Projects opened", proj, "none yet")
+    + card("Devices", devices, "no data yet")
+    + card("Countries", countries, "no data yet")
+    + card("Google Search, 28 days", search, "Search Console not reachable")
+    + `</div>`;
 }
 const jobOpen = {};
 const MODEL_NOTE = { haiku: "fastest and cheapest, fine for checks and reports", sonnet: "the everyday choice", opus: "slowest and strongest, for writing and judgement" };
