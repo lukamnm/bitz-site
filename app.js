@@ -1570,7 +1570,12 @@ cform.addEventListener('submit', async e => {
     const j = await r.json().catch(() => ({}));
     if (!r.ok || !j.ok) throw new Error(j.error || r.status);
     cform.classList.add('sent'); cnote.textContent = L(t.sent) || 'Thanks, your message is on its way.';
-  } catch (err) { cbtn.disabled = false; cnote.textContent = L(t.error) || 'Could not send. Email chat@bitz.ge directly.'; }
+  } catch (err) {
+    cbtn.disabled = false;
+    const rate = err.message === 'rate';                 // the hourly limit for this network, say so instead of a generic failure
+    cnote.textContent = rate ? (L(t.rate) || (lang === 'ge' ? 'ამ ქსელიდან ბოლო საათში ბევრი შეტყობინება გაიგზავნა. სცადე მოგვიანებით ან მომწერე chat@bitz.ge-ზე.' : 'Too many messages from this network in the last hour. Try later or email chat@bitz.ge.'))
+      : (L(t.error) || 'Could not send. Email chat@bitz.ge directly.');
+  }
 });
 // phones: shrink the circle's text until the whole block (text, meta, links) fits inside the round shape: (w/2)^2 + (h/2)^2 <= r^2
 function fitDisc() {

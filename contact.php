@@ -25,12 +25,12 @@ if (($d['website'] ?? '') !== '' || ($d['hp_note'] ?? '') !== '') { error_log('b
 $t = (int) ($d['t'] ?? 0);
 if ($t > 0 && (int) round(microtime(true) * 1000) - $t < 1500) { error_log('bitz contact: dropped as too fast, from ' . $line('email', 200)); $out(true); }
 if ($name === '' || $message === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $out(false, 'fields', 400);
-// five messages per hour per address
+// twenty messages per hour per address (a home or office network shares one address)
 $ip = $_SERVER['REMOTE_ADDR'] ?? '0';
 $ledger = sys_get_temp_dir() . '/bitz-contact-' . md5($ip);
 $hits = is_file($ledger) ? array_map('intval', file($ledger, FILE_IGNORE_NEW_LINES) ?: []) : [];
 $hits = array_values(array_filter($hits, fn(int $x): bool => $x > time() - 3600));
-if (count($hits) >= 5) $out(false, 'rate', 429);
+if (count($hits) >= 20) $out(false, 'rate', 429);
 $hits[] = time();
 @file_put_contents($ledger, implode("\n", $hits));
 $subject = "bitz.ge: message from $name";
