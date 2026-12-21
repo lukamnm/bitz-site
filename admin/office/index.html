@@ -240,7 +240,7 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .chart { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px 8px; margin-bottom:12px; }
   .chart-h { display:flex; justify-content:space-between; gap:10px; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:8px; }
   .chart svg { width:100%; height:auto; display:block; }
-  .chart .bar { fill:var(--blue); } .chart .bar.wk { fill:#2f5f8f; } .chart .bar:hover { fill:#fff; }
+  .chart .vbar { fill:var(--blue); } .chart .vbar.wk { fill:#2f5f8f; } .chart .vbar:hover { fill:#fff; }
   .chart .bl { fill:var(--mute); font-size:12px; } .chart .bv { fill:#dfe9f5; font-size:12px; font-weight:700; }
   .agrid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:12px; }
   .acard { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:12px 14px; min-width:0; }
@@ -772,10 +772,10 @@ function renderAnalytics() {
   const M = a.overview.metrics || {};
   const kpis = `<div class="kpis">` + Object.keys(LBL).filter(k => M[k]).map(k => `<div class="kpi"><div class="kv">${esc(fmtK(k, pick(M[k])))}</div><div class="kl">${LBL[k]}</div><div class="kd">${delta(pick(M[k]), prev(M[k]), k)}</div></div>`).join("") + `</div>`;
   // visits per day, 28 days
-  const days = (a.daily && a.daily.days) || [];
+  const allDays = (a.daily && a.daily.days) || [], days = window.innerWidth < 600 ? allDays.slice(-14) : allDays; // a phone shows the last two weeks so the bars stay readable
   const chart = (() => { if (!days.length) return ""; const W = 600, H = 130, pad = 2.5, bw = W / days.length, max = Math.max(1, ...days.map(d => n(d.sessions)));
     const bars = days.map((d, i) => { const h = Math.round(n(d.sessions) / max * (H - 34)), x = i * bw + pad, y = H - 16 - h, dt = new Date(d.date + "T00:00:00"), wk = dt.getDay() === 0 || dt.getDay() === 6;
-      return `<rect class="bar${wk ? " wk" : ""}" x="${x.toFixed(1)}" y="${y}" width="${(bw - pad * 2).toFixed(1)}" height="${Math.max(h, 1)}" rx="2"><title>${esc(d.date)}: ${n(d.sessions)} visits, ${n(d.users)} visitors, ${n(d.views)} page views</title></rect>` + (n(d.sessions) ? `<text class="bv" x="${(x + (bw - pad * 2) / 2).toFixed(1)}" y="${y - 4}" text-anchor="middle">${n(d.sessions)}</text>` : ""); }).join("");
+      return `<rect class="vbar${wk ? " wk" : ""}" x="${x.toFixed(1)}" y="${y}" width="${(bw - pad * 2).toFixed(1)}" height="${Math.max(h, 1)}" rx="2"><title>${esc(d.date)}: ${n(d.sessions)} visits, ${n(d.users)} visitors, ${n(d.views)} page views</title></rect>` + (n(d.sessions) ? `<text class="bv" x="${(x + (bw - pad * 2) / 2).toFixed(1)}" y="${y - 4}" text-anchor="middle">${n(d.sessions)}</text>` : ""); }).join("");
     const labels = days.map((d, i) => (i % 7 === 0 || i === days.length - 1) ? `<text class="bl" x="${(i * bw + bw / 2).toFixed(1)}" y="${H - 3}" text-anchor="middle">${esc(d.date.slice(8))}.${esc(d.date.slice(5, 7))}</text>` : "").join("");
     const tot = days.reduce((s, d) => s + n(d.sessions), 0);
     return `<div class="chart"><div class="chart-h"><span>Visits per day</span><span>${tot} in ${days.length} days, weekends darker</span></div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="visits per day">${bars}${labels}</svg></div>`; })();
