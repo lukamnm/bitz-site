@@ -21,7 +21,7 @@
     "label": "პროდუქტი",
     "items": [
       {
-        "title": "Hero - ინტერაქციული ელემენტი",
+        "title": "Hero UI - ინტერაქციული ელემენტი",
         "webm": "/assets/video/shots/with-sound.webm",
         "sound": true
       },
