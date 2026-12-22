@@ -366,6 +366,10 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   /* the neighbouring projects peek out at both sides like the reference's side sheets; a tap moves to them */
   .sliver{display:block;top:15vh;height:70vh;width:12px;border-radius:0 12px 12px 0;background:#444;z-index:39;transition:opacity .4s}
   .sliver.next{border-radius:12px 0 0 12px}
+  /* tap target (T-0216): the visible peek stays 12 px; an invisible strip makes the hit area 28 px wide (WCAG 2.5.8 asks 24). Not wider: project text and images start 30 px from the edge */
+  .sliver::before{content:"";position:absolute;top:0;bottom:0;width:28px}
+  .sliver.prev::before{left:0}
+  .sliver.next::before{right:0}
   body:not(.lock) .sliver{opacity:0;pointer-events:none}
   /* Profile / Contact: no GL lens on phones, a plain black disc */
   /* Profile / Contact on phones (reference): the glass lens of the desktop, drawn by #mlens over a snapshot of the list; the circle is a bit
