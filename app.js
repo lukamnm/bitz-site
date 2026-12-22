@@ -994,7 +994,7 @@ function fill(p) {
   $('#pTitle').textContent = t.title;
   $('#pBlurb').textContent = t.blurb;
   $('#pChips').innerHTML = (p.link ? `<li class="lnk"><a href="${p.link}" target="_blank" rel="noopener" aria-label="Open live project">&#8599;</a></li>` : '') +
-    [kaDate(p.year), p.client, ...p.cats.map(kaCat)].filter(Boolean).map(t => `<li>${t}</li>`).join('');
+    [kaDate(p.year), (lang === 'ge' && p.i18n?.ge?.client) || p.client, ...p.cats.map(kaCat)].filter(Boolean).map(t => `<li>${t}</li>`).join('');
   spin.classList.add('on');
   hero.onload = () => spin.classList.remove('on');
   hero.src = p.cover; hero.alt = t.title + ' cover';

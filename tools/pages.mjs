@@ -147,7 +147,8 @@ for (const L of ['en', 'ka']) {
   for (const p of projects) {
     const u = L === 'ka' ? p.url.ge : p.url.en; if (!u) continue;
     const t = P(p, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.blurb;
-    const meta = [p.client && `<li>${w.client}: ${esc(p.client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.map(c => catL(c, L)).join(', '))}</li>`].filter(Boolean).join('');
+    const client = (L === 'ka' && p.i18n?.ge?.client) || p.client;   // the Georgian name of the client when ka.client is set (T-0248)
+    const meta = [client && `<li>${w.client}: ${esc(client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.map(c => catL(c, L)).join(', '))}</li>`].filter(Boolean).join('');
     pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: projectImages(p),
       ld: [people, { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
         image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, keywords: (p.cats || []).map(c => catL(c, L)).join(', ') || undefined,
