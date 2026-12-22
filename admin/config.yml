@@ -53,7 +53,7 @@ collections:
       - { name: featured, label: Show on the home strip, widget: boolean, default: true }
       - { name: order, label: Order, widget: number, value_type: int, default: 50, hint: 'Lower numbers come first.' }
       - { name: year, label: Year, widget: string }
-      - { name: client, label: Client, widget: string, required: false }
+      - { name: client, label: Client, widget: string, required: false, i18n: true, hint: 'Georgian side: the client name as written in Georgian (e.g. ი-სფეისი). Leave empty to show the English name.' }
       - { name: cats, label: Categories, widget: relation, collection: taxonomy, file: categories, value_field: 'projects.*.name', display_fields: ['projects.*.name'], search_fields: ['projects.*.name'], multiple: true, required: false, hint: 'Pick one or more. The list itself is edited under Categories in the sidebar.' }
       - { name: link, label: Live project link, widget: string, required: false, hint: 'Optional. Adds the arrow chip that opens the live site.' }
       - { name: blurb, label: Short description, widget: text, i18n: true }
