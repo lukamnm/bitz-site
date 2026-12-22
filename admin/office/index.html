@@ -644,7 +644,7 @@ function workHtml(r) {
   return `<div><div class="meta"><b>${esc(NAME[r.seat] || r.seat)}</b><span>${r.id}</span><span>${ago(r.created) === "now" ? "just now" : ago(r.created).match(/^\d/) ? ago(r.created) + " ago" : ago(r.created)}</span>${due ? `<span class="due ${due.cls}">${due.text}</span>` : ""}${r.task ? `<span>${esc(r.task)}</span>` : ""}</div>
     <div class="what">${esc(shortNames(r.what, r.files))}</div>${r.why ? `<div class="needs">why: ${esc(r.why)}</div>` : ""}<div class="needs">needs: ${esc(r.needs || "")}</div>${filesHtml(r)}${linkedText(r)}</div>
     <div class="side"><label class="drop"><input type="file" multiple><span class="label">Drop the files here or click to pick (several at once is fine)</span><div class="picked"></div></label><div class="bar"><i></i></div>
-    <textarea rows="2" placeholder="a note for the seat (optional)"></textarea><div class="row" style="display:flex;gap:8px;justify-content:flex-end"><button class="ghost small" data-act="no">no, drop it</button><button data-act="upload" disabled>Upload and hand over</button></div></div>`;
+    <textarea rows="2" placeholder="a note for the seat (optional). For a redo: write here what to change"></textarea><div class="row" style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="ghost small" data-act="no">no, drop it</button><button class="ghost small" data-act="redo" title="closes this card, your note becomes the new brief, a new draft comes back">Redo with my note</button>${(r.files || []).some(f => f.kind !== "text") ? `<button class="ghost small" data-act="asis" title="the office delivers the attached draft at the size the card names, nothing to resize">Use the draft as is</button>` : ""}<button data-act="upload" disabled>Upload and hand over</button></div></div>`;
 }
 function renderWork() {
   const open = (snap.requests || []).filter(r => r.status !== "done" && isWork(r));
@@ -660,6 +660,19 @@ $("work").addEventListener("drop", (e) => { const d = e.target.closest(".drop");
 $("work").addEventListener("click", (e) => {
   const b = e.target.closest("button"); if (!b) return; const card = e.target.closest(".card"), id = card.dataset.id;
   if (b.dataset.act === "no") { if (!confirm("Tell " + id + " no and drop it?")) return; answerRequest(card, "no, dropping this one" + (card.querySelector("textarea").value.trim() ? ": " + card.querySelector("textarea").value.trim() : "")); return; }
+  if (b.dataset.act === "redo") {
+    const note = card.querySelector("textarea").value.trim(); if (!note) { card.querySelector("textarea").focus(); toast("Write what to change in the note first"); return; }
+    if (!confirm("Send " + id + " back for a redo with your note?")) return;
+    b.disabled = true; b.textContent = "sending";
+    api("/requests/" + id + "/redo", { method: "POST", body: JSON.stringify({ note }) }).then(() => { leave(card); toast("Redo asked. " + (NAME[(snap.requests.find(r => r.id === id) || {}).seat] || "The seat") + " gets your note as the new brief."); refresh(); })
+      .catch(err => { alert(err.message); b.disabled = false; b.textContent = "Redo with my note"; }); return;
+  }
+  if (b.dataset.act === "asis") {
+    if (!confirm("Use the attached draft as it is for " + id + "? The office delivers it at the size the card names.")) return;
+    b.disabled = true; b.textContent = "delivering";
+    api("/requests/" + id + "/asis", { method: "POST", body: JSON.stringify({ note: card.querySelector("textarea").value.trim() }) }).then(() => { leave(card); toast("Draft delivered as is. " + (NAME[(snap.requests.find(r => r.id === id) || {}).seat] || "The seat") + " takes it from here."); refresh(); })
+      .catch(err => { alert(err.message); b.disabled = false; b.textContent = "Use the draft as is"; }); return;
+  }
   if (b.dataset.act === "upload") {
     const files = [...card.querySelector("input[type=file]").files]; if (!files.length) return;
     b.disabled = true; const bar = card.querySelector(".bar i"), note = encodeURIComponent(card.querySelector("textarea").value.trim());
