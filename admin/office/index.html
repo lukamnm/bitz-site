@@ -167,7 +167,12 @@
   .shots button span { font-size:11px; color:var(--mute); padding:5px 7px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .shots button:focus-visible { outline:2px solid var(--blue); }
   .doc { border:1px solid var(--line); border-radius:12px; background:var(--panel2); padding:12px 14px; position:relative; }
-  .doc .name { font-size:11px; color:var(--mute); letter-spacing:.04em; text-transform:uppercase; margin-bottom:6px; display:flex; justify-content:space-between; gap:8px; }
+  .doc .name { font-size:11px; color:var(--mute); letter-spacing:.04em; text-transform:uppercase; margin-bottom:6px; display:flex; justify-content:space-between; gap:8px; cursor:pointer; user-select:none; }
+  .doc .name > span:first-child::before { content:"\25BE"; display:inline-block; width:14px; color:var(--mute); }
+  .doc.closed .name > span:first-child::before { content:"\25B8"; }
+  .doc.closed { padding:8px 12px; } .doc.closed .name { margin-bottom:0; }
+  .doc.closed .body, .doc.closed .fade, .doc.closed .more, .doc.closed .katools { display:none; }
+  .doc .name:hover > span:first-child { color:var(--fg, #eee); }
   .doc .body { font-size:14px; line-height:1.55; max-height:260px; overflow:hidden; overflow-wrap:anywhere; }
   .doc.open .body { max-height:none; }
   .doc .body h1, .doc .body h2, .doc .body h3 { font-size:15px; margin:10px 0 4px; } .doc .body h1:first-child, .doc .body h2:first-child, .doc .body h3:first-child { margin-top:0; }
@@ -546,13 +551,16 @@ const md = (t) => { const lines = esc(t).replace(/\r/g, "").split("\n"); let out
 const shortNames = (text, files) => { let t = String(text || ""); for (const f of files || []) { t = t.split("C:/Users/luka_/bitz-agents/" + f.rel).join(f.name).split("C:\\Users\\luka_\\bitz-agents\\" + f.rel.replace(/\//g, "\\")).join(f.name).split(f.rel).join(f.name); } return t; };
 const filesHtml = (r) => { const fs = r.files || []; if (!fs.length) return "";
   const media = fs.filter(f => f.kind !== "text"), docs = fs.filter(f => f.kind === "text");
-  return `<div class="files">${media.length ? `<div class="shots">${media.map(f => `<button type="button" data-rel="${esc(f.rel)}" data-kind="${f.kind}" title="${esc(f.name)}"><span>${esc(f.name)}</span></button>`).join("")}</div>` : ""}${docs.map(f => `<div class="doc" data-rel="${esc(f.rel)}"><div class="name"><span>${esc(f.name)}</span><span>${Math.max(1, Math.round(f.size / 1024))} KB</span></div><div class="body muted">loading...</div><div class="fade"></div><button type="button" class="more">Show all</button></div>`).join("")}</div>`; };
+  return `<div class="files">${media.length ? `<div class="shots">${media.map(f => `<button type="button" data-rel="${esc(f.rel)}" data-kind="${f.kind}" title="${esc(f.name)}"><span>${esc(f.name)}</span></button>`).join("")}</div>` : ""}${docs.map(f => `<div class="doc closed" data-rel="${esc(f.rel)}"><div class="name" role="button" tabindex="0" title="open or close this file"><span>${esc(f.name)}</span><span>${Math.max(1, Math.round(f.size / 1024))} KB</span></div><div class="body muted">loading...</div><div class="fade"></div><button type="button" class="more">Show all</button></div>`).join("")}</div>`; };
 async function hydrateFiles(card) {
   for (const b of card.querySelectorAll(".shots button:not([data-ready])")) { b.dataset.ready = "1"; try { const url = URL.createObjectURL(await fileBlob(b.dataset.rel)); const el = document.createElement(b.dataset.kind === "video" ? "video" : "img"); el.src = url; if (b.dataset.kind === "video") { el.muted = true; el.loop = true; el.autoplay = true; el.playsInline = true; } el.alt = b.title; b.prepend(el); } catch { b.querySelector("span").textContent = "could not load " + b.title; } }
-  for (const d of card.querySelectorAll(".doc:not([data-ready])")) { d.dataset.ready = "1"; try { const text = await (await fileBlob(d.dataset.rel)).text(); const body = d.querySelector(".body"); body.classList.remove("muted"); body.innerHTML = md(text); if (body.scrollHeight <= 270) d.classList.add("short"); } catch { d.querySelector(".body").textContent = "could not load this file"; } }
+  for (const d of card.querySelectorAll(".doc:not([data-ready])")) { d.dataset.ready = "1"; try { const text = await (await fileBlob(d.dataset.rel)).text(); const body = d.querySelector(".body"); body.classList.remove("muted"); body.innerHTML = md(text); if (!d.classList.contains("closed")) { if (body.scrollHeight <= 270) d.classList.add("short"); d.dataset.measured = "1"; } } catch { d.querySelector(".body").textContent = "could not load this file"; } }
   kaTools(card);
 }
+const toggleDoc = (d) => { d.classList.toggle("closed"); if (!d.classList.contains("closed") && !d.dataset.measured) { const body = d.querySelector(".body"); if (body && !body.classList.contains("muted")) { if (body.scrollHeight <= 270) d.classList.add("short"); d.dataset.measured = "1"; } } };
+document.addEventListener("keydown", (e) => { const nm = e.target.closest && e.target.closest(".doc .name"); if (nm && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleDoc(nm.closest(".doc")); } });
 document.addEventListener("click", (e) => {
+  const nm = e.target.closest(".doc .name"); if (nm) { toggleDoc(nm.closest(".doc")); return; }
   const more = e.target.closest(".doc .more"); if (more) { const d = more.closest(".doc"); d.classList.toggle("open"); more.textContent = d.classList.contains("open") ? "Show less" : "Show all"; return; }
   const b = e.target.closest(".shots button"); if (b && b.firstElementChild && b.firstElementChild.tagName !== "SPAN") { const lb = $("lightbox"); lb.querySelectorAll("img,video").forEach(x => x.remove()); const el = b.firstElementChild.cloneNode(true); if (el.tagName === "VIDEO") el.controls = true; lb.prepend(el); lb.querySelector(".cap").textContent = b.title; lb.hidden = false; return; }
   if (e.target.closest("#lightbox")) $("lightbox").hidden = true;
