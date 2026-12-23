@@ -22,7 +22,8 @@ let overlays = await fetch('data/profile.json').then(r => r.json()).catch(() => 
 const taxonomy = await fetch('data/taxonomy.json').then(r => r.json()).catch(() => ({}));   // English category name -> Georgian name
 const KA_MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
 const kaCat = c => (lang === 'ge' && taxonomy[c]) || c;                                    // /ge/ pages show the Georgian label, English stays as is
-const kaDate = y => { const m = lang === 'ge' && /^(\d{4})-(\d{2})-(\d{2})/.exec(y || ''); return m ? `${+m[3]} ${KA_MONTHS[+m[2] - 1]}, ${m[1]}` : y; };   // "2026-08-19" -> "19 აგვისტო, 2026"
+const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const kaDate = y => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(y || ''); if (!m) return y; return `${+m[3]} ${(lang === 'ge' ? KA_MONTHS : EN_MONTHS)[+m[2] - 1]}, ${m[1]}`; };   // "2026-08-19" -> "19 აგვისტო, 2026" on /ge/, "19 August, 2026" on /en/
 const shotsData = await fetch('data/shots.json').then(r => r.json()).catch(() => ({ groups: [] }));
 // stories ride the same strip and panel as projects: each one becomes a card (cover + title) whose panel shows the article
 const storyCard = s => ({
