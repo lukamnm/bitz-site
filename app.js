@@ -1658,7 +1658,7 @@ function mlensSnap() {
     x.restore();
   }
   const top = x.createLinearGradient(0, 0, 0, 130);     // the list's fades (#stack::before / ::after)
-  [[0, 1], [0.3, 0.86], [0.62, 0.45], [1, 0]].forEach(([o, al]) => top.addColorStop(o, 'rgba(0,0,0,' + al + ')'));
+  [[0, 1], [0.44, 1], [0.7, 0.5], [1, 0]].forEach(([o, al]) => top.addColorStop(o, 'rgba(0,0,0,' + al + ')'));
   x.fillStyle = top; x.fillRect(0, 0, W, 130);
   const bot = x.createLinearGradient(0, H - 120, 0, H);
   [[0, 0], [0.4, 0.5], [0.72, 0.88], [1, 1]].forEach(([o, al]) => bot.addColorStop(o, 'rgba(0,0,0,' + al + ')'));
