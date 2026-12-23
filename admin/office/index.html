@@ -248,17 +248,23 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
     #notices { max-height:300px; } #inbox { max-height:420px; }
     #inboxSec { order:1; } #noticeSec { order:2; }
   }
-  #chatFab { position:fixed; left:max(18px, env(safe-area-inset-left, 0px)); bottom:max(18px, env(safe-area-inset-bottom, 0px)); z-index:58; display:flex; align-items:center; gap:10px; padding:11px 18px 11px 14px; border-radius:999px; background:var(--panel2); border:1px solid var(--line); color:var(--fg); cursor:pointer; box-shadow:0 10px 32px rgba(0,0,0,.55); font:inherit; font-size:14px; font-weight:600; }
+  #chatFab { position:fixed; right:max(18px, env(safe-area-inset-right, 0px)); bottom:max(18px, env(safe-area-inset-bottom, 0px)); z-index:58; display:flex; align-items:center; gap:10px; padding:6px 18px 6px 6px; border-radius:999px; background:var(--panel2); border:1px solid var(--line); color:var(--fg); cursor:pointer; box-shadow:0 10px 32px rgba(0,0,0,.55); font:inherit; font-size:14px; font-weight:600; }
   #chatFab:hover { background:#1f1f1f; border-color:#3a3a3a; }
   #chatFab:focus-visible { outline:2px solid var(--blue); }
-  #chatFab .dot { width:10px; height:10px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(61,220,132,.18); }
-  #chatFab.busy .dot { background:var(--warn); box-shadow:0 0 0 3px rgba(243,178,58,.2); animation:pulse 1.2s infinite; }
+  #chatFab .ava { position:relative; width:44px; height:44px; border-radius:50%; background:#1a1a1a; border:2px solid #333; overflow:hidden; flex:none; }
+  #chatFab .ava img { position:absolute; width:230%; height:230%; left:-28px; top:-7px; image-rendering:pixelated; }
+  #chatFab .dot { position:absolute; right:-1px; bottom:-1px; width:12px; height:12px; border-radius:50%; background:var(--ok); border:2px solid var(--panel2); box-shadow:0 0 0 2px rgba(61,220,132,.18); }
+  #chatFab.open .ava { border-color:var(--blue); }
+  #chatFab.busy .dot { background:var(--warn); box-shadow:0 0 0 2px rgba(243,178,58,.2); animation:pulse 1.2s infinite; }
   #chatFab.open .lbl::after { content:" - close"; color:var(--mute); font-weight:400; }
   #chatBadge { position:absolute; top:-7px; right:-7px; min-width:21px; height:21px; padding:0 6px; border-radius:999px; background:var(--bad); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid var(--bg); }
   #chatBadge[hidden] { display:none; }
-  #chatPanel { position:fixed; left:max(18px, env(safe-area-inset-left, 0px)); bottom:calc(max(18px, env(safe-area-inset-bottom, 0px)) + 58px); z-index:58; width:min(440px, calc(100vw - 36px)); height:min(72vh, 760px); display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.65); overflow:hidden; }
+  #chatPanel { position:fixed; right:max(18px, env(safe-area-inset-right, 0px)); bottom:calc(max(18px, env(safe-area-inset-bottom, 0px)) + 66px); z-index:58; width:min(440px, calc(100vw - 36px)); height:min(72vh, 760px); display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.65); overflow:hidden; }
   #chatPanel[hidden] { display:none; }
   #chatPanel .chead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); }
+  #chatPanel .chead .who { display:flex; align-items:center; gap:10px; min-width:0; }
+  #chatPanel .chead .ava { position:relative; width:36px; height:36px; border-radius:50%; background:#1a1a1a; border:2px solid #333; overflow:hidden; flex:none; }
+  #chatPanel .chead .ava img { position:absolute; width:230%; height:230%; left:-23px; top:-6px; image-rendering:pixelated; }
   #chatPanel .chead h2 { margin:0; font-size:15px; }
   #chatPanel .chead .sub { font-size:12px; color:var(--mute); margin-top:2px; }
   #chatPanel .cclose { all:unset; cursor:pointer; color:var(--mute); font-size:20px; line-height:1; padding:2px 8px; border-radius:6px; } #chatPanel .cclose:hover { color:var(--fg); background:var(--panel2); }
@@ -276,7 +282,7 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   #jobs .katools { margin-top:6px; font-size:12px; }
   #chatPanel .ccomp { border-top:1px solid var(--line); padding:10px 12px 12px; }
   #chatPanel .ccomp #msg { width:100%; min-height:48px; box-sizing:border-box; }
-  @media (max-width:600px) { #chatPanel { left:8px; right:8px; width:auto; height:min(80vh, 760px); } #chatFab .lbl { display:none; } #chatFab { padding:14px; } }
+  @media (max-width:600px) { #chatPanel { left:8px; right:8px; width:auto; height:min(80vh, 760px); } #chatFab .lbl { display:none; } #chatFab { padding:4px; } }
   .mailc { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:8px; min-width:0; overflow:hidden; }
   .mailc.live { border-left:3px solid var(--warn); }
   .mailc .mhead { display:flex; justify-content:space-between; gap:10px; align-items:baseline; } .mailc .mfrom { font-weight:700; font-size:14px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .mailc .mtime { font-size:12px; color:var(--mute); flex:none; }
@@ -475,9 +481,9 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
 </main>
 
 <div class="toast" id="toast"></div>
-<button id="chatFab" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false" title="Talk to Gocha"><span class="dot"></span><span class="lbl">Gocha</span><span id="chatBadge" hidden>0</span></button>
+<button id="chatFab" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false" title="Talk to Gocha"><span class="ava"><img src="faces/gocha.png" alt="" onerror="this.remove()"><span class="dot"></span></span><span class="lbl">Gocha</span><span id="chatBadge" hidden>0</span></button>
 <div id="chatPanel" role="dialog" aria-label="Talk to Gocha" hidden>
-  <div class="chead"><div><h2>Talk to Gocha</h2><div class="sub" id="chatSub">Give a task, ask a question, decide something. Answers come here and in Telegram.</div></div><button type="button" class="cclose" id="chatClose" title="Close">&times;</button></div>
+  <div class="chead"><div class="who"><span class="ava"><img src="faces/gocha.png" alt="" onerror="this.remove()"></span><div><h2>Talk to Gocha</h2><div class="sub" id="chatSub">Give a task, ask a question, decide something. Answers come here and in Telegram.</div></div></div><button type="button" class="cclose" id="chatClose" title="Close">&times;</button></div>
   <div id="jobs"></div>
   <div class="ccomp">
     <textarea id="msg" rows="2" placeholder="Write to Gocha. Ctrl+Enter sends, paste a screenshot to attach it."></textarea>
