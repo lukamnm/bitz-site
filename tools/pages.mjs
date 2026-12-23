@@ -35,6 +35,8 @@ const people = (() => {
   return { '@type': 'Person', '@id': `${ORIGIN}/#luka`, name: 'Luka Gabidzashvili', alternateName: 'Bitz', jobTitle: 'Full-stack designer', description: 'Full-stack designer with 10+ years of experience in branding, 3D, animation, UI/UX and websites. Runs Bitz, a one-person design studio.', url: abs(''),
     address: { '@type': 'PostalAddress', addressCountry: 'GE' }, sameAs: [...new Set(links)] };
 })();
+// the Person block in the page's language: /ge/ pages get the Georgian job title and description (T-0273)
+const person = L => (L === 'ka' ? { ...people, jobTitle: 'full-stack დიზაინერი', description: 'ლუკა გაბიძაშვილი full-stack დიზაინერია. 10+ წელია აკეთებს ბრენდინგს, 3D-ს, ანიმაციას, UI/UX-ს და საიტებს. Bitz მისი ერთკაციანი დიზაინ სტუდიაა.' } : people);
 const cover = p => (p.home?.img || p.cover || 'assets/img/logo.svg');
 // gallery items are image paths (strings) or video objects { video, poster, sound }; for image lists a video stands in by its poster, never as the object itself
 const galleryImg = g => (typeof g === 'string' ? g : g && typeof g === 'object' ? (g.poster || g.image || null) : null);
@@ -122,7 +124,7 @@ for (const L of ['en', 'ka']) {
   // home
   pages.push({ path: pre(L), lang: L, alt: { en: '', ka: 'ge/' }, type: 'website', title: sp.title, description: sp.description, image: ogOf('home', L) || cover(featured[0] || projects[0]),
     images: [ogOf('home', L), ...featured.map(cover)].filter(Boolean),
-    ld: [people, org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'Bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
+    ld: [person(L), org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'Bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
     doc: `<h1>${esc(short(sp.title))}</h1><p>${esc(pick(overlays.profile?.lead, L))}</p>`
       + `<section><h2>${w.work}</h2><ul>${featured.map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)} - ${esc(P(p, L).blurb)}</li>`).join('')}</ul></section>`
       + `<section><h2>${w.all}</h2><ul>${projects.filter(p => !p.featured).map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)}</li>`).join('')}</ul></section>`
@@ -131,7 +133,7 @@ for (const L of ['en', 'ka']) {
   const bp = sitePage('blog', L), list = stories.filter(s => L === 'en' || s.url.ge);
   pages.push({ path: pre(L) + 'stories/', lang: L, alt: { en: 'stories/', ka: 'ge/stories/' }, type: 'website', title: bp.title, description: bp.description, image: ogOf('blog', L) || (list[0] ? list[0].cover : cover(projects[0])),
     images: [ogOf('blog', L), ...list.map(s => s.cover)].filter(Boolean),
-    ld: [people, { '@type': 'Blog', url: abs(pre(L) + 'stories/'), name: short(bp.title), inLanguage: L, author: { '@id': people['@id'] },
+    ld: [person(L), { '@type': 'Blog', url: abs(pre(L) + 'stories/'), name: short(bp.title), inLanguage: L, author: { '@id': people['@id'] },
       blogPost: list.map(s => ({ '@type': 'BlogPosting', headline: Sx(s, L).title, url: abs(L === 'ka' ? s.url.ge : s.url.en), datePublished: s.date })) }],
     doc: `<h1>${esc(short(bp.title))}</h1><p>${esc(bp.description)}</p><ul>${list.map(s => `<li><article><h2>${a(L === 'ka' ? s.url.ge : s.url.en, Sx(s, L).title)}</h2><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(Sx(s, L).excerpt)}</p></article></li>`).join('')}</ul>` });
   // profile + contact
@@ -140,7 +142,7 @@ for (const L of ['en', 'ka']) {
     if (!o) continue;
     pages.push({ path: pre(L) + key + '/', lang: L, alt: { en: key + '/', ka: 'ge/' + key + '/' }, type: key === 'about' ? 'profile' : 'website', title: t.title, description: t.description, image: ogOf(key, L) || cover(featured[0] || projects[0]),
       images: ogOf(key, L) ? [ogOf(key, L)] : undefined,
-      ld: [people, { '@type': key === 'about' ? 'AboutPage' : 'ContactPage', url: abs(pre(L) + key + '/'), name: short(t.title), inLanguage: L, about: { '@id': people['@id'] } }],
+      ld: [person(L), { '@type': key === 'about' ? 'AboutPage' : 'ContactPage', url: abs(pre(L) + key + '/'), name: short(t.title), inLanguage: L, about: { '@id': people['@id'] } }],
       doc: `<h1>${esc(short(t.title))}</h1><p>${esc(pick(o.lead, L))}</p>${pick(o.meta, L) ? `<p>${esc(pick(o.meta, L))}</p>` : ''}${o.links.filter(l => /\.pdf(\?|#|$)/i.test(pick(l.href, L) || '')).slice(0, 1).map(l => `<p class="cv">${a(pick(l.href, L), pick(l.label, L))}</p>`).join('')}<ul>${o.links.filter(l => !/\.pdf(\?|#|$)/i.test(pick(l.href, L) || '')).map(l => `<li>${a(pick(l.href, L), pick(l.label, L))}</li>`).join('')}</ul>` });
   }
   // projects
@@ -150,7 +152,7 @@ for (const L of ['en', 'ka']) {
     const client = (L === 'ka' && p.i18n?.ge?.client) || p.client;   // the Georgian name of the client when ka.client is set (T-0248)
     const meta = [client && `<li>${w.client}: ${esc(client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.map(c => catL(c, L)).join(', '))}</li>`].filter(Boolean).join('');
     pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: projectImages(p),
-      ld: [people, { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
+      ld: [person(L), { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
         image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, datePublished: p.year || undefined, keywords: (p.cats || []).map(c => catL(c, L)).join(', ') || undefined,
         creator: { '@id': people['@id'] }, ...(p.client ? { sourceOrganization: { '@type': 'Organization', name: p.client } } : {}), ...(p.link ? { sameAs: p.link } : {}) },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.home, item: abs(pre(L)) }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
@@ -162,7 +164,7 @@ for (const L of ['en', 'ka']) {
     const u = L === 'ka' ? s.url.ge : s.url.en; if (!u) continue;
     const t = Sx(s, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.excerpt;
     pages.push({ path: u, lang: L, alt: { en: s.url.en, ka: s.url.ge }, type: 'article', title, description: desc, image: (t.seo.image && !/^https?:/.test(t.seo.image) ? t.seo.image : null) || s.cover || cover(projects[0]), published: s.date, images: [s.cover].filter(Boolean),
-      ld: [people, { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
+      ld: [person(L), { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
         image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, dateModified: s.modified || s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).map(c => catL(c, L)).join(', ') || undefined },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.blog, item: abs(pre(L) + 'stories/') }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
       doc: `<article><h1>${esc(t.title)}</h1><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(t.excerpt)}</p>${paras(t.sections)}</article><p>${a(pre(L) + 'stories/', w.blog)}</p>` });
