@@ -18,7 +18,7 @@ const taxonomy = fs.existsSync(path.join(OUT, 'data', 'taxonomy.json')) ? J('tax
 const KA_MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
 const catL = (c, L) => (L === 'ka' && taxonomy[c]) || c;
 const EN_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-const dateL = (d, L) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (!m) return String(d || '').slice(0, 10); return L === 'ka' ? `${+m[3]} ${KA_MONTHS[+m[2] - 1]}, ${m[1]}` : `${+m[3]} ${EN_MONTHS[+m[2] - 1]} ${m[1]}`; };   // "19 აგვისტო, 2026" on /ge/, "19 August 2026" on /en/
+const dateL = (d, L) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(d || ''); if (!m) return String(d || '').slice(0, 10); return `${+m[3]} ${(L === 'ka' ? KA_MONTHS : EN_MONTHS)[+m[2] - 1]}, ${m[1]}`; };   // "19 აგვისტო, 2026" on /ge/, "19 August, 2026" on /en/
 const TEMPLATE = fs.readFileSync(path.join(OUT, 'index.html'), 'utf8');
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
