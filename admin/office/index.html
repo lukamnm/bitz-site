@@ -239,16 +239,44 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   .deck { display:grid; gap:18px; grid-template-columns:minmax(0,1fr); }
   .deckL, .deckR { display:contents; }
   .deck section { min-width:0; }
-  #deskSec { order:1; } #inboxSec { order:2; } .deckR .rail:first-child { order:3; } #noticeSec { order:4; } #workSec { order:5; }
+  #deskSec { order:1; } #inboxSec { order:2; } #noticeSec { order:4; } #workSec { order:5; }
   .rail { padding:14px 16px; } .rail h2 { margin-bottom:10px; }
-  #msg { min-height:56px; }
-  #jobs, #notices, #inbox { max-height:70vh; overflow:auto; padding-right:6px; }
+  #notices, #inbox { max-height:70vh; overflow:auto; padding-right:6px; }
   @media (min-width:1100px) {
     .deck { grid-template-columns:minmax(0,1fr) 440px; align-items:start; }
     .deckL { display:grid; gap:18px; min-width:0; } .deckR { display:grid; gap:14px; position:sticky; top:72px; max-height:calc(100vh - 88px); overflow:auto; padding-right:6px; }
-    #jobs { max-height:240px; } #notices { max-height:300px; } #inbox { max-height:420px; }
-    .deckR .rail:first-child { order:0; } #inboxSec { order:1; } #noticeSec { order:2; }
+    #notices { max-height:300px; } #inbox { max-height:420px; }
+    #inboxSec { order:1; } #noticeSec { order:2; }
   }
+  #chatFab { position:fixed; left:max(18px, env(safe-area-inset-left, 0px)); bottom:max(18px, env(safe-area-inset-bottom, 0px)); z-index:58; display:flex; align-items:center; gap:10px; padding:11px 18px 11px 14px; border-radius:999px; background:var(--panel2); border:1px solid var(--line); color:var(--fg); cursor:pointer; box-shadow:0 10px 32px rgba(0,0,0,.55); font:inherit; font-size:14px; font-weight:600; }
+  #chatFab:hover { background:#1f1f1f; border-color:#3a3a3a; }
+  #chatFab:focus-visible { outline:2px solid var(--blue); }
+  #chatFab .dot { width:10px; height:10px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 3px rgba(61,220,132,.18); }
+  #chatFab.busy .dot { background:var(--warn); box-shadow:0 0 0 3px rgba(243,178,58,.2); animation:pulse 1.2s infinite; }
+  #chatFab.open .lbl::after { content:" - close"; color:var(--mute); font-weight:400; }
+  #chatBadge { position:absolute; top:-7px; right:-7px; min-width:21px; height:21px; padding:0 6px; border-radius:999px; background:var(--bad); color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; border:2px solid var(--bg); }
+  #chatBadge[hidden] { display:none; }
+  #chatPanel { position:fixed; left:max(18px, env(safe-area-inset-left, 0px)); bottom:calc(max(18px, env(safe-area-inset-bottom, 0px)) + 58px); z-index:58; width:min(440px, calc(100vw - 36px)); height:min(72vh, 760px); display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:0 24px 70px rgba(0,0,0,.65); overflow:hidden; }
+  #chatPanel[hidden] { display:none; }
+  #chatPanel .chead { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; padding:12px 14px; border-bottom:1px solid var(--line); }
+  #chatPanel .chead h2 { margin:0; font-size:15px; }
+  #chatPanel .chead .sub { font-size:12px; color:var(--mute); margin-top:2px; }
+  #chatPanel .cclose { all:unset; cursor:pointer; color:var(--mute); font-size:20px; line-height:1; padding:2px 8px; border-radius:6px; } #chatPanel .cclose:hover { color:var(--fg); background:var(--panel2); }
+  #jobs { flex:1; overflow:auto; padding:12px 14px; display:flex; flex-direction:column; gap:8px; min-height:0; }
+  #jobs > * { flex-shrink:0; }
+  #jobs .empty { color:var(--mute); font-size:13px; text-align:center; margin:auto; }
+  #jobs .msg { max-width:88%; border-radius:14px; padding:8px 12px; font-size:14px; line-height:1.45; overflow-wrap:anywhere; white-space:pre-wrap; }
+  #jobs .msg.me { align-self:flex-end; background:#2b2b2b; border-bottom-right-radius:4px; }
+  #jobs .msg.gocha { align-self:flex-start; background:var(--panel2); border:1px solid var(--line); border-bottom-left-radius:4px; }
+  #jobs .msg.gocha.fresh { border-color:rgba(255,93,93,.5); }
+  #jobs .msg.typing { color:var(--mute); font-style:italic; }
+  #jobs .msg.err { border-color:rgba(255,93,93,.4); }
+  #jobs .msg .t { display:block; font-size:11px; color:var(--mute); margin-top:4px; white-space:normal; }
+  #jobs .sys { align-self:center; font-size:11px; color:var(--mute); text-align:center; max-width:92%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #jobs .katools { margin-top:6px; font-size:12px; }
+  #chatPanel .ccomp { border-top:1px solid var(--line); padding:10px 12px 12px; }
+  #chatPanel .ccomp #msg { width:100%; min-height:48px; box-sizing:border-box; }
+  @media (max-width:600px) { #chatPanel { left:8px; right:8px; width:auto; height:min(80vh, 760px); } #chatFab .lbl { display:none; } #chatFab { padding:14px; } }
   .mailc { background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:10px 14px; margin-bottom:8px; min-width:0; overflow:hidden; }
   .mailc.live { border-left:3px solid var(--warn); }
   .mailc .mhead { display:flex; justify-content:space-between; gap:10px; align-items:baseline; } .mailc .mfrom { font-weight:700; font-size:14px; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .mailc .mtime { font-size:12px; color:var(--mute); flex:none; }
@@ -416,13 +444,6 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
   </section>
     </div>
     <aside class="deckR">
-    <section class="rail">
-      <h2>Talk to Gocha</h2>
-      <textarea id="msg" rows="2" placeholder="Give a task, ask a question, decide something. Gocha answers here and in Telegram."></textarea>
-      <div class="shots" id="msgShots" style="margin-top:8px"></div><input type="file" id="msgAttach" accept="image/*" multiple hidden>
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap"><span class="hint muted" style="font-size:12px">Ctrl+Enter sends, paste a screenshot to attach it</span><div style="display:flex;gap:8px"><button class="ghost small" id="msgAttachBtn" type="button">Screenshot</button><button id="send">Send to Gocha</button></div></div>
-      <div class="cards jobs" id="jobs" style="margin-top:12px"></div>
-    </section>
     <section class="rail" id="inboxSec">
       <h2>Inbox <span id="inboxCount" class="muted"></span></h2>
       <div class="muted" style="font-size:12px;margin-bottom:10px">chat@ and accounts@. Reply, Book a call or your own words go to Dato; his draft comes back to your desk with a Send button.</div>
@@ -454,6 +475,16 @@ details.text { margin-top:8px; } details.text summary { cursor:pointer; color:va
 </main>
 
 <div class="toast" id="toast"></div>
+<button id="chatFab" type="button" aria-haspopup="dialog" aria-controls="chatPanel" aria-expanded="false" title="Talk to Gocha"><span class="dot"></span><span class="lbl">Gocha</span><span id="chatBadge" hidden>0</span></button>
+<div id="chatPanel" role="dialog" aria-label="Talk to Gocha" hidden>
+  <div class="chead"><div><h2>Talk to Gocha</h2><div class="sub" id="chatSub">Give a task, ask a question, decide something. Answers come here and in Telegram.</div></div><button type="button" class="cclose" id="chatClose" title="Close">&times;</button></div>
+  <div id="jobs"></div>
+  <div class="ccomp">
+    <textarea id="msg" rows="2" placeholder="Write to Gocha. Ctrl+Enter sends, paste a screenshot to attach it."></textarea>
+    <div class="shots" id="msgShots" style="margin-top:8px"></div><input type="file" id="msgAttach" accept="image/*" multiple hidden>
+    <div style="display:flex;justify-content:flex-end;align-items:center;margin-top:8px;gap:8px"><button class="ghost small" id="msgAttachBtn" type="button">Screenshot</button><button id="send">Send</button></div>
+  </div>
+</div>
 <div id="review" hidden><div class="bar2"><h2 id="rvTitle">Review</h2><span class="count" id="rvCount"></span><a class="tool" href="https://textgens.com/niche-tools/georgian-paraphraser/" target="_blank" rel="noopener" title="Opens the Georgian paraphraser in a new tab. Copy a draft, paste it there, paste the result into Your version.">Paraphraser</a><button class="ghost small" id="rvClose">Close</button></div><div class="body" id="rvBody"></div><div class="foot"><span class="count" id="rvCount2"></span><button class="ghost" id="rvCancel">Cancel</button><button id="rvSave">Approve and publish</button></div></div>
 <aside id="panel"><button class="ghost close" id="panelClose">close</button><div id="panelBody"></div>
   <div id="teach"><h4>Teach <span id="teachWho"></span></h4><p class="muted" style="font-size:13px;margin:0 0 8px">Links, a site, a book, an instruction, or a file. The seat studies it, writes what it learned into its notes, and works by it from then on.</p><textarea id="teachText" rows="3" placeholder="Paste links or write what to learn and why"></textarea><label class="drop" style="margin-top:8px;padding:14px"><input type="file" id="teachFile"><span class="label">Add a file (PDF, book, images, text)</span><div class="picked" id="teachPicked"></div></label><div class="bar" style="margin-top:6px"><i id="teachBar"></i></div><div style="display:flex;justify-content:flex-end;margin-top:8px;gap:8px"><button id="teachSend">Give it to the seat</button></div></div></aside>
@@ -801,10 +832,45 @@ $("desk").addEventListener("click", (e) => {
 });
 $("desk").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { const card = e.target.closest(".card"); if (card && e.target.closest(".answer") && e.target.value.trim()) answerRequest(card, e.target.value.trim()); } });
 $("msg").addEventListener("keydown", (e) => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) $("send").click(); });
+const CHAT_SEEN_KEY = "bitz-office-chat-seen";
+const chatSeen = () => { try { return new Set(JSON.parse(localStorage.getItem(CHAT_SEEN_KEY) || "[]")); } catch { return new Set(); } };
+const chatOpen = () => !$("chatPanel").hidden;
+const chatJobs = () => (snap.jobs || []).filter(j => j.kind !== "work").slice(-40);
+function chatMarkSeen() { const seen = chatSeen(); for (const j of chatJobs()) if (j.reply) seen.add(j.id); localStorage.setItem(CHAT_SEEN_KEY, JSON.stringify([...seen].slice(-300))); }
+const BASE_TITLE = document.title;
 function renderJobs() {
-  const jobs = (snap.jobs || []).filter(j => j.kind !== "work").slice().reverse().slice(0, 8);
-  $("jobs").innerHTML = jobs.map(j => `<div class="card ${j.status}"><div class="meta"><span>${tbilisi(j.created)}</span><span>${j.status}</span>${j.kind === "desk" ? "<span>desk</span>" : ""}</div><div class="what">${esc(j.text).slice(0, 400)}</div>${j.reply ? `<div class="reply">${esc(j.reply)}</div>` : ""}</div>`).join("");
+  const jobs = chatJobs(), seen = chatSeen(), host = $("jobs");
+  if (chatOpen()) { chatMarkSeen(); for (const j of jobs) if (j.reply) seen.add(j.id); }
+  const unread = jobs.filter(j => j.reply && !seen.has(j.id)).length;
+  const busy = jobs.some(j => j.status === "queued" || j.status === "running");
+  const badge = $("chatBadge"); badge.textContent = unread > 99 ? "99+" : String(unread); badge.hidden = !unread;
+  $("chatFab").classList.toggle("busy", busy);
+  $("chatSub").textContent = busy ? "Gocha is working on it..." : "Give a task, ask a question, decide something. Answers come here and in Telegram.";
+  document.title = (unread ? "(" + unread + ") " : "") + BASE_TITLE;
+  const atBottom = host.scrollHeight - host.scrollTop - host.clientHeight < 60 || !host.dataset.rendered;
+  const when = (iso) => iso ? tbilisi(iso) : "";
+  host.innerHTML = jobs.length ? jobs.map(j => {
+    const me = j.kind === "desk" ? `<div class="sys" title="${esc(j.text)}">desk: ${esc(j.text).slice(0, 110)}</div>` : `<div class="msg me">${esc(j.text).slice(0, 1200)}<span class="t">${when(j.created)}</span></div>`;
+    let g = "";
+    if (j.reply) g = `<div class="msg gocha${seen.has(j.id) ? "" : " fresh"}${j.status === "error" || j.status === "failed" ? " err" : ""}">${esc(j.reply)}<span class="t">Gocha, ${when(j.finished || j.created)}</span></div>`;
+    else if (j.status === "queued") g = `<div class="msg gocha typing">queued, Gocha picks it up next</div>`;
+    else if (j.status === "running") g = `<div class="msg gocha typing">Gocha is working on it...</div>`;
+    else if (j.status === "error" || j.status === "failed") g = `<div class="msg gocha err">Something went wrong on this one. Send it again.<span class="t">${when(j.finished || j.created)}</span></div>`;
+    return me + g; }).join("") : `<div class="empty">No messages yet. Write to Gocha below.</div>`;
+  host.dataset.rendered = "1";
+  if (chatOpen() && atBottom) host.scrollTop = host.scrollHeight;
+  kaTools(host);
 }
+function chatToggle(open) {
+  const want = open === undefined ? !chatOpen() : open;
+  $("chatPanel").hidden = !want; $("chatFab").classList.toggle("open", want); $("chatFab").setAttribute("aria-expanded", want ? "true" : "false");
+  localStorage.setItem("bitz-office-chat-open", want ? "1" : "0");
+  if (want) { renderJobs(); const h = $("jobs"); h.scrollTop = h.scrollHeight; $("msg").focus(); } else renderJobs();
+}
+$("chatFab").onclick = () => chatToggle();
+$("chatClose").onclick = () => chatToggle(false);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && chatOpen() && !document.activeElement.closest("#lightbox, #calmodal, #review, #panel")) chatToggle(false); });
+if (localStorage.getItem("bitz-office-chat-open") === "1") { $("chatPanel").hidden = false; $("chatFab").classList.add("open"); $("chatFab").setAttribute("aria-expanded", "true"); }
 let msgShots = [];
 $("msgAttachBtn").onclick = () => $("msgAttach").click();
 $("msgAttach").addEventListener("change", () => { msgShots = msgShots.concat([...$("msgAttach").files]); renderShots($("msgShots"), msgShots); $("msgAttach").value = ""; });
@@ -813,7 +879,7 @@ $("msgShots").addEventListener("click", (e) => { const b = e.target.closest("[da
 $("send").onclick = async () => {
   const t = $("msg").value.trim(); if (!t && !msgShots.length) return;
   $("send").disabled = true;
-  try { const images = msgShots.length ? await uploadShots("/task/attach", msgShots) : []; await api("/task", { method: "POST", body: JSON.stringify({ text: t || "see the screenshots", images }) }); $("msg").value = ""; msgShots = []; renderShots($("msgShots"), msgShots); toast("Sent" + (images.length ? " with " + images.length + " screenshot" + (images.length > 1 ? "s" : "") : "") + ". Gocha answers here and in Telegram."); refresh(); } catch (e) { alert(e.message); }
+  try { const images = msgShots.length ? await uploadShots("/task/attach", msgShots) : []; await api("/task", { method: "POST", body: JSON.stringify({ text: t || "see the screenshots", images }) }); $("msg").value = ""; msgShots = []; renderShots($("msgShots"), msgShots); toast("Sent" + (images.length ? " with " + images.length + " screenshot" + (images.length > 1 ? "s" : "") : "") + ". Gocha answers here and in Telegram."); await refresh(); const h = $("jobs"); h.scrollTop = h.scrollHeight; } catch (e) { alert(e.message); }
   $("send").disabled = false;
 };
 function renderTasks() {
@@ -1029,6 +1095,7 @@ function boot() {
       live: { seats: { gocha: { active: true, text: "reads the board and assigns the 15:00 heartbeat" }, developer: { active: true, text: "edits project.json for BRACE" } }, events: [] },
       agenda: (() => { const t = new Date(new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tbilisi" }) + "T00:00:00"); const d = (n) => new Date(t.getTime() + n * 864e5).toLocaleDateString("en-CA"); return [{ date: d(0), kind: "content", seat: "creative", platform: "instagram", status: "brief", text: "Loop: the moment a logo becomes a system" }, { date: d(2), time: "10:30", kind: "mail", seat: "bizdev", text: "mail to contact@optio.ai (P-0004)" }, { date: d(2), kind: "desk", seat: "creative", id: "R-0004", text: "Brief for X: one lighting decision" }, { date: d(4), kind: "task", seat: "bizdev", id: "T-0111", text: "Kursi.ge: the one LinkedIn follow-up" }, { date: d(5), time: "10:15", kind: "report", seat: "analytics", text: "weekly report: where visitors came from" }, { date: d(18), kind: "holiday", seat: "", text: "Orthodox Christmas (public holiday in Georgia)" }, { date: d(40), kind: "content", seat: "creative", platform: "linkedin", status: "brief", text: "Case: BRACE in motion" }]; })(),
       requests: [{ id: "R-0001", seat: "strategist", status: "open", what: "Think of your best client so far", needs: "a sentence", created: new Date().toISOString() }, { id: "R-0004", seat: "creative", status: "open", what: "Brief: make a 6 to 10 s 9:16 loop, a single logo mark that multiplies into a grid system and back.", needs: "the piece (file) or a no", by: "2026-12-19", why: "Instagram slot Sat 19 Dec 19:00", created: new Date().toISOString() }], tasks: [], calendar: [{ date: "2026-12-19", platform: "instagram", status: "brief", title: "Loop: the moment a logo becomes a system" }], pipeline: [], log: [], jobs: [] };
+    snap.jobs = [{ id: "J-demo1", kind: "chat", text: "Zurab, please translate the new blog post", status: "done", created: new Date(Date.now() - 36e5).toISOString(), finished: new Date(Date.now() - 34e5).toISOString(), reply: "Passed to Zurab. The Georgian draft comes to your desk as a review card." }, { id: "J-demo2", kind: "desk", text: "Luka answered R-0235 (pick c)", status: "done", created: new Date(Date.now() - 18e5).toISOString(), finished: new Date(Date.now() - 17e5).toISOString(), reply: "Mariam took variant c for the C-0003 header." }, { id: "J-demo3", kind: "chat", text: "What is Dato doing today?", status: "running", created: new Date().toISOString() }];
     render(); return;
   }
   $("gate").hidden = !!token; $("app").hidden = !token; $("who").textContent = token ? "signed in" : "";
