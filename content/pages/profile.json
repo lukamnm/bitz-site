@@ -1,6 +1,6 @@
 {
   "en": {
-    "lead": "Bitz is my one-person design studio. I'm Luka Gabidzashvili, a full-stack designer with 10+ years of experience. I make branding, 3D, animation, UI/UX and websites. I work fluently with AI tools and modern technologies.",
+    "lead": "Bitz is my one-person design studio. I'm Luka Gabidzashvili, a full-stack designer with 10+ years of experience. I make branding, 3D, animation, UI/UX and websites. I work fluently with AI tools and modern technologies. I design websites and set them up so you can edit them yourself in an admin. Changing a text or adding a project does not need me. I read and fix frontend code. I do not build backends or payment systems. This site works that way: two languages, edited in an admin.",
     "meta": "Adobe Certified Professional - full-stack designer",
     "links": [
       {
@@ -26,7 +26,7 @@
     ]
   },
   "ka": {
-    "lead": "Bitz ჩემი ერთკაციანი დიზაინ სტუდიაა. მე ლუკა გაბიძაშვილი ვარ, full-stack დიზაინერი 10+ წლიანი გამოცდილებით. ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას, UI/UX და ვებგვერდებს. თავისუფლად ვმუშაობ AI ხელსაწყოებთან და თანამედროვე ტექნოლოგიებთან.",
+    "lead": "Bitz ჩემი ერთკაციანი დიზაინ სტუდიაა. მე ლუკა გაბიძაშვილი ვარ, full-stack დიზაინერი 10+ წლიანი გამოცდილებით. ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას, UI/UX და ვებგვერდებს. თავისუფლად ვმუშაობ AI ხელსაწყოებთან და თანამედროვე ტექნოლოგიებთან. ვაკეთებ ვებ დიზაინს და საიტს ისე ვაწყობ, რომ ადმინში თავად შეძლოთ მისი რედაქტირება. ტექსტის შესაცვლელად ან ახალი პროექტის დასამატებლად მე არ დაგჭირდებით. ფრონტენდის კოდს ვკითხულობ და ვასწორებ. ბექენდსა და გადახდის სისტემებს არ ვაკეთებ. ეს საიტიც ასე მუშაობს: ორ ენაზეა და ადმინიდან იმართება.",
     "meta": "Adobe Certified Professional, full‑stack დიზაინერი",
     "links": [
       {
