@@ -488,8 +488,17 @@ function bake(c) {
   x.font = `400 ${tf}px Moncero, Inter, system-ui, sans-serif`;
   x.letterSpacing = `${-0.05 * tf}px`;
   const maxW = cw - 2 * m - 0.09 * cw;
-  let title = T(c.p).title; while (x.measureText(title).width > maxW && title.length > 4) title = title.slice(0, -2).trimEnd() + '…';
-  x.fillText(title, m, ch - m);
+  // a title that does not fit on one line wraps to a second line (Georgian is wider than English, T-0332); only a title longer than two lines is cut with an ellipsis
+  const words = String(T(c.p).title).split(/\s+/), lines = [''];
+  for (const w of words) {
+    const cur = lines[lines.length - 1], tryLine = cur ? cur + ' ' + w : w;
+    if (!cur || x.measureText(tryLine).width <= maxW) lines[lines.length - 1] = tryLine;
+    else if (lines.length < 2) lines.push(w);
+    else lines[1] = tryLine;
+  }
+  for (let i = 0; i < lines.length; i++) while (x.measureText(lines[i]).width > maxW && lines[i].length > 4) lines[i] = lines[i].slice(0, -2).trimEnd() + '…';
+  const lh = 1.18 * tf;
+  lines.forEach((ln, i) => x.fillText(ln, m, ch - m - (lines.length - 1 - i) * lh));
   x.shadowBlur = 0;                            // the arrow disc is drawn by the shader (it animates on hover)
   const u = c.mesh.material.uniforms;
   if (!c.tex) {
