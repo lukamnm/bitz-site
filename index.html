@@ -227,10 +227,8 @@ window.bitzLoader = (() => {
 <!-- all shots (/shots/): a white sheet over the dimmed strip listing every clip by group, a 4:5 still that loops silently on hover;
      a tile opens the viewer on that clip. Doors: the last bubble of the row and the grid button in the viewer's band -->
 <section id="shotsList" class="slist" inert aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="slistTitle">
-  <div class="slistIn">
-    <header class="slistHead"><h2 id="slistTitle"></h2><span class="cnt" id="slistKicker"></span></header>
-    <div id="slistBody"></div>
-  </div>
+  <header class="slistHead"><h2 id="slistTitle"></h2><span class="cnt" id="slistKicker"></span></header>
+  <ul id="slistBody"></ul>
   <button id="slistClose" class="xbtn" aria-label="Close"><span class="pill"></span><span class="mk"><i></i><i></i></span></button>
 </section>
 

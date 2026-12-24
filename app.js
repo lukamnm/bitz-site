@@ -791,7 +791,7 @@ function setHover(i, canvas) {
 function bindInput(canvas) {
   let wheelAcc = 0, wheelT = 0;
   addEventListener('wheel', e => {                 // anywhere on the home page, not only over the canvas (the corner labels sit on top)
-    if (S.open !== null || story.open) return;
+    if (S.open !== null || story.open || slist.open) return;
     e.preventDefault();
     // one mouse notch = half a card (the reference does a full card; Luka wanted two notches per card). Notch deltas differ by
     // mouse and OS (100 or 150 px here), so a notch is counted as an event, and trackpad crumbs accumulate to the same 40 px gate
@@ -916,7 +916,7 @@ function stackFrame(now) {
   requestAnimationFrame(stackFrame);
 }
 function bindStack(ul) {
-  const locked = () => S.open !== null || hole.open || story.open;
+  const locked = () => S.open !== null || hole.open || story.open || slist.open;
   ul.addEventListener('pointerdown', e => {
     if (locked() || (e.pointerType === 'mouse' && e.button !== 0)) return;
     M.drag = { y: e.clientY, s0: M.s, id: e.pointerId, pts: [[e.timeStamp, e.clientY]] }; M.v = 0; M.sT = M.s; M.moved = 0;
@@ -1986,17 +1986,16 @@ const slistEl = $('#shotsList');
 function fillList() {
   const G = shotsData.groups, n = G.reduce((a, g) => a + g.items.length, 0);
   $('#slistTitle').textContent = UI[lang].shotsAll; $('#slistKicker').textContent = `${n} ${UI[lang].clips}`;
-  $('#slistBody').innerHTML = G.map((g, gi) => `<section class="sgrp"><h3>${g.bubble?.img ? `<img src="${g.bubble.img}" alt="">` : ''}${L(g.label)}<span>${g.items.length}</span></h3><ul>`
-    + g.items.map((it, ii) => `<li><button type="button" class="tile${story.open && story.g === gi && story.i === ii ? ' now' : ''}" data-g="${gi}" data-i="${ii}">`
-      + `<span class="tv">${it.tile?.img ? `<img src="${it.tile.img}" alt="" loading="lazy">` : ''}${it.tile?.loop ? `<video muted loop playsinline preload="none" data-src="${it.tile.loop}"></video>` : ''}</span>`
-      + `<span class="tt">${L(it.title) || L(g.title)}</span></button></li>`).join('') + `</ul></section>`).join('');
+  $('#slistBody').innerHTML = G.flatMap((g, gi) => g.items.map((it, ii) => `<li><button type="button" class="tile${story.open && story.g === gi && story.i === ii ? ' now' : ''}" data-g="${gi}" data-i="${ii}">`
+    + `<span class="tv">${it.tile?.img ? `<img src="${it.tile.img}" alt="" loading="lazy">` : ''}${it.tile?.loop ? `<video muted loop playsinline preload="none" data-src="${it.tile.loop}"></video>` : ''}</span>`
+    + `<span class="tt">${L(it.title) || L(g.title)}</span></button></li>`)).join('');
   for (const b of slistEl.querySelectorAll('.tile')) {                 // the still gives way to the loop on hover, as on the bubbles
     const v = b.querySelector('video'); if (!v) continue;
     b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || RM) return; if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().then(() => b.classList.add('live')).catch(() => {}); });
     b.addEventListener('pointerleave', () => { b.classList.remove('live'); setTimeout(() => { if (!b.classList.contains('live')) v.pause(); }, 400); });
   }
 }
-function openList(on = true) {
+function openList(on = true, then = null) {                             // then: what opens next (a clip), so the corners stay away in between
   if (on === slist.open || slist.busy) return;
   const D = RM ? 0 : 1;
   if (on) {
@@ -2004,19 +2003,21 @@ function openList(on = true) {
     if (S.hover >= 0) setHover(-1, $('#gl'));
     if (story.open) vid.pause();
     slistEl.classList.add('on'); slistEl.removeAttribute('inert'); slistEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
-    $('#slistBody').scrollTop = 0;
-    gsap.fromTo('.slistIn', { y: 40, scale: 0.96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.7 * D, ease: 'expo.out', overwrite: 'auto' });
-    gsap.fromTo('#slistClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6 * D, ease: 'back.out(2)', delay: 0.25 * D, overwrite: 'auto' });
+    slistEl.scrollTop = 0;
+    gsap.fromTo(slistEl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 * D, ease: 'power2.out', overwrite: 'auto' });
+    if (!RM) gsap.fromTo('#slistBody .tile', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03, delay: 0.1, overwrite: 'auto' });
+    gsap.fromTo('#slistClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6 * D, ease: 'back.out(2)', delay: 0.2 * D, overwrite: 'auto' });
     gsap.to('.nav', { opacity: 0, duration: 0.35 * D, overwrite: 'auto' });
     syncUrl();
     return;
   }
   slist.busy = true;
   gsap.to('#slistClose', { scale: 0, rotation: 90, duration: 0.3 * D, ease: 'power2.in', overwrite: 'auto' });
-  gsap.to('.slistIn', { y: 30, scale: 0.97, autoAlpha: 0, duration: 0.4 * D, ease: 'power2.in', overwrite: 'auto', onComplete: () => {
+  gsap.to(slistEl, { autoAlpha: 0, duration: 0.35 * D, ease: 'power2.in', overwrite: 'auto', onComplete: () => {
     slist.open = false; slist.busy = false;
     slistEl.classList.remove('on'); slistEl.setAttribute('inert', ''); slistEl.setAttribute('aria-hidden', 'true'); document.body.classList.toggle('lock', story.open);
     for (const v of slistEl.querySelectorAll('video')) v.pause();
+    if (then) { then(); return; }
     if (story.open) vid.play().catch(() => {});
     gsap.to('.nav', { opacity: story.open ? 0 : 1, duration: 0.5 * D, overwrite: 'auto' });
     syncUrl();
@@ -2024,8 +2025,7 @@ function openList(on = true) {
 }
 function pickShot(gi, ii) {                                             // a tile: the viewer on that clip (jump when it is already open)
   if (story.open) { openList(false); showShot(gi, ii); return; }
-  openList(false);
-  setTimeout(() => { if (S.open === null && !hole.open) openStory(gi, undefined, ii); }, RM ? 0 : 420);
+  openList(false, () => { if (S.open === null && !hole.open) openStory(gi, undefined, ii); syncUrl(); });   // the address goes back to the page under the viewer
 }
 $('#slistBody').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) pickShot(+t.dataset.g, +t.dataset.i); });
 $('#slistClose').addEventListener('click', () => openList(false));
