@@ -2004,7 +2004,7 @@ function openList(on = true, then = null) {                             // then:
     if (S.hover >= 0) setHover(-1, $('#gl'));
     if (story.open) vid.pause();
     slistEl.classList.add('on'); slistEl.removeAttribute('inert'); slistEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
-    slistEl.scrollTop = 0;
+    $('#slistBody').scrollTop = 0;
     gsap.fromTo(slistEl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 * D, ease: 'power2.out', overwrite: 'auto' });
     if (!RM) gsap.fromTo('#slistBody .tile', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03, delay: 0.1, overwrite: 'auto' });
     gsap.fromTo('#slistClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6 * D, ease: 'back.out(2)', delay: 0.2 * D, overwrite: 'auto' });
