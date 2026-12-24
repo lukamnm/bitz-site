@@ -68,7 +68,7 @@ window.BITZ_ANALYTICS = { ga4: 'G-8FL7DF2ZR0', clarity: 'zvnjz58yce' };
   gtag('config', A.ga4, Object.assign({ page_location: landing }, common()));
   const g = document.createElement('script'); g.async = true; g.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(A.ga4); document.head.appendChild(g);
   const ev = (name, params) => gtag('event', name, Object.assign({}, common(), params || {}));
-  const VIEW = { portfolio: 'project_view', stories: 'story_view', blog: 'blog_view', about: 'profile_view', contact: 'contact_view' };
+  const VIEW = { portfolio: 'project_view', stories: 'story_view', blog: 'blog_view', shots: 'shots_view', about: 'profile_view', contact: 'contact_view' };
   let last = null;
   const view = () => { const p = page(); if (p.rel === last) return; last = p.rel; if (VIEW[p.section]) ev(VIEW[p.section], { section: p.section, item: p.item }); };
   view();
@@ -77,6 +77,7 @@ window.BITZ_ANALYTICS = { ga4: 'G-8FL7DF2ZR0', clarity: 'zvnjz58yce' };
   document.addEventListener('click', (e) => { try {
     const a = e.target.closest('a[href]'), b = e.target.closest('button'), p = page();
     if (b && b.id === 'langBtn') return ev('lang_switch', { to: p.lang === 'ka' ? 'en' : 'ka' });
+    if (b && (b.id === 'shotGrid' || (b.classList.contains('all') && b.closest('#shotsNav')))) return ev('shot_list', { from: p.section });
     if (b && b.closest('#shotsNav')) return ev('shot_nav', { from: p.section });
     const ui = (a || b) && (a || b).dataset.ui; if (ui) ev('nav_click', { nav: ui, from: p.section });
     if (!a) return; const href = a.getAttribute('href') || '';
@@ -217,12 +218,21 @@ window.bitzLoader = (() => {
     <button type="button" class="storyTap next" id="shotNext" aria-label="Next shot"></button>
     <div class="storyBand">
       <div class="storyBar" id="storyBar"></div>
-      <div class="storyRow"><img id="storyRing" alt=""><span id="storyGroup"></span><span id="shotTitle"></span><button type="button" id="shotMute" aria-label="Sound" aria-pressed="false"><i class="on">&#9834;</i><i class="off">&#9834;&#824;</i></button></div>
+      <div class="storyRow"><img id="storyRing" alt=""><span id="storyGroup"></span><span id="shotTitle"></span><button type="button" id="shotGrid" aria-label="All shots" title="All shots"><i><b></b><b></b><b></b><b></b></i></button><button type="button" id="shotMute" aria-label="Sound" aria-pressed="false"><i class="on">&#9834;</i><i class="off">&#9834;&#824;</i></button></div>
     </div>
   </div>
   <video id="shotVid" playsinline></video>
   <button id="storyClose" class="xbtn" aria-label="Close shots"><span class="pill"></span><span class="mk"><i></i><i></i></span></button>
 </div>
+<!-- all shots (/shots/): a white sheet over the dimmed strip listing every clip by group, a 4:5 still that loops silently on hover;
+     a tile opens the viewer on that clip. Doors: the last bubble of the row and the grid button in the viewer's band -->
+<section id="shotsList" class="slist" inert aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="slistTitle">
+  <div class="slistIn">
+    <header class="slistHead"><h2 id="slistTitle"></h2><span class="cnt" id="slistKicker"></span></header>
+    <div id="slistBody"></div>
+  </div>
+  <button id="slistClose" class="xbtn" aria-label="Close"><span class="pill"></span><span class="mk"><i></i><i></i></span></button>
+</section>
 
 <div id="dim"></div>
 <img id="ghost" alt="">

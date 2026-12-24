@@ -240,7 +240,7 @@ collections:
         file: content/pages/seo.json
         format: json
         i18n: true
-        description: What Google and link previews show for the home page, the blog list, Profile and Contact. Projects and posts have their own in "Search and sharing".
+        description: What Google and link previews show for the home page, the blog list, the shots list, Profile and Contact. Projects and posts have their own in "Search and sharing".
         fields:
           - name: home
             label: Home page
@@ -252,6 +252,14 @@ collections:
               - { name: og, label: 'Share image (1200x630)', widget: image, i18n: true, required: false, media_folder: /assets/img, public_folder: /assets/img, hint: 'Optional. Shown when the page is shared. Empty: the Georgian page uses the English image, then the default cover.' }
           - name: blog
             label: Blog list
+            widget: object
+            i18n: true
+            fields:
+              - { name: title, label: Search title, widget: string, i18n: true }
+              - { name: description, label: Search description, widget: text, i18n: true }
+              - { name: og, label: 'Share image (1200x630)', widget: image, i18n: true, required: false, media_folder: /assets/img, public_folder: /assets/img, hint: 'Optional. Shown when the page is shared. Empty: the Georgian page uses the English image, then the default cover.' }
+          - name: shots
+            label: Shots list
             widget: object
             i18n: true
             fields:

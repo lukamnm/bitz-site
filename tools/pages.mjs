@@ -3,7 +3,7 @@
 // and a readable text version of its content in <main id="doc"> (for search engines, link previews, screen readers and no-JS).
 // The same app boots on every page and opens what the address names. Addresses match the WordPress site they replace:
 //   /  /ge/  /portfolio/<slug>/  /ge/portfolio/<slug>/  /blog/yyyy/mm/dd/<slug>/  /ge/yyyy/mm/dd/<ka-slug>/
-//   /stories/  /ge/stories/  /about/  /ge/about/  /contact/  /ge/contact/
+//   /stories/  /ge/stories/  /shots/  /ge/shots/  /about/  /ge/about/  /contact/  /ge/contact/
 // Also: sitemap.xml (with hreflang pairs and images), robots.txt, 404.html and an .htaccess that serves it.
 // usage: node tools/pages.mjs <stagedDir>   (run by tools/stage.js after the asset stamps)
 import fs from 'node:fs';
@@ -13,7 +13,7 @@ import { ORIGIN, BASE, INDEX } from './site.mjs';
 const OUT = path.resolve(process.argv[2] || '');
 if (!process.argv[2] || !fs.existsSync(path.join(OUT, 'index.html'))) { console.error('usage: node tools/pages.mjs <stagedDir with index.html>'); process.exit(1); }
 const J = f => JSON.parse(fs.readFileSync(path.join(OUT, 'data', f), 'utf8'));
-const projects = J('projects.json'), stories = J('stories.json'), overlays = J('profile.json'), site = J('site.json');
+const projects = J('projects.json'), stories = J('stories.json'), overlays = J('profile.json'), site = J('site.json'), shots = J('shots.json');
 const taxonomy = fs.existsSync(path.join(OUT, 'data', 'taxonomy.json')) ? J('taxonomy.json') : {};   // English category name -> Georgian name
 const KA_MONTHS = ['იანვარი', 'თებერვალი', 'მარტი', 'აპრილი', 'მაისი', 'ივნისი', 'ივლისი', 'აგვისტო', 'სექტემბერი', 'ოქტომბერი', 'ნოემბერი', 'დეკემბერი'];
 const catL = (c, L) => (L === 'ka' && taxonomy[c]) || c;
@@ -25,8 +25,8 @@ const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').re
 const abs = p => (/^https?:/.test(p) ? p : ORIGIN + BASE + String(p || '').replace(/^\/+/, ''));
 const short = t => String(t || '').replace(/\s*\|\s*[^|]*$/, '');                      // "Title | Bitz" -> "Title"
 const pick = (o, L) => (o && typeof o === 'object' && !Array.isArray(o) ? (L === 'ka' ? o.ge || o.en : o.en) : o);
-const W = { en: { work: 'Featured work', all: 'All projects', blog: 'Blog', profile: 'Profile', contact: 'Contact', client: 'Client', year: 'Year', live: 'View the live project', more: 'More projects', lang: 'ქართული', home: 'Home', posts: 'Latest posts' },
-            ka: { work: 'რჩეული ნამუშევრები', all: 'ყველა პროექტი', blog: 'ბლოგი', profile: 'პროფილი', contact: 'კონტაქტი', client: 'კლიენტი', year: 'წელი', live: 'პროექტის ნახვა', more: 'სხვა პროექტები', lang: 'English', home: 'მთავარი', posts: 'ბოლო ჩანაწერები' } };
+const W = { en: { work: 'Featured work', all: 'All projects', blog: 'Blog', shots: 'Shots', profile: 'Profile', contact: 'Contact', client: 'Client', year: 'Year', live: 'View the live project', more: 'More projects', lang: 'ქართული', home: 'Home', posts: 'Latest posts' },
+            ka: { work: 'რჩეული ნამუშევრები', all: 'ყველა პროექტი', blog: 'ბლოგი', shots: 'კლიპები', profile: 'პროფილი', contact: 'კონტაქტი', client: 'კლიენტი', year: 'წელი', live: 'პროექტის ნახვა', more: 'სხვა პროექტები', lang: 'English', home: 'მთავარი', posts: 'ბოლო ჩანაწერები' } };
 const pre = L => (L === 'ka' ? 'ge/' : '');
 const kaOf = { project: p => p.url.ge, post: s => s.url.ge };
 
@@ -106,7 +106,7 @@ function head(pg) {
 const a = (href, text) => `<a href="${esc(href || './')}" tabindex="-1">${esc(text)}</a>`;   // "" would mean "this page" under <base>: the home is "./"
 function siteNav(L, pg) {
   const w = W[L], other = pg.alt[L === 'ka' ? 'en' : 'ka'];
-  return `<nav aria-label="bitz"><ul><li>${a(pre(L), w.home)}</li><li>${a(pre(L) + 'stories/', w.blog)}</li><li>${a(pre(L) + 'about/', w.profile)}</li><li>${a(pre(L) + 'contact/', w.contact)}</li>`
+  return `<nav aria-label="bitz"><ul><li>${a(pre(L), w.home)}</li><li>${a(pre(L) + 'stories/', w.blog)}</li><li>${a(pre(L) + 'shots/', w.shots)}</li><li>${a(pre(L) + 'about/', w.profile)}</li><li>${a(pre(L) + 'contact/', w.contact)}</li>`
     + (other != null ? `<li lang="${L === 'ka' ? 'en' : 'ka'}">${a(other, w.lang)}</li>` : '') + '</ul></nav>';
 }
 // a section's text is one string (projects) or a list of paragraphs (blog posts; "• " marks a list item)
@@ -137,6 +137,15 @@ for (const L of ['en', 'ka']) {
     ld: [person(L), { '@type': 'Blog', url: abs(pre(L) + 'stories/'), name: short(bp.title), inLanguage: L, author: { '@id': people['@id'] },
       blogPost: list.map(s => ({ '@type': 'BlogPosting', headline: Sx(s, L).title, url: abs(L === 'ka' ? s.url.ge : s.url.en), datePublished: s.date })) }],
     doc: `<h1>${esc(short(bp.title))}</h1><p>${esc(bp.description)}</p><ul>${list.map(s => `<li><article><h2>${a(L === 'ka' ? s.url.ge : s.url.en, Sx(s, L).title)}</h2><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(Sx(s, L).excerpt)}</p></article></li>`).join('')}</ul>` });
+  // shots list: every clip by group (the clips themselves play in the app)
+  if (site.pages.shots && shots.groups?.length) {
+    const hp = sitePage('shots', L), G = shots.groups, gl = (g, k) => pick(g[k], L) || g[k].en;
+    pages.push({ path: pre(L) + 'shots/', lang: L, alt: { en: 'shots/', ka: 'ge/shots/' }, type: 'website', title: hp.title, description: hp.description, image: ogOf('shots', L) || G[0].bubble?.img || cover(featured[0] || projects[0]),
+      images: [ogOf('shots', L), ...G.flatMap(g => g.items.map(it => it.tile?.img))].filter(Boolean),
+      ld: [person(L), { '@type': 'CollectionPage', url: abs(pre(L) + 'shots/'), name: short(hp.title), inLanguage: L, about: { '@id': people['@id'] },
+        hasPart: G.flatMap(g => g.items.map(it => ({ '@type': 'VideoObject', name: pick(it.title, L) || it.title.en || gl(g, 'title'), thumbnailUrl: it.tile?.img ? abs(it.tile.img) : undefined, contentUrl: abs(it.video.mp4 || it.video.webm), genre: gl(g, 'label') }))) }],
+      doc: `<h1>${esc(short(hp.title))}</h1><p>${esc(hp.description)}</p>` + G.map(g => `<section><h2>${esc(gl(g, 'title'))}</h2><ul>${g.items.map(it => `<li>${esc(pick(it.title, L) || it.title.en || gl(g, 'title'))}</li>`).join('')}</ul></section>`).join('') });
+  }
   // profile + contact
   for (const [key, ov] of [['about', 'profile'], ['contact', 'contact']]) {
     const o = overlays[ov], t = sitePage(key, L);

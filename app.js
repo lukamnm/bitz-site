@@ -66,6 +66,7 @@ function parseRoute(path) {
   if (st) return { kind: 'post', p: st, lang: st.url.ge === p ? 'ge' : 'en' };
   const rest = ge ? p.slice(3) : p, L = ge ? 'ge' : 'en';
   if (rest === 'stories/') return { kind: 'blog', lang: L };
+  if (rest === 'shots/') return { kind: 'shots', lang: L };
   if (rest === 'about/') return { kind: 'about', lang: L };
   if (rest === 'contact/') return { kind: 'contact', lang: L };
   return { kind: 'home', lang: L, unknown: rest !== '' };
@@ -74,7 +75,7 @@ const route0 = (draft0 && mergeDraft(draft0)) || parseRoute(here());
 const pre = () => (lang === 'ge' ? 'ge/' : '');
 function urlFor(r) {
   if (r.kind === 'project' || r.kind === 'post') return (lang === 'ge' && r.p.url.ge) || r.p.url.en;
-  return pre() + ({ blog: 'stories/', about: 'about/', contact: 'contact/' }[r.kind] || '');
+  return pre() + ({ blog: 'stories/', shots: 'shots/', about: 'about/', contact: 'contact/' }[r.kind] || '');
 }
 function headFor(r) {
   const k = lang === 'ge' ? 'ge' : 'en';
@@ -82,7 +83,7 @@ function headFor(r) {
     const s = (k === 'ge' && r.p.i18n?.ge?.seo?.title ? r.p.i18n.ge.seo : null) || r.p.seo || {}, t = T(r.p);
     return { title: s.title || `${t.title} | bitz`, description: s.description || t.blurb || '' };
   }
-  const key = { blog: 'blog', about: 'about', contact: 'contact' }[r.kind] || 'home', pg = site?.pages?.[key];
+  const key = { blog: 'blog', shots: 'shots', about: 'about', contact: 'contact' }[r.kind] || 'home', pg = site?.pages?.[key];
   return (pg && (pg[k] || pg.en)) || { title: document.title, description: '' };
 }
 let routing = false;                        // true while the app follows an address (back / forward), so it does not write one back
@@ -99,8 +100,8 @@ function setHead(r) {
 // ---------------------------------------------------------------- language: EN / GE (Georgian texts come from the old /ge/ site, per project under i18n.ge)
 // the address decides (/ge/... is Georgian); the remembered choice no longer overrides a page someone linked to
 let lang = route0.lang === 'ge' ? 'ge' : 'en';
-const UI = { en: { profile: 'Profile', featured: 'Featured', stories: 'Blog', contact: 'Contact', lang: 'GE' },
-             ge: { profile: 'პროფილი', featured: 'რჩეული', stories: 'ბლოგი', contact: 'კონტაქტი', lang: 'EN' } };
+const UI = { en: { profile: 'Profile', featured: 'Featured', stories: 'Blog', contact: 'Contact', lang: 'GE', shotsAll: 'All shots', clips: 'clips' },
+             ge: { profile: 'პროფილი', featured: 'რჩეული', stories: 'ბლოგი', contact: 'კონტაქტი', lang: 'EN', shotsAll: 'ყველა კლიპი', clips: 'კლიპი' } };
 const T = p => {                                     // the project's texts in the current language, falling back to English field by field
   const g = lang === 'ge' ? p.i18n?.ge : null;
   return { title: g?.title || p.title, blurb: g?.blurb || p.blurb, sections: (g?.sections && g.sections.length) ? g.sections : p.sections };
@@ -110,6 +111,7 @@ function applyLang() {
   for (const el of document.querySelectorAll('[data-ui]')) el.textContent = (hole.open && hole.what === el.dataset.ui) ? UI[lang].close : UI[lang][el.dataset.ui];
   if (hole.open) fillDisc(hole.what);
   if (typeof shotLabels === 'function') shotLabels();
+  if (slist.open) fillList();
   const b = document.getElementById('langBtn'); b.textContent = UI[lang].lang; b.setAttribute('lang', lang === 'ge' ? 'en' : 'ka');
   $('#home').setAttribute('href', pre() || './');                    // the corner links are real addresses in the current language
   $('a[data-ui="profile"]').setAttribute('href', pre() + 'about/');
@@ -145,7 +147,8 @@ window.__errs = []; addEventListener('error', e => __errs.push(String(e.message)
 const TRAIL = { size: 256, diss: 4, diffuse: 40, rad: 0.04, warp: -0.045, shade: -1.2, edge: [0.22, 0.5], move0: 0.025, moveN: 0.08, follow: 7, fade: 4 };   // the reference's RUNTIME values (syncBall: $0=4 for decay and fade, bB=.04, SB=-.045, MB=-1.2, TB/EB .22/.5); the field decays fast so the bump stays compact under the pointer and reads as a lit lens, not a smear
 let sceneRT, trailRT = [], trailSide = 0, trailMat, trailScene, postMat, postScene, postCam;
 const ball = { tx: 0, ty: 0, sx: 0, sy: 0, e: 0, seen: false };
-const hole = { p: 0, s: -0.1, m: 1, from: null, open: false, what: null };   // Profile / Contact / Shots overlay state (reference: p 0..1, squash eases -0.1 -> 0 as it opens)
+const hole = { p: 0, s: -0.1, m: 1, from: null, open: false, what: null };
+const slist = { open: false, busy: false };                      // the "all shots" sheet (/shots/)   // Profile / Contact / Shots overlay state (reference: p 0..1, squash eases -0.1 -> 0 as it opens)
 const disc = document.getElementById('disc');
 const QUAD_VERT = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const TRAIL_FRAG = /* glsl */`
@@ -830,6 +833,7 @@ function bindInput(canvas) {
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('pointerleave', () => { if (!S.drag) setHover(-1, canvas); });
   addEventListener('keydown', e => {
+    if (slist.open) { if (e.key === 'Escape') openList(false); return; }
     if (story.open) { if (e.key === 'Escape') closeStory(); if (e.key === 'ArrowRight') showShot(story.g, story.i + 1); if (e.key === 'ArrowLeft') showShot(story.g, story.i - 1); return; }
     if (e.target.matches?.('input, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }   // typing in the form: Escape leaves the field, arrows stay in the text
     if (e.key === 'Escape' && hole.open) return openHole(false);
@@ -1504,7 +1508,7 @@ function bindCloseFx(b) {
       .to(mk, { scale: 1, duration: d(0.3), ease: 'power2.out' }, 0);
   });
 }
-bindCloseFx($('#close')); bindCloseFx($('#storyClose'));
+bindCloseFx($('#close')); bindCloseFx($('#storyClose')); bindCloseFx($('#slistClose'));
 
 // ---------------------------------------------------------------- mode toggle: Featured <-> Blog. The hole swallows the strip (the reference's
 // Featured / Full switch opens the hole over the centre card), the strip is rebuilt while the frame is dark, and the hole lets go again
@@ -1733,11 +1737,12 @@ $('#home').addEventListener('click', e => {             // the logo reloads the 
 
 // the address the current state stands for, and following an address (first load, back / forward)
 function currentRoute() {
+  if (slist.open) return { kind: 'shots' };
   if (S.open !== null && S.open >= 0) { const p = items()[S.open]; if (p) return { kind: p.story ? 'post' : 'project', p }; }
   if (hole.open && (hole.what === 'profile' || hole.what === 'contact')) return { kind: hole.what === 'profile' ? 'about' : 'contact' };
   return { kind: mode === 'stories' ? 'blog' : 'home' };
 }
-const idle = () => new Promise(res => { const t = () => (busy || swapping || story.busy || gsap.isTweening(hole) ? requestAnimationFrame(t) : res()); t(); });
+const idle = () => new Promise(res => { const t = () => (busy || swapping || story.busy || slist.busy || gsap.isTweening(hole) ? requestAnimationFrame(t) : res()); t(); });
 const wait = ms => new Promise(r => setTimeout(r, RM ? 0 : ms));
 async function follow(r) {
   routing = true;
@@ -1745,11 +1750,12 @@ async function follow(r) {
     if (r.lang && r.lang !== lang) setLang(r.lang);
     await idle();
     if (story.open) { closeStory(); await idle(); }
+    if (slist.open && r.kind !== 'shots') { openList(false); await idle(); }
     const same = (S.open !== null && S.open >= 0 && (r.kind === 'project' || r.kind === 'post') && items()[S.open] === r.p);
     if (S.open !== null && !same) { closeProject(); await idle(); }
     const holeWant = r.kind === 'about' ? 'profile' : r.kind === 'contact' ? 'contact' : null;
     if (hole.open && hole.what !== holeWant) { openHole(false); await idle(); }
-    const m = r.kind === 'blog' || r.kind === 'post' ? 'stories' : r.kind === 'about' || r.kind === 'contact' ? mode : 'featured';
+    const m = r.kind === 'blog' || r.kind === 'post' ? 'stories' : r.kind === 'about' || r.kind === 'contact' || r.kind === 'shots' ? mode : 'featured';
     if (r.kind === 'project' && !r.p.featured && !extra.has(r.p.slug)) { extra.add(r.p.slug); if (m === mode) { if (S.mobile) buildStack(); else buildRing(); } }
     if (m !== mode) { setMode(m); await idle(); }
     if ((r.kind === 'project' || r.kind === 'post') && !same) {
@@ -1761,6 +1767,7 @@ async function follow(r) {
       }
     }
     if (holeWant && !(hole.open && hole.what === holeWant)) openHole(true, holeWant);
+    if (r.kind === 'shots' && !slist.open) openList(true);
   } finally { routing = false; setHead(currentRoute()); }
 }
 addEventListener('popstate', () => follow(parseRoute(here())));
@@ -1788,7 +1795,10 @@ function buildShotNav() {
   nav.innerHTML = shotsData.groups.map((g, i) => `<button type="button" class="bub${seen[g.title.en] === shotSig(g) ? ' seen' : ''}" data-g="${i}">`
     + `<svg class="rim" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" pathLength="100"/></svg>`
     + `<span class="face">${g.bubble?.img ? `<img src="${g.bubble.img}" alt="">` : ''}${g.bubble?.loop ? `<video muted loop playsinline preload="none" data-src="${g.bubble.loop}"></video>` : ''}</span>`
-    + `<span class="lbl" data-shot-label="${i}">${g.label.en}</span></button>`).join('');
+    + `<span class="lbl" data-shot-label="${i}">${g.label.en}</span></button>`).join('')
+    + `<button type="button" class="bub all" data-all="1" aria-label="All shots">`
+    + `<svg class="rim" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48.5" pathLength="100"/></svg>`
+    + `<span class="face"><i class="gr"><b></b><b></b><b></b><b></b></i></span><span class="lbl" data-ui="shotsAll">${UI[lang].shotsAll}</span></button>`;   // the last bubble: every clip on one sheet
   for (const b of nav.querySelectorAll('.bub')) {
     const v = b.querySelector('video'); if (!v) continue;
     b.addEventListener('pointerenter', e => {
@@ -1802,7 +1812,7 @@ function buildShotNav() {
   if (!RM) gsap.fromTo('.bub .rim circle', { strokeDashoffset: 100 }, { strokeDashoffset: 0, duration: 1.1, ease: 'power3.inOut', stagger: 0.12, delay: 0.6 });
 }
 buildShotNav();
-$('#shotsNav').addEventListener('click', e => { const b = e.target.closest('.bub'); if (!b || S.open !== null || hole.open || swapping) return; openStory(+b.dataset.g, b); });
+$('#shotsNav').addEventListener('click', e => { const b = e.target.closest('.bub'); if (!b || S.open !== null || hole.open || swapping) return; if (b.dataset.all) return openList(true); openStory(+b.dataset.g, b); });
 function shotLabels() { for (const el of document.querySelectorAll('[data-shot-label]')) el.textContent = L(shotsData.groups[+el.dataset.shotLabel].label); }
 // the sheet's target rect in CSS px, centred; the clip rect inside it
 function storyRects() {
@@ -1866,10 +1876,10 @@ function showShot(gi, ii, keepTime = false) {
 vid.addEventListener('timeupdate', () => { const seg = bar.children[story.i]; if (seg && vid.duration) seg.style.setProperty('--p', (vid.currentTime / vid.duration).toFixed(3)); });
 vid.addEventListener('ended', () => { if (story.open) showShot(story.g, story.i + 1); });
 function bubbleRect(gi) { return document.querySelector(`.bub[data-g="${gi}"]`)?.getBoundingClientRect(); }
-function openStory(gi, fromEl) {
+function openStory(gi, fromEl, ii = 0) {
   if (story.busy) return;
-  if (story.open) return showShot(gi, 0);
-  if (S.mobile) return openStoryM(gi, fromEl);
+  if (story.open) return showShot(gi, ii);
+  if (S.mobile) return openStoryM(gi, fromEl, ii);
   storyGL(); if (!story.sheet) return;
   story.open = true; story.busy = true;
   if (S.hover >= 0) setHover(-1, $('#gl'));
@@ -1892,11 +1902,11 @@ function openStory(gi, fromEl) {
     .to(story, { rad: radEnd, duration: 0.8 * D, ease: 'expo.out' }, 0.08 * D)
     .to(vid, { opacity: 1, scale: 1, duration: 0.5 * D, ease: 'power2.out' }, 0.5 * D)
     .fromTo('#storyClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6 * D, ease: 'back.out(2)' }, 0.5 * D);
-  showShot(gi, 0);
+  showShot(gi, ii);
   if (RM) tl.progress(1);
 }
 // phones: a DOM sheet grows out of the bubble (a circle) into the white card, and goes back into it on close
-function openStoryM(gi, fromEl) {
+function openStoryM(gi, fromEl, ii = 0) {
   story.open = true; story.busy = true;
   document.body.classList.add('lock'); storyEl.classList.add('on'); storyEl.removeAttribute('inert'); storyEl.setAttribute('aria-hidden', 'false');
   const D = RM ? 0 : 1, f = (fromEl || document.querySelector(`.bub[data-g="${gi}"]`)).getBoundingClientRect(), { sheet } = storyRects(), sh = $('#storySheet');
@@ -1906,7 +1916,7 @@ function openStoryM(gi, fromEl) {
     .to(sh, { left: sheet.x, top: sheet.y, width: sheet.width, height: sheet.height, borderRadius: 15, duration: 0.75 * D, ease: 'expo.out' }, 0)
     .to(vid, { opacity: 1, scale: 1, duration: 0.45 * D, ease: 'power2.out' }, 0.38 * D)
     .fromTo('#storyClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.55 * D, ease: 'back.out(2)' }, 0.45 * D);
-  showShot(gi, 0);
+  showShot(gi, ii);
 }
 function closeStoryM() {
   story.busy = true; vid.pause();
@@ -1969,6 +1979,59 @@ if (S.mobile) buildStack(); else initGL();
 if (route0.kind === 'project' || route0.kind === 'post') { const i = items().indexOf(route0.p); if (i >= 0 && !S.mobile) S.s = S.sT = i * S.pitch; }
 if (!route0.unknown) setHead(route0);
 MQ.addEventListener('change', () => location.reload());
+
+// ---------------------------------------------------------------- all shots: a white sheet listing every clip by group (a still, a silent loop
+// on hover); a tile opens the viewer on that clip. Its own address (/shots/, /ge/shots/). Two doors: the last bubble and the grid button in the viewer.
+const slistEl = $('#shotsList');
+function fillList() {
+  const G = shotsData.groups, n = G.reduce((a, g) => a + g.items.length, 0);
+  $('#slistTitle').textContent = UI[lang].shotsAll; $('#slistKicker').textContent = `${n} ${UI[lang].clips}`;
+  $('#slistBody').innerHTML = G.map((g, gi) => `<section class="sgrp"><h3>${g.bubble?.img ? `<img src="${g.bubble.img}" alt="">` : ''}${L(g.label)}<span>${g.items.length}</span></h3><ul>`
+    + g.items.map((it, ii) => `<li><button type="button" class="tile${story.open && story.g === gi && story.i === ii ? ' now' : ''}" data-g="${gi}" data-i="${ii}">`
+      + `<span class="tv">${it.tile?.img ? `<img src="${it.tile.img}" alt="" loading="lazy">` : ''}${it.tile?.loop ? `<video muted loop playsinline preload="none" data-src="${it.tile.loop}"></video>` : ''}</span>`
+      + `<span class="tt">${L(it.title) || L(g.title)}</span></button></li>`).join('') + `</ul></section>`).join('');
+  for (const b of slistEl.querySelectorAll('.tile')) {                 // the still gives way to the loop on hover, as on the bubbles
+    const v = b.querySelector('video'); if (!v) continue;
+    b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || RM) return; if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().then(() => b.classList.add('live')).catch(() => {}); });
+    b.addEventListener('pointerleave', () => { b.classList.remove('live'); setTimeout(() => { if (!b.classList.contains('live')) v.pause(); }, 400); });
+  }
+}
+function openList(on = true) {
+  if (on === slist.open || slist.busy) return;
+  const D = RM ? 0 : 1;
+  if (on) {
+    slist.open = true; fillList();
+    if (S.hover >= 0) setHover(-1, $('#gl'));
+    if (story.open) vid.pause();
+    slistEl.classList.add('on'); slistEl.removeAttribute('inert'); slistEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
+    $('#slistBody').scrollTop = 0;
+    gsap.fromTo('.slistIn', { y: 40, scale: 0.96, autoAlpha: 0 }, { y: 0, scale: 1, autoAlpha: 1, duration: 0.7 * D, ease: 'expo.out', overwrite: 'auto' });
+    gsap.fromTo('#slistClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6 * D, ease: 'back.out(2)', delay: 0.25 * D, overwrite: 'auto' });
+    gsap.to('.nav', { opacity: 0, duration: 0.35 * D, overwrite: 'auto' });
+    syncUrl();
+    return;
+  }
+  slist.busy = true;
+  gsap.to('#slistClose', { scale: 0, rotation: 90, duration: 0.3 * D, ease: 'power2.in', overwrite: 'auto' });
+  gsap.to('.slistIn', { y: 30, scale: 0.97, autoAlpha: 0, duration: 0.4 * D, ease: 'power2.in', overwrite: 'auto', onComplete: () => {
+    slist.open = false; slist.busy = false;
+    slistEl.classList.remove('on'); slistEl.setAttribute('inert', ''); slistEl.setAttribute('aria-hidden', 'true'); document.body.classList.toggle('lock', story.open);
+    for (const v of slistEl.querySelectorAll('video')) v.pause();
+    if (story.open) vid.play().catch(() => {});
+    gsap.to('.nav', { opacity: story.open ? 0 : 1, duration: 0.5 * D, overwrite: 'auto' });
+    syncUrl();
+  } });
+}
+function pickShot(gi, ii) {                                             // a tile: the viewer on that clip (jump when it is already open)
+  if (story.open) { openList(false); showShot(gi, ii); return; }
+  openList(false);
+  setTimeout(() => { if (S.open === null && !hole.open) openStory(gi, undefined, ii); }, RM ? 0 : 420);
+}
+$('#slistBody').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) pickShot(+t.dataset.g, +t.dataset.i); });
+$('#slistClose').addEventListener('click', () => openList(false));
+slistEl.addEventListener('click', e => { if (e.target === slistEl) openList(false); });   // the dimmed ground around the sheet closes it
+$('#shotGrid').addEventListener('click', () => openList(true));
+
 if (PREVIEW) {                                            // the admin's draft changed: show it in place, a moment after the last change
   let t = 0, last = null;
   previewHandlers.push(m => { last = m; clearTimeout(t); t = setTimeout(() => {

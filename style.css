@@ -177,7 +177,7 @@ a{color:inherit;text-decoration:none}
 #shotVid{position:fixed;left:0;top:0;width:0;height:0;object-fit:cover;border-radius:clamp(6px,.6vw,14px);opacity:0;pointer-events:none;z-index:1;background:transparent}   /* plain video: native colours, no GL effects; nothing dark behind it (a fractional edge blended it into a thin line) */
 .storyHud{z-index:2}
 #storySheet{display:none;position:fixed;left:0;top:0;background:#fff;border-radius:15px;z-index:0;will-change:left,top,width,height}
-#storyClose{position:fixed;top:var(--insY);right:var(--insX);width:clamp(44px,2.6vw,56px);height:clamp(44px,2.6vw,56px);border-radius:50%;border:0;background:#111;color:#fff;cursor:pointer;z-index:3;display:grid;place-items:center;pointer-events:auto}
+#storyClose,#slistClose{position:fixed;top:var(--insY);right:var(--insX);width:clamp(44px,2.6vw,56px);height:clamp(44px,2.6vw,56px);border-radius:50%;border:0;background:#111;color:#fff;cursor:pointer;z-index:3;display:grid;place-items:center;pointer-events:auto}
 
 /* ---------- panel (project detail) */
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:30}
@@ -310,6 +310,37 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
 
 /* ---------- mobile: vertical stack replaces the 3D ring */
 #stack{display:none}
+/* ---------- all shots (/shots/): a white sheet over the dimmed strip; every clip by group as a 4:5 tile (a still, a silent loop on hover) */
+.slist{position:fixed;inset:0;z-index:46;display:none;background:rgba(0,0,0,.82)}
+.slist.on{display:block}
+.slistIn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1180px,88vw);height:min(86vh,980px);background:var(--panel);color:var(--ink);border-radius:var(--r);display:flex;flex-direction:column;overflow:hidden}
+.slistHead{display:flex;align-items:baseline;gap:1.4vh;padding:3.4vh 3.4vh 1.8vh;flex:none}
+.slistHead h2{margin:0;font-size:clamp(18px,1.56vw,40px);font-weight:500;letter-spacing:-.02em}
+.slistHead .cnt{font-size:clamp(10px,.6667vw,20px);text-transform:uppercase;font-feature-settings:"case" on;opacity:.55}
+#slistBody{flex:1;min-height:0;overflow:auto;padding:0 3.4vh 3.4vh;scrollbar-width:thin;scrollbar-color:#d4d4d4 transparent}
+.sgrp+.sgrp{margin-top:3.4vh}
+.sgrp h3{display:flex;align-items:center;gap:1.2vh;margin:0 0 1.5vh;font-size:clamp(10px,.6667vw,20px);font-weight:400;text-transform:uppercase;font-feature-settings:"case" on}
+.sgrp h3 img{width:3.2vh;height:3.2vh;border-radius:50%;object-fit:cover}
+.sgrp h3 span{opacity:.55}
+.sgrp ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(130px,11vw,210px),1fr));gap:1.8vh}
+.tile{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
+.tile .tv{display:block;position:relative;aspect-ratio:4/5;border-radius:clamp(6px,.6vw,14px);overflow:hidden;background:#111;isolation:isolate}
+.tile .tv img,.tile .tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .35s ease-out}
+.tile .tv video{opacity:0}
+.tile.live .tv video{opacity:1}
+.tile:hover .tv img,.tile:hover .tv video{transform:scale(1.05)}
+.tile.now .tv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 2px #111}   /* the clip that is playing in the viewer */
+.tile .tt{display:block;margin-top:1vh;font-size:clamp(12px,.8vw,22px);letter-spacing:-.02em;line-height:1.25}
+.tile:focus-visible .tv{outline:2px solid #111;outline-offset:2px}
+/* the doors: the "all" bubble (a 2x2 mark in the ring) and the grid button in the viewer's band */
+.bub.all .face{background:#fff;display:grid;place-items:center}
+.bub .gr{display:grid;grid-template-columns:1fr 1fr;gap:12%;width:38%;height:38%}
+.bub .gr b{display:block;background:#111;border-radius:18%}
+#shotGrid{margin-left:auto;background:var(--chip);border:0;color:var(--ink);width:4.2vh;height:4.2vh;border-radius:50%;cursor:pointer;display:grid;place-items:center;pointer-events:auto;transition:background .3s}
+#shotGrid:hover{background:#e4e4e4}
+#shotGrid i{display:grid;grid-template-columns:1fr 1fr;gap:16%;width:36%;height:36%}
+#shotGrid i b{display:block;background:currentColor;border-radius:18%}
+#shotGrid+#shotMute{margin-left:0}
 @media (max-width:767px){
   #preLogo{width:29vw}
   /* phones, measured on the reference at 390 x 664: a looping card list driven by touch (no page scroll), dark fades under the
@@ -417,8 +448,19 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   #shotTitle{font-size:14px;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
   #shotMute{width:32px;height:32px;font-size:14px;flex:none}
   #shotVid{border-radius:8px}
-  #storyClose{top:auto;right:35px;bottom:max(30px,calc(env(safe-area-inset-bottom,0px) + 15px));width:44px;height:44px}
-  #storyClose .pill{display:none}
+  #storyClose,#slistClose{top:auto;right:35px;bottom:max(30px,calc(env(safe-area-inset-bottom,0px) + 15px));width:44px;height:44px}
+  #storyClose .pill,#slistClose .pill{display:none}
+  /* all shots on phones: the sheet fills the screen, two tiles per row, the close button down by the thumb */
+  .slistIn{width:calc(100vw - 16px);height:calc(100dvh - 16px - env(safe-area-inset-bottom,0px));border-radius:15px}
+  .slistHead{padding:22px 18px 10px}
+  #slistBody{padding:0 18px 96px}
+  .sgrp+.sgrp{margin-top:26px}
+  .sgrp h3{margin-bottom:12px;gap:8px}
+  .sgrp h3 img{width:22px;height:22px}
+  .sgrp ul{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tile .tv{border-radius:8px}
+  .tile .tt{font-size:13px;margin-top:7px}
+  #shotGrid{width:32px;height:32px;flex:none}
 }
 @media (prefers-reduced-motion:reduce){
   .nav button{transition:none}

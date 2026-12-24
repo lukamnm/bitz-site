@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { bubbleFor, firstClip } from './bubbles.mjs';
+import { bubbleFor, firstClip, tileFor, allClips } from './bubbles.mjs';
 import { project, story, shotGroup, overlay, seo } from '../admin/content.js';
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -51,7 +51,11 @@ for (const file of fs.existsSync('content/shots') ? fs.readdirSync('content/shot
   // bubble: the still + hover loop made from the first clip by tools/bubbles.mjs, when both files exist
   const b = bubbleFor(firstClip(en)), made = b && fs.existsSync(b.img) && fs.existsSync(b.loop) ? b : null;
   const g = shotGroup(en, ka, made);
-  if (g) groups.push(g);
+  if (!g) continue;
+  // list tiles (tools/bubbles.mjs): a 4:5 still and a silent loop per clip, when made
+  const clips = allClips(en);
+  g.items.forEach((it, k) => { const t = tileFor(clips[k]); if (t && fs.existsSync(t.img)) it.tile = { img: t.img, ...(fs.existsSync(t.loop) ? { loop: t.loop } : {}) }; });
+  groups.push(g);
 }
 groups.sort((a, b) => a.order - b.order);
 write('data/shots.json', { groups: groups.map(({ order, ...g }) => g) });
@@ -71,7 +75,7 @@ write('data/profile.json', { profile: page('profile'), contact: page('contact') 
     if (g && ogPath(ka[k]?.og)) g.og = ogPath(ka[k].og);
     return { en: e, ge: g };
   };
-  write('data/site.json', { ...(ogPath(all.og) ? { og: ogPath(all.og) } : {}), pages: { home: both('home'), blog: both('blog'), about: both('about'), contact: both('contact') } });
+  write('data/site.json', { ...(ogPath(all.og) ? { og: ogPath(all.og) } : {}), pages: { home: both('home'), blog: both('blog'), about: both('about'), contact: both('contact'), shots: both('shots') } });
 }
 
 // ---------------------------------------------------------------- category labels (English name -> Georgian name, read by app.js and pages.mjs on /ge/ pages)

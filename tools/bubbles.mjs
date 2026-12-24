@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const AUTO = 'assets/shots/auto';
-const SIZE = 192, LOOP = 3;
+const SIZE = 192, LOOP = 3, TILE_W = 400, TILE_H = 500;
 
 // the preview files for one clip ("/assets/video/shots/x.webm"); null when the clip file is not there
 export function bubbleFor(clip) {
@@ -25,6 +25,9 @@ export function bubbleFor(clip) {
   return { key, src: abs, img: `${AUTO}/${key}.webp`, loop: `${AUTO}/${key}.mp4` };
 }
 export const firstClip = en => { const it = (en.items || []).find(i => i.webm || i.mp4); return it ? it.webm || it.mp4 : null; };
+// the list tile for one clip (the "all shots" sheet): a 4:5 still + a 3 s silent 4:5 loop, same key as the bubble with a -t suffix
+export function tileFor(clip) { const b = bubbleFor(clip); return b && { ...b, img: `${AUTO}/${b.key}-t.webp`, loop: `${AUTO}/${b.key}-t.mp4`, tile: true }; }
+export const allClips = en => (en.items || []).filter(i => i.webm || i.mp4).map(i => i.webm || i.mp4);
 
 function ffmpegPath() {
   if (process.env.FFMPEG) return process.env.FFMPEG;
@@ -42,7 +45,7 @@ function make(b, ff) {
   const pick = run(ff, ['-ss', a.toFixed(2), '-t', w.toFixed(2), '-i', b.src, '-an', '-vf', 'fps=6,scale=96:-2,thumbnail=48,showinfo', '-frames:v', '1', '-f', 'null', '-']).stderr;
   const pt = pick.match(/pts_time:([\d.]+)/);
   const t0 = Math.min(dur - 0.05, a + (pt ? +pt[1] : 0));
-  const sq = `crop='min(iw,ih)':'min(iw,ih)',scale=${SIZE}:${SIZE}:flags=lanczos`;
+  const sq = b.tile ? `crop='min(iw,ih*0.8)':'min(ih,iw/0.8)',scale=${TILE_W}:${TILE_H}:flags=lanczos` : `crop='min(iw,ih)':'min(iw,ih)',scale=${SIZE}:${SIZE}:flags=lanczos`;
   fs.mkdirSync(path.join(SITE, AUTO), { recursive: true });
   execFileSync(ff, ['-hide_banner', '-loglevel', 'error', '-y', '-ss', t0.toFixed(2), '-i', b.src, '-frames:v', '1', '-vf', sq, '-c:v', 'libwebp', '-quality', '82', path.join(SITE, b.img)]);
   const len = Math.min(LOOP, dur), s = Math.max(0, Math.min(t0 - 0.4, dur - len));
@@ -57,6 +60,7 @@ function main() {
   for (const f of fs.existsSync(dir) ? fs.readdirSync(dir).filter(f => f.endsWith('.json')) : []) {
     const { en = {} } = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'));
     const b = bubbleFor(firstClip(en)); if (b) wanted.push({ group: f, ...b });
+    for (const c of allClips(en)) { const t = tileFor(c); if (t) wanted.push({ group: f + ' (tile)', ...t }); }
   }
   const missing = wanted.filter(b => !fs.existsSync(path.join(SITE, b.img)) || !fs.existsSync(path.join(SITE, b.loop)));
   if (process.argv.includes('--check')) { console.log(missing.length ? `bubble previews missing for: ${missing.map(b => b.group).join(', ')}` : 'bubble previews up to date'); process.exit(missing.length ? 1 : 0); }

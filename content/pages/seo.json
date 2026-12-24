@@ -20,6 +20,10 @@
       "og": "assets/og/main-og.png",
       "title": "Contact Luka - Branding, 3D, Motion and UI/UX | Bitz",
       "description": "Start a branding, graphic design, 3D, motion or UI/UX project with Luka. Tell me what you are building and who it is for, and I will try to reply soon."
+    },
+    "shots": {
+      "title": "Shots - Short Motion, 3D and Brand Clips | Bitz",
+      "description": "Every short clip by Bitz in one place: logo reveals, 3D product loops, UI motion and brand moments by designer Luka Gabidzashvili."
     }
   },
   "ka": {
@@ -42,6 +46,10 @@
       "og": "assets/og/main-og.png",
       "title": "დამიკავშირდი - ბრენდინგი, 3D, ანიმაცია და UI/UX | Bitz",
       "description": "ბრენდინგის, გრაფიკული დიზაინის, 3D-ის, ანიმაციის ან UI/UX პროექტი გაქვს? მომწერე, რაზე მუშაობ და ვისთვის. ვეცდები მალევე გიპასუხო. Bitz - ლუკა გაბიძაშვილი."
+    },
+    "shots": {
+      "title": "კლიპები - მოკლე მოუშენი, 3D და ბრენდ ვიდეოები | Bitz",
+      "description": "Bitz-ის ყველა მოკლე კლიპი ერთ გვერდზე: ლოგოს ანიმაციები, 3D პროდუქტის ლუპები, UI მოუშენი და ბრენდის მომენტები დიზაინერ ლუკა გაბიძაშვილისგან."
     }
   }
 }
