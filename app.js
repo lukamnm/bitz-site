@@ -1983,12 +1983,13 @@ MQ.addEventListener('change', () => location.reload());
 // ---------------------------------------------------------------- all shots: a white sheet listing every clip by group (a still, a silent loop
 // on hover); a tile opens the viewer on that clip. Its own address (/shots/, /ge/shots/). Two doors: the last bubble and the grid button in the viewer.
 const slistEl = $('#shotsList');
+const escA = v => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');   // for an attribute
 function fillList() {
   const G = shotsData.groups, n = G.reduce((a, g) => a + g.items.length, 0);
   $('#slistTitle').textContent = UI[lang].shotsAll; $('#slistKicker').textContent = `${n} ${UI[lang].clips}`;
-  $('#slistBody').innerHTML = G.flatMap((g, gi) => g.items.map((it, ii) => `<li><button type="button" class="tile${story.open && story.g === gi && story.i === ii ? ' now' : ''}" data-g="${gi}" data-i="${ii}">`
+  $('#slistBody').innerHTML = G.flatMap((g, gi) => g.items.map((it, ii) => `<li><button type="button" class="tile${story.open && story.g === gi && story.i === ii ? ' now' : ''}" data-g="${gi}" data-i="${ii}" aria-label="${escA(L(it.title) || L(g.title))}" title="${escA(L(it.title) || L(g.title))}">`
     + `<span class="tv">${it.tile?.img ? `<img src="${it.tile.img}" alt="" loading="lazy">` : ''}${it.tile?.loop ? `<video muted loop playsinline preload="none" data-src="${it.tile.loop}"></video>` : ''}</span>`
-    + `<span class="tt">${L(it.title) || L(g.title)}</span></button></li>`)).join('');
+    + `</button></li>`)).join('');
   for (const b of slistEl.querySelectorAll('.tile')) {                 // the still gives way to the loop on hover, as on the bubbles
     const v = b.querySelector('video'); if (!v) continue;
     b.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse' || RM) return; if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().then(() => b.classList.add('live')).catch(() => {}); });
