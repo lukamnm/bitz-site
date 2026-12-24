@@ -1549,7 +1549,7 @@ function fillDisc(what) {
 const ask = $('#ask'), cform = $('#cform'), cnote = cform.querySelector('.note'), cbtn = cform.querySelector('button');
 let cfTexts = null, cfFor = null;
 function fillAsk(p, inDisc = false) {
-  const t = !p.story && overlays?.contact?.form;
+  const t = overlays?.contact?.form;   // posts end with the form too (T-0331): without it the loop's copy of the article followed the last section
   cfTexts = t || null; ask.hidden = !t;
   if (!t) return;
   // one form, two homes: the end of a project panel (before the loop's copy) or the Contact circle (on phones its own sheet under the circle)
