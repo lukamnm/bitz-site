@@ -172,9 +172,9 @@
   },
   "ka": {
     "title": "TENMAR",
-    "client": "TENMAR",
-    "blurb": "",
-    "about": "",
+    "client": "",
+    "blurb": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია.",
+    "about": "სრული ქეისი იხილეთ [Behance-ზე](https://www.behance.net/gallery/226230151/TENMAR).",
     "credits": [
       {
         "role": "",
@@ -198,8 +198,8 @@
       }
     ],
     "seo": {
-      "title": "",
-      "description": ""
+      "title": "TENMAR - 3D დიზაინი | Bitz პორტფოლიო",
+      "description": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია. ავტორი: Bitz - ლუკა გაბიძაშვილი, full-stack დიზაინერი."
     }
   }
 }
