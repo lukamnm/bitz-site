@@ -12,26 +12,26 @@
     ],
     "link": "https://www.behance.net/gallery/226230151/TENMAR",
     "blurb": "Branding, graphic design and 3D animation for TENMAR.",
-    "about": "\n\nThe full case study is on [Behance](https://www.behance.net/gallery/226230151/TENMAR).",
+    "about": "I made this project while I was Chief Design Officer at Moncero, together with the Moncero team. The full case study is on [Behance](https://www.behance.net/gallery/226230151/TENMAR).",
     "credits": [
       {
-        "role": "",
+        "role": "Head of Design",
         "name": "Lika Akhvlediani",
         "link": ""
       },
       {
-        "role": "",
+        "role": "Senior Graphic Designer",
         "name": "Davit Bikashvili",
         "link": ""
       },
       {
-        "role": "",
-        "name": "Gio Berianidze",
+        "role": "Graphic Designer",
+        "name": "Mariam Ninoshvili",
         "link": ""
       },
       {
-        "role": "",
-        "name": "Mariam Ninoshvili",
+        "role": "3D Artist",
+        "name": "Gio Berianidze",
         "link": ""
       }
     ],
@@ -166,40 +166,40 @@
     },
     "seo": {
       "title": "TENMAR - Branding, Graphic Design & 3D | Bitz Portfolio",
-      "description": "Branding, graphic design and 3D animation for TENMAR, designed by Luka, a full-stack designer. See the full project and case study.",
+      "description": "Branding, graphic design and 3D animation for TENMAR, made by Luka Gabidzashvili as Chief Design Officer at Moncero, with the Moncero team.",
       "image": "https://bitz.ge/assets/img/tenmar-cover.webp"
     }
   },
   "ka": {
     "title": "TENMAR",
-    "client": "",
+    "client": "ტენმარ კაპიტალი",
     "blurb": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია.",
-    "about": "სრული ქეისი იხილეთ [Behance-ზე](https://www.behance.net/gallery/226230151/TENMAR).",
+    "about": "ეს პროექტი Moncero-ში დიზაინის დირექტორად მუშაობისას შევქმენი, Moncero-ის გუნდთან ერთად. სრული ქეისი იხილეთ [Behance-ზე](https://www.behance.net/gallery/226230151/TENMAR).",
     "credits": [
       {
-        "role": "",
+        "role": "დიზაინის ხელმძღვანელი",
         "name": "Lika Akhvlediani",
         "link": ""
       },
       {
-        "role": "",
+        "role": "Senior გრაფიკული დიზაინერი",
         "name": "Davit Bikashvili",
         "link": ""
       },
       {
-        "role": "",
-        "name": "Gio Berianidze",
+        "role": "გრაფიკული დიზაინერი",
+        "name": "Mariam Ninoshvili",
         "link": ""
       },
       {
-        "role": "",
-        "name": "Mariam Ninoshvili",
+        "role": "3D არტისტი",
+        "name": "Gio Berianidze",
         "link": ""
       }
     ],
     "seo": {
-      "title": "TENMAR - 3D დიზაინი | Bitz პორტფოლიო",
-      "description": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია. ავტორი: Bitz - ლუკა გაბიძაშვილი, full-stack დიზაინერი."
+      "title": "TENMAR - ბრენდინგი, გრაფიკული დიზაინი და 3D | Bitz პორტფოლიო",
+      "description": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია. ავტორი: ლუკა გაბიძაშვილი, Moncero-ის დიზაინის დირექტორი, კომპანიის გუნდთან ერთად."
     }
   }
 }
