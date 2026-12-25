@@ -1564,7 +1564,7 @@ function setCF(open, focus = false) {
   cfOpen = open;
   const dform = $('#discForm'), formOn = hole.open && hole.what === 'contact' && open;
   disc.classList.toggle('fopen', open); dform.classList.toggle('fopen', open);
-  dform.toggleAttribute('inert', !formOn); dform.setAttribute('aria-hidden', String(!formOn));
+  dform.classList.toggle('on', formOn); dform.toggleAttribute('inert', !formOn); dform.setAttribute('aria-hidden', String(!formOn));
   cfToggle.hidden = open || !disc.classList.contains('withform'); cfToggle.setAttribute('aria-expanded', String(open));
   cfHide.hidden = !open;
   if (S.mobile && hole.open) fitDisc();
