@@ -227,11 +227,9 @@ window.bitzLoader = (() => {
   <video id="shotVid" playsinline></video>
   <button id="storyClose" class="xbtn" aria-label="Close shots"><span class="pill"></span><span class="mk"><i></i><i></i></span></button>
 </div>
-<!-- all shots (/shots/): a white sheet over the dimmed strip listing every clip by group, a 4:5 still that loops silently on hover;
-     a tile opens the viewer on that clip. Doors: the last bubble of the row and the grid button in the viewer's band -->
+<!-- all shots (/shots/): a globe of every clip over the dimmed strip, five moments of each as a card; hover loops, a tap plays, a second tap opens the viewer. Doors: the last bubble of the row and the grid button in the viewer's band -->
 <section id="shotsList" class="slist" inert aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="slistTitle">
-  <header class="slistHead"><h2 id="slistTitle"></h2><span class="cnt" id="slistKicker"></span><nav class="slistSwitch" aria-label="View"><button type="button" data-view="grid" data-ui="grid" class="on"></button><i>/</i><button type="button" data-view="globe" data-ui="globe"></button></nav></header>
-  <ul id="slistBody"></ul>
+  <header class="slistHead"><h2 id="slistTitle"></h2><span class="cnt" id="slistKicker"></span></header>
   <div id="globeHost" hidden><canvas></canvas><div id="globeTip" aria-hidden="true"></div></div>
   <button id="slistClose" class="xbtn" aria-label="Close"><span class="pill"></span><span class="mk"><i></i><i></i></span></button>
 </section>
