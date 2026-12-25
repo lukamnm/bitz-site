@@ -311,6 +311,9 @@ collections:
               - { name: email, label: Email field, widget: string, i18n: true }
               - { name: message, label: Message field, widget: string, i18n: true }
               - { name: send, label: Send button, widget: string, i18n: true }
+              - { name: open, label: 'Contact circle: button that opens the form', widget: string, i18n: true }
+              - { name: hide, label: 'Contact circle: button that hides the form', widget: string, i18n: true }
+              - { name: direct, label: 'Contact circle: line above the links', widget: string, i18n: true }
               - { name: fill, label: 'Note: something is missing', widget: string, i18n: true }
               - { name: sending, label: 'Note: sending', widget: string, i18n: true }
               - { name: sent, label: 'Note: sent', widget: string, i18n: true }

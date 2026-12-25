@@ -1542,6 +1542,9 @@ function fillDisc(what) {
   const withForm = what === 'contact' && !!o.form;      // Contact carries the message form (the same one as at the end of a project)
   disc.classList.toggle('withform', withForm);
   if (withForm) fillAsk({ slug: 'contact' }, true); else if (ask.parentNode !== prc) ask.hidden = true;
+  if (withForm) { const f = o.form; cfToggle.textContent = L(f.open) || 'Write to me'; cfHide.textContent = L(f.hide) || 'Hide the form'; discOr.textContent = L(f.direct) || ''; }
+  discOr.hidden = !withForm || !discOr.textContent;
+  setCF(withForm && cfOpen);
   $('#discLead').textContent = L(o.lead); $('#discMeta').textContent = L(o.meta);
   const isCv = l => /\.pdf(\?|#|$)/i.test(L(l.href) || '');   // the CV (a PDF) is its own accent button above the row of contact links
   const cvl = o.links.find(isCv), cva = $('#discCv');
@@ -1552,8 +1555,23 @@ function fillDisc(what) {
 }
 // the contact form at the end of a project page: texts from Contact > Form in the current language; a fresh form per project,
 // what was typed survives a language switch; posted to contact.php on the host (the dev server answers it locally)
-const ask = $('#ask'), cform = $('#cform'), cnote = cform.querySelector('.note'), cbtn = cform.querySelector('button');
+const ask = $('#ask'), cform = $('#cform'), cnote = cform.querySelector('.note'), cbtn = cform.querySelector('button[type="submit"]');
 let cfTexts = null, cfFor = null;
+// Contact: the form stays behind one button (cfToggle) and a hide button inside it (cfHide); the state lives in cfOpen and on .disc / #discForm as .fopen
+const cfToggle = $('#cfToggle'), cfHide = $('#cfHide'), discOr = $('#discOr');
+let cfOpen = false;
+function setCF(open, focus = false) {
+  cfOpen = open;
+  const dform = $('#discForm'), formOn = hole.open && hole.what === 'contact' && open;
+  disc.classList.toggle('fopen', open); dform.classList.toggle('fopen', open);
+  dform.classList.toggle('on', formOn); dform.toggleAttribute('inert', !formOn); dform.setAttribute('aria-hidden', String(!formOn));
+  cfToggle.hidden = open || !disc.classList.contains('withform'); cfToggle.setAttribute('aria-expanded', String(open));
+  cfHide.hidden = !open;
+  if (S.mobile && hole.open) fitDisc();
+  if (focus) (open ? cform.elements.name : cfToggle).focus({ preventScroll: true });
+}
+cfToggle.addEventListener('click', () => setCF(true, true));
+cfHide.addEventListener('click', () => setCF(false, true));
 function fillAsk(p, inDisc = false) {
   const t = !p.story && overlays?.contact?.form;
   cfTexts = t || null; ask.hidden = !t;
@@ -1692,11 +1710,11 @@ function mlens() {
 function openHole(on, what = hole.what || 'profile') {
   if (on && !overlays) return;
   if (on && hole.open && hole.what === what) return openHole(false);
-  if (on) { hole.what = what; fillDisc(what); if (S.hover >= 0) setHover(-1, $('#gl')); }
+  if (on) { hole.what = what; cfOpen = false; fillDisc(what); if (S.hover >= 0) setHover(-1, $('#gl')); }
   if (on && S.mobile) mlens();                          // phones: the same glass lens as desktop, over a snapshot of the list
   hole.open = on;
   disc.toggleAttribute('inert', !on); disc.setAttribute('aria-hidden', String(!on)); disc.classList.toggle('on', on);
-  const dform = $('#discForm'), formOn = on && hole.what === 'contact';
+  const dform = $('#discForm'), formOn = on && hole.what === 'contact' && cfOpen;
   dform.toggleAttribute('inert', !formOn); dform.setAttribute('aria-hidden', String(!formOn)); dform.classList.toggle('on', formOn);
   const D = RM ? 0 : 1;
   hole.from = null; hole.m = 1;                        // (m / from: kept for a hole that grows out of another element)

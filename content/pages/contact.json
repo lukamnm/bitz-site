@@ -1,6 +1,6 @@
 {
   "en": {
-    "lead": "I design brands, 3D, motion and interfaces for your next campaign or product. Write what you are making, and we can talk for 20 minutes.",
+    "lead": "I design brands, 3D, motion and interfaces. Write what you are making, and I will get back to you soon.",
     "meta": "chat@bitz.ge - +995 595 38 01 02",
     "links": [
       {
@@ -31,6 +31,9 @@
       "email": "Email",
       "message": "Tell me about your project",
       "send": "Send",
+      "open": "Write to me",
+      "hide": "Hide the form",
+      "direct": "Or directly",
       "fill": "Please fill in your name, email and message.",
       "sending": "Sending...",
       "sent": "Thanks! I will get back to you within a business day.",
@@ -38,7 +41,7 @@
     }
   },
   "ka": {
-    "lead": "ვაკეთებ ბრენდინგს, 3D-ს, ანიმაციას და ინტერფეისებს შენი ახალი კამპანიისთვის ან პროდუქტისთვის. მომწერე, რაზე მუშაობ, და 20-წუთიან ქოლზე ვისაუბროთ.",
+    "lead": "ვაკეთებ ბრენდინგს, 3D‑ს, ანიმაციას და ინტერფეისებს. მომწერე, რაზე მუშაობ, და ვეცდები მალევე გიპასუხო.",
     "meta": "chat@bitz.ge - +995 595 38 01 02",
     "links": [
       {
@@ -69,6 +72,9 @@
       "email": "ელ.ფოსტა",
       "message": "მომიყევი შენს პროექტზე",
       "send": "გაგზავნა",
+      "open": "მომწერე",
+      "hide": "ფორმის დამალვა",
+      "direct": "ან პირდაპირ",
       "fill": "გთხოვ, შეავსე სახელი, ელ.ფოსტა და შეტყობინება.",
       "sending": "იგზავნება...",
       "sent": "მადლობა! ვეცდები მალევე გიპასუხო.",
