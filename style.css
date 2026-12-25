@@ -317,6 +317,14 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
 .slistHead{position:fixed;top:var(--insY);left:var(--insX);display:flex;align-items:baseline;gap:.9vw;font-size:clamp(10px,.6667vw,20px);text-transform:uppercase;font-feature-settings:"case" on;z-index:2;pointer-events:none}
 .slistHead h2{margin:0;font-size:inherit;font-weight:400}
 .slistHead .cnt{opacity:.5}
+.slistSwitch{display:flex;align-items:baseline;gap:.5em;margin-left:1.4vw;pointer-events:auto}
+.slistSwitch button{background:none;border:0;padding:0;color:inherit;font:inherit;text-transform:inherit;font-feature-settings:inherit;opacity:.4;cursor:pointer;transition:opacity .3s}
+.slistSwitch button.on{opacity:1}.slistSwitch button:hover{opacity:.8}.slistSwitch i{font-style:normal;opacity:.4}
+#globeHost{position:absolute;inset:0;cursor:grab;touch-action:none;user-select:none}
+#globeHost canvas{display:block;width:100%;height:100%}
+#globeTip{position:fixed;left:0;top:0;pointer-events:none;font-size:clamp(10px,.6667vw,20px);text-transform:uppercase;font-feature-settings:"case" on;white-space:nowrap;opacity:0;transition:opacity .25s;will-change:transform}
+#globeTip.on{opacity:1}
+.slist.globe #slistBody{display:none}
 /* the panel stays put; the cards scroll inside it */
 #slistBody{position:absolute;left:50%;top:calc(var(--insY) + 5vh);transform:translateX(-50%);list-style:none;margin:0;width:min(1240px,calc(100vw - 2 * var(--insX)));max-height:calc(100vh - var(--insY) * 2 - 5vh);padding:1.6vw;box-sizing:border-box;background:#141414;border:1px solid rgba(255,255,255,.07);border-radius:var(--r);display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(140px,12vw,220px),1fr));gap:1.2vw;align-content:start;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a3a transparent;scrollbar-gutter:stable}
 .tile{display:block;width:100%;padding:0;border:0;background:none;color:inherit;cursor:pointer;text-align:left;font:inherit}
@@ -364,8 +372,8 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   .sc.lift .wash{position:absolute;inset:0;background:#fff;opacity:0}
   /* the stories row (Instagram-like): the shot bubbles ride in the list, above the first card, instead of floating over the cards */
   #stack > li.srow{display:flex;justify-content:center}
-  #stack #shotsNav{position:static;transform:none;display:flex;gap:18px;padding:4px 0 18px}
-  #stack .bub{width:58px;height:58px}
+  #stack #shotsNav{position:static;transform:none;display:flex;gap:clamp(10px,(100vw - 330px)/4,18px);padding:4px 0 18px}
+  #stack .bub{width:min(58px,calc((100vw - 80px)/5));height:auto;aspect-ratio:1}      /* five bubbles always fit the narrowest phone */
   #stack .bub .lbl{display:block;opacity:.62;transform:translate(-50%,8px);font-size:10px;text-transform:uppercase;font-feature-settings:"case" on}
   #stack .bub:hover{transform:none}
   #stack .bub:active{transform:scale(.94)}
@@ -448,6 +456,8 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   #storyClose .pill,#slistClose .pill{display:none}
   /* all shots on phones: two cards per row, the close button down by the thumb */
   .slistHead{top:18px;left:20px;font-size:10px;gap:8px}
+  .slistSwitch{margin-left:10px}
+  #globeTip{display:none}
   #slistBody{top:52px;width:calc(100vw - 24px);max-height:calc(100dvh - 52px - 100px - env(safe-area-inset-bottom,0px));padding:10px;border-radius:16px;grid-template-columns:repeat(2,1fr);gap:10px}
   .tile .tv{border-radius:10px}
   #shotGrid{width:32px;height:32px;flex:none}

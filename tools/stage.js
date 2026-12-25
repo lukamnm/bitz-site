@@ -27,7 +27,8 @@ function stage(outDir) {
     s = s.replace(re, (m, rel) => { const h = hashOf(path.posix.join(base, rel)); if (!h) return m; n++; return m.replace(rel, `${rel}?v=${h}`); });
     fs.writeFileSync(f, s); console.log(`stamped ${n} references in ${file}`);
   };
-  stamp('app.js', /(?<=['"(])((?:\.\/)?(?:assets\/vendor\/[\w.-]+\.js|data\/[\w-]+\.json))(?=['")?])/g);
+  stamp('globe.js', /(?<=['"(])((?:\.\/)?(?:assets\/vendor\/[\w.-]+\.js))(?=['")?])/g);
+  stamp('app.js', /(?<=['"(])((?:\.\/)?(?:globe\.js|assets\/vendor\/[\w.-]+\.js|data\/[\w-]+\.json))(?=['")?])/g);
   stamp('style.css', /(?<=url\()((?:assets\/fonts\/[\w.-]+\.woff2))(?=\))/g);
   stamp('index.html', /(?<=["'])((?:\.\/)?(?:app\.js|style\.css|assets\/img\/logo\.svg|assets\/vendor\/[\w.-]+\.js|assets\/loader\/[\w.-]+\.json))(?=["'])/g);   // + the loader animation   // app.js last: its hash includes the stamped data paths
   // the admin's own scripts (the preview of a draft): the browser and the edge cache scripts for four hours, so they are stamped too

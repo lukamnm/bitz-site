@@ -1,6 +1,8 @@
 import * as THREE from 'three';
+import { createGlobe } from './globe.js';
 
 const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('rm'); // ?rm=1 = instant (dev + a11y)
 const MQ = matchMedia('(max-width: 767px)');
@@ -100,8 +102,8 @@ function setHead(r) {
 // ---------------------------------------------------------------- language: EN / GE (Georgian texts come from the old /ge/ site, per project under i18n.ge)
 // the address decides (/ge/... is Georgian); the remembered choice no longer overrides a page someone linked to
 let lang = route0.lang === 'ge' ? 'ge' : 'en';
-const UI = { en: { profile: 'Profile', featured: 'Featured', stories: 'Blog', contact: 'Contact', lang: 'GE', shotsAll: 'All shots', clips: 'clips' },
-             ge: { profile: 'პროფილი', featured: 'რჩეული', stories: 'ბლოგი', contact: 'კონტაქტი', lang: 'EN', shotsAll: 'ყველა კლიპი', clips: 'კლიპი' } };
+const UI = { en: { profile: 'Profile', featured: 'Featured', stories: 'Blog', contact: 'Contact', lang: 'GE', shotsAll: 'All shots', clips: 'clips', grid: 'Grid', globe: 'Globe', moments: 'moments', open: 'Open' },
+             ge: { profile: 'პროფილი', featured: 'რჩეული', stories: 'ბლოგი', contact: 'კონტაქტი', lang: 'EN', shotsAll: 'ყველა კლიპი', clips: 'კლიპი', grid: 'ბადე', globe: 'სფერო', moments: 'მომენტი', open: 'გახსნა' } };
 const T = p => {                                     // the project's texts in the current language, falling back to English field by field
   const g = lang === 'ge' ? p.i18n?.ge : null;
   return { title: g?.title || p.title, blurb: g?.blurb || p.blurb, sections: (g?.sections && g.sections.length) ? g.sections : p.sections };
@@ -148,7 +150,7 @@ const TRAIL = { size: 256, diss: 4, diffuse: 40, rad: 0.04, warp: -0.045, shade:
 let sceneRT, trailRT = [], trailSide = 0, trailMat, trailScene, postMat, postScene, postCam;
 const ball = { tx: 0, ty: 0, sx: 0, sy: 0, e: 0, seen: false };
 const hole = { p: 0, s: -0.1, m: 1, from: null, open: false, what: null };
-const slist = { open: false, busy: false };                      // the "all shots" sheet (/shots/)   // Profile / Contact / Shots overlay state (reference: p 0..1, squash eases -0.1 -> 0 as it opens)
+const slist = { open: false, busy: false, view: (() => { try { return localStorage.getItem('bitz.shots.view') || 'grid'; } catch { return 'grid'; } })() };                      // the "all shots" sheet (/shots/)   // Profile / Contact / Shots overlay state (reference: p 0..1, squash eases -0.1 -> 0 as it opens)
 const disc = document.getElementById('disc');
 const QUAD_VERT = /* glsl */`varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const TRAIL_FRAG = /* glsl */`
@@ -833,7 +835,7 @@ function bindInput(canvas) {
   canvas.addEventListener('pointercancel', up);
   canvas.addEventListener('pointerleave', () => { if (!S.drag) setHover(-1, canvas); });
   addEventListener('keydown', e => {
-    if (slist.open) { if (e.key === 'Escape') openList(false); return; }
+    if (slist.open) { if (e.key === 'Escape') { if (globe?.focused) globe.unfocus(); else openList(false); } return; }
     if (story.open) { if (e.key === 'Escape') closeStory(); if (e.key === 'ArrowRight') showShot(story.g, story.i + 1); if (e.key === 'ArrowLeft') showShot(story.g, story.i - 1); return; }
     if (e.target.matches?.('input, textarea')) { if (e.key === 'Escape') e.target.blur(); return; }   // typing in the form: Escape leaves the field, arrows stay in the text
     if (e.key === 'Escape' && hole.open) return openHole(false);
@@ -1986,7 +1988,10 @@ const slistEl = $('#shotsList');
 const escA = v => String(v ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');   // for an attribute
 function fillList() {
   const G = shotsData.groups, n = G.reduce((a, g) => a + g.items.length, 0);
-  $('#slistTitle').textContent = UI[lang].shotsAll; $('#slistKicker').textContent = `${n} ${UI[lang].clips}`;
+  const gl = slist.view === 'globe';
+  $('#slistTitle').textContent = UI[lang].shotsAll; $('#slistKicker').textContent = gl ? `${globeItems().length} ${UI[lang].moments}` : `${n} ${UI[lang].clips}`;
+  for (const b of $$('.slistSwitch button')) b.classList.toggle('on', b.dataset.view === slist.view);
+  globe?.words({ open: UI[lang].open });
   $('#slistBody').innerHTML = G.flatMap((g, gi) => g.items.map((it, ii) => `<li><button type="button" class="tile${story.open && story.g === gi && story.i === ii ? ' now' : ''}" data-g="${gi}" data-i="${ii}" aria-label="${escA(L(it.title) || L(g.title))}" title="${escA(L(it.title) || L(g.title))}">`
     + `<span class="tv">${it.tile?.img ? `<img src="${it.tile.img}" alt="" loading="lazy">` : ''}${it.tile?.loop ? `<video muted loop playsinline preload="none" data-src="${it.tile.loop}"></video>` : ''}</span>`
     + `</button></li>`)).join('');
@@ -2006,7 +2011,8 @@ function openList(on = true, then = null) {                             // then:
     slistEl.classList.add('on'); slistEl.removeAttribute('inert'); slistEl.setAttribute('aria-hidden', 'false'); document.body.classList.add('lock');
     $('#slistBody').scrollTop = 0;
     gsap.fromTo(slistEl, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5 * D, ease: 'power2.out', overwrite: 'auto' });
-    if (!RM) gsap.fromTo('#slistBody .tile', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03, delay: 0.1, overwrite: 'auto' });
+    if (!RM && slist.view !== 'globe') gsap.fromTo('#slistBody .tile', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03, delay: 0.1, overwrite: 'auto' });
+    setView(slist.view, true);
     gsap.fromTo('#slistClose', { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.6 * D, ease: 'back.out(2)', delay: 0.2 * D, overwrite: 'auto' });
     gsap.to('.nav', { opacity: 0, duration: 0.35 * D, overwrite: 'auto' });
     syncUrl();
@@ -2018,7 +2024,8 @@ function openList(on = true, then = null) {                             // then:
     slist.open = false; slist.busy = false;
     slistEl.classList.remove('on'); slistEl.setAttribute('inert', ''); slistEl.setAttribute('aria-hidden', 'true'); document.body.classList.toggle('lock', story.open);
     for (const v of slistEl.querySelectorAll('video')) v.pause();
-    if (then) { then(); return; }
+    globe?.hide(); $('#globeHost').hidden = true;
+    if (then) { if (S.mobile) gsap.set('.nav', { opacity: 1 }); then(); return; }
     if (story.open) vid.play().catch(() => {});
     gsap.to('.nav', { opacity: story.open ? 0 : 1, duration: 0.5 * D, overwrite: 'auto' });
     syncUrl();
@@ -2032,6 +2039,33 @@ $('#slistBody').addEventListener('click', e => { const t = e.target.closest('.ti
 $('#slistClose').addEventListener('click', () => openList(false));
 slistEl.addEventListener('click', e => { if (e.target === slistEl) openList(false); });   // the dimmed ground around the sheet closes it
 $('#shotGrid').addEventListener('click', () => openList(true));
+// GLOBE: the clips on one sphere, five moments of each as its own card (ten clips alone make a bare ball). Hover plays the card's
+// 3 s loop on the card, a tap turns the sphere to the card and plays the clip there from that moment, a second tap opens the viewer.
+// The list (grid) and the globe are two views of the same overlay; the choice is remembered
+let globe = null;
+function globeItems() {
+  const out = [], seed = s => { let h = 2166136261; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; };
+  shotsData.groups.forEach((g, gi) => g.items.forEach((it, ii) => {
+    const title = L(it.title) || L(g.title), clip = it.video?.mp4 || it.video?.webm, loop = it.tile?.loop, open = () => pickShot(gi, ii);
+    for (const m of (it.moments?.length ? it.moments : it.tile?.img ? [{ img: it.tile.img, at: 0 }] : [])) out.push({ src: m.img, at: m.at || 0, title, clip, loop, open });
+  }));
+  return out.sort((a, b) => seed(a.src) - seed(b.src));                   // one fixed mix, so a clip's moments are spread over the sphere
+}
+function setView(v, silent = false) {
+  slist.view = v; try { localStorage.setItem('bitz.shots.view', v); } catch {}
+  slistEl.classList.toggle('globe', v === 'globe');
+  for (const b of $$('.slistSwitch button')) b.classList.toggle('on', b.dataset.view === v);
+  const host = $('#globeHost');
+  if (v === 'globe') {
+    if (!globe) { globe = createGlobe({ gsap, RM, host, tip: $('#globeTip'), lang }); globe.words({ open: UI[lang].open }); globe.build(globeItems()); }
+    host.hidden = false; globe.show();
+    if (!silent) fillList();
+  } else {
+    globe?.hide(); host.hidden = true;
+    if (!silent) { fillList(); if (!RM) gsap.fromTo('#slistBody .tile', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'expo.out', stagger: 0.03, overwrite: 'auto' }); }
+  }
+}
+for (const b of $$('.slistSwitch button')) b.addEventListener('click', () => { if (b.dataset.view !== slist.view) setView(b.dataset.view); });
 
 if (PREVIEW) {                                            // the admin's draft changed: show it in place, a moment after the last change
   let t = 0, last = null;

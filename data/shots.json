@@ -28,7 +28,29 @@
      "tile": {
       "img": "assets/shots/auto/3d0f9f33be-t.webp?v=2d9796e9",
       "loop": "assets/shots/auto/3d0f9f33be-t.mp4?v=adb59caa"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/3d0f9f33be-m0.webp?v=d97a1528",
+       "at": 0.32
+      },
+      {
+       "img": "assets/shots/auto/3d0f9f33be-m1.webp?v=a2f1dd39",
+       "at": 1.17
+      },
+      {
+       "img": "assets/shots/auto/3d0f9f33be-m2.webp?v=e5e0abf4",
+       "at": 2.01
+      },
+      {
+       "img": "assets/shots/auto/3d0f9f33be-m3.webp?v=46207eb3",
+       "at": 2.85
+      },
+      {
+       "img": "assets/shots/auto/3d0f9f33be-m4.webp?v=9b0612ea",
+       "at": 3.7
+      }
+     ]
     },
     {
      "id": "monowheel-with-sounds",
@@ -44,7 +66,29 @@
      "tile": {
       "img": "assets/shots/auto/e509ef3477-t.webp?v=02fbe082",
       "loop": "assets/shots/auto/e509ef3477-t.mp4?v=3e61a0cf"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/e509ef3477-m0.webp?v=ddf746b7",
+       "at": 0.27
+      },
+      {
+       "img": "assets/shots/auto/e509ef3477-m1.webp?v=bcc6c517",
+       "at": 0.97
+      },
+      {
+       "img": "assets/shots/auto/e509ef3477-m2.webp?v=eb2b1b4f",
+       "at": 1.67
+      },
+      {
+       "img": "assets/shots/auto/e509ef3477-m3.webp?v=d99cdbb7",
+       "at": 2.37
+      },
+      {
+       "img": "assets/shots/auto/e509ef3477-m4.webp?v=c008ff89",
+       "at": 3.07
+      }
+     ]
     },
     {
      "id": "haustique-box",
@@ -59,7 +103,29 @@
      "tile": {
       "img": "assets/shots/auto/c8047e6f8d-t.webp?v=dea05646",
       "loop": "assets/shots/auto/c8047e6f8d-t.mp4?v=de5336d3"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/c8047e6f8d-m0.webp?v=852fd500",
+       "at": 0.59
+      },
+      {
+       "img": "assets/shots/auto/c8047e6f8d-m1.webp?v=462ea9b9",
+       "at": 2.13
+      },
+      {
+       "img": "assets/shots/auto/c8047e6f8d-m2.webp?v=07e31ed4",
+       "at": 3.67
+      },
+      {
+       "img": "assets/shots/auto/c8047e6f8d-m3.webp?v=277b7c55",
+       "at": 5.22
+      },
+      {
+       "img": "assets/shots/auto/c8047e6f8d-m4.webp?v=c8b7d886",
+       "at": 6.76
+      }
+     ]
     },
     {
      "id": "palipop",
@@ -74,7 +140,29 @@
      "tile": {
       "img": "assets/shots/auto/22889e9c41-t.webp?v=0d7b1d2b",
       "loop": "assets/shots/auto/22889e9c41-t.mp4?v=3b526d27"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/22889e9c41-m0.webp?v=48aba148",
+       "at": 0.4
+      },
+      {
+       "img": "assets/shots/auto/22889e9c41-m1.webp?v=7bbdae80",
+       "at": 1.46
+      },
+      {
+       "img": "assets/shots/auto/22889e9c41-m2.webp?v=bbac8521",
+       "at": 2.51
+      },
+      {
+       "img": "assets/shots/auto/22889e9c41-m3.webp?v=1022b8bf",
+       "at": 3.56
+      },
+      {
+       "img": "assets/shots/auto/22889e9c41-m4.webp?v=67e5468f",
+       "at": 4.62
+      }
+     ]
     },
     {
      "id": "lap-1080x1350-1",
@@ -89,7 +177,29 @@
      "tile": {
       "img": "assets/shots/auto/bee425a780-t.webp?v=e246c110",
       "loop": "assets/shots/auto/bee425a780-t.mp4?v=68fc92b6"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/bee425a780-m0.webp?v=09740cef",
+       "at": 0.21
+      },
+      {
+       "img": "assets/shots/auto/bee425a780-m1.webp?v=68ce98a8",
+       "at": 0.77
+      },
+      {
+       "img": "assets/shots/auto/bee425a780-m2.webp?v=efdf377f",
+       "at": 1.33
+      },
+      {
+       "img": "assets/shots/auto/bee425a780-m3.webp?v=ccc7db61",
+       "at": 1.9
+      },
+      {
+       "img": "assets/shots/auto/bee425a780-m4.webp?v=206da302",
+       "at": 2.46
+      }
+     ]
     }
    ]
   },
@@ -121,7 +231,29 @@
      "tile": {
       "img": "assets/shots/auto/b7ce49ddd7-t.webp?v=68b3b14f",
       "loop": "assets/shots/auto/b7ce49ddd7-t.mp4?v=c9a1c6f9"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/b7ce49ddd7-m0.webp?v=a3d19643",
+       "at": 0.36
+      },
+      {
+       "img": "assets/shots/auto/b7ce49ddd7-m1.webp?v=1b05f0d2",
+       "at": 1.3
+      },
+      {
+       "img": "assets/shots/auto/b7ce49ddd7-m2.webp?v=b74367e7",
+       "at": 2.25
+      },
+      {
+       "img": "assets/shots/auto/b7ce49ddd7-m3.webp?v=32da1d78",
+       "at": 3.19
+      },
+      {
+       "img": "assets/shots/auto/b7ce49ddd7-m4.webp?v=4d723f90",
+       "at": 4.14
+      }
+     ]
     },
     {
      "id": "logo-mark-loop",
@@ -136,7 +268,29 @@
      "tile": {
       "img": "assets/shots/auto/4bfd38ec0b-t.webp?v=0b4aed7b",
       "loop": "assets/shots/auto/4bfd38ec0b-t.mp4?v=5450e9be"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/4bfd38ec0b-m0.webp?v=8d739b6d",
+       "at": 0.8
+      },
+      {
+       "img": "assets/shots/auto/4bfd38ec0b-m1.webp?v=6f73cb8b",
+       "at": 2.9
+      },
+      {
+       "img": "assets/shots/auto/4bfd38ec0b-m2.webp?v=8b5f5999",
+       "at": 5
+      },
+      {
+       "img": "assets/shots/auto/4bfd38ec0b-m3.webp?v=102cdb5d",
+       "at": 7.11
+      },
+      {
+       "img": "assets/shots/auto/4bfd38ec0b-m4.webp?v=cae698de",
+       "at": 9.21
+      }
+     ]
     }
    ]
   },
@@ -168,7 +322,29 @@
      "tile": {
       "img": "assets/shots/auto/832a4bf5f4-t.webp?v=49bbaab9",
       "loop": "assets/shots/auto/832a4bf5f4-t.mp4?v=d841e635"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/832a4bf5f4-m0.webp?v=3f823277",
+       "at": 1.15
+      },
+      {
+       "img": "assets/shots/auto/832a4bf5f4-m1.webp?v=83533b17",
+       "at": 4.18
+      },
+      {
+       "img": "assets/shots/auto/832a4bf5f4-m2.webp?v=2b6a0c6e",
+       "at": 7.21
+      },
+      {
+       "img": "assets/shots/auto/832a4bf5f4-m3.webp?v=09ff1e23",
+       "at": 10.23
+      },
+      {
+       "img": "assets/shots/auto/832a4bf5f4-m4.webp?v=be771a3b",
+       "at": 13.26
+      }
+     ]
     },
     {
      "id": "fastoo-logo-animation",
@@ -183,7 +359,29 @@
      "tile": {
       "img": "assets/shots/auto/c703f3c7cf-t.webp?v=3034ad01",
       "loop": "assets/shots/auto/c703f3c7cf-t.mp4?v=96e69f4e"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/c703f3c7cf-m0.webp?v=f7d8e471",
+       "at": 0.48
+      },
+      {
+       "img": "assets/shots/auto/c703f3c7cf-m1.webp?v=bd0b751b",
+       "at": 1.74
+      },
+      {
+       "img": "assets/shots/auto/c703f3c7cf-m2.webp?v=2d627b20",
+       "at": 3
+      },
+      {
+       "img": "assets/shots/auto/c703f3c7cf-m3.webp?v=1e1fe4da",
+       "at": 4.26
+      },
+      {
+       "img": "assets/shots/auto/c703f3c7cf-m4.webp?v=2de5df14",
+       "at": 5.52
+      }
+     ]
     }
    ]
   },
@@ -215,7 +413,29 @@
      "tile": {
       "img": "assets/shots/auto/fe38210d33-t.webp?v=1daa53b7",
       "loop": "assets/shots/auto/fe38210d33-t.mp4?v=2c25616f"
-     }
+     },
+     "moments": [
+      {
+       "img": "assets/shots/auto/fe38210d33-m0.webp?v=608a4314",
+       "at": 0.96
+      },
+      {
+       "img": "assets/shots/auto/fe38210d33-m1.webp?v=d68982f7",
+       "at": 3.49
+      },
+      {
+       "img": "assets/shots/auto/fe38210d33-m2.webp?v=43b4497a",
+       "at": 6.01
+      },
+      {
+       "img": "assets/shots/auto/fe38210d33-m3.webp?v=04b6c530",
+       "at": 8.53
+      },
+      {
+       "img": "assets/shots/auto/fe38210d33-m4.webp?v=146a56d0",
+       "at": 11.06
+      }
+     ]
     }
    ]
   }

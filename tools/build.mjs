@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { bubbleFor, firstClip, tileFor, allClips } from './bubbles.mjs';
+import { bubbleFor, firstClip, tileFor, allClips, momentsFor } from './bubbles.mjs';
 import { project, story, shotGroup, overlay, seo } from '../admin/content.js';
 
 const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -54,7 +54,11 @@ for (const file of fs.existsSync('content/shots') ? fs.readdirSync('content/shot
   if (!g) continue;
   // list tiles (tools/bubbles.mjs): a 4:5 still and a silent loop per clip, when made
   const clips = allClips(en);
-  g.items.forEach((it, k) => { const t = tileFor(clips[k]); if (t && fs.existsSync(t.img)) it.tile = { img: t.img, ...(fs.existsSync(t.loop) ? { loop: t.loop } : {}) }; });
+  g.items.forEach((it, k) => {
+    const t = tileFor(clips[k]); if (t && fs.existsSync(t.img)) it.tile = { img: t.img, ...(fs.existsSync(t.loop) ? { loop: t.loop } : {}) };
+    const ms = momentsFor(clips[k]), tf = ms && t ? t.img.replace(/-t\.webp$/, '-m.json') : null;    // the globe's moments and the second each was taken at
+    if (ms && tf && fs.existsSync(tf)) { const at = JSON.parse(fs.readFileSync(tf, 'utf8')); it.moments = ms.filter(m => fs.existsSync(m.img)).map(m => ({ img: m.img, at: at[m.k] })); }
+  });
   groups.push(g);
 }
 groups.sort((a, b) => a.order - b.order);

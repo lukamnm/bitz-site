@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const AUTO = 'assets/shots/auto';
-const SIZE = 192, LOOP = 3, TILE_W = 400, TILE_H = 500;
+const SIZE = 192, LOOP = 3, TILE_W = 400, TILE_H = 500, MOMENTS = 5;   // MOMENTS stills per clip, spread over its length, for the globe
 
 // the preview files for one clip ("/assets/video/shots/x.webm"); null when the clip file is not there
 export function bubbleFor(clip) {
@@ -28,6 +28,9 @@ export const firstClip = en => { const it = (en.items || []).find(i => i.webm ||
 // the list tile for one clip (the "all shots" sheet): a 4:5 still + a 3 s silent 4:5 loop, same key as the bubble with a -t suffix
 export function tileFor(clip) { const b = bubbleFor(clip); return b && { ...b, img: `${AUTO}/${b.key}-t.webp`, loop: `${AUTO}/${b.key}-t.mp4`, tile: true }; }
 export const allClips = en => (en.items || []).filter(i => i.webm || i.mp4).map(i => i.webm || i.mp4);
+// the globe: MOMENTS stills from across the clip (4:5, like the tile), each with the second it was taken at
+export function momentsFor(clip) { const b = bubbleFor(clip); return b && Array.from({ length: MOMENTS }, (_, k) => ({ img: `${AUTO}/${b.key}-m${k}.webp`, k })); }
+export const momentTimes = dur => Array.from({ length: MOMENTS }, (_, k) => +Math.min(dur - 0.05, dur * (0.08 + 0.84 * k / (MOMENTS - 1))).toFixed(2));
 
 function ffmpegPath() {
   if (process.env.FFMPEG) return process.env.FFMPEG;
@@ -51,6 +54,10 @@ function make(b, ff) {
   const len = Math.min(LOOP, dur), s = Math.max(0, Math.min(t0 - 0.4, dur - len));
   execFileSync(ff, ['-hide_banner', '-loglevel', 'error', '-y', '-ss', s.toFixed(2), '-t', len.toFixed(2), '-i', b.src, '-an', '-vf', `${sq},fps=30`,
     '-c:v', 'libx264', '-profile:v', 'main', '-pix_fmt', 'yuv420p', '-crf', '27', '-preset', 'slow', '-movflags', '+faststart', path.join(SITE, b.loop)]);
+  if (b.tile) {                                                           // the moments ride on the tile entry: same crop, five seconds of the clip
+    momentTimes(dur).forEach((t, k) => execFileSync(ff, ['-hide_banner', '-loglevel', 'error', '-y', '-ss', String(t), '-i', b.src, '-frames:v', '1', '-vf', sq, '-c:v', 'libwebp', '-quality', '80', path.join(SITE, `${AUTO}/${b.key}-m${k}.webp`)]));
+    fs.writeFileSync(path.join(SITE, `${AUTO}/${b.key}-m.json`), JSON.stringify(momentTimes(dur)));
+  }
   return t0;
 }
 
@@ -62,12 +69,12 @@ function main() {
     const b = bubbleFor(firstClip(en)); if (b) wanted.push({ group: f, ...b });
     for (const c of allClips(en)) { const t = tileFor(c); if (t) wanted.push({ group: f + ' (tile)', ...t }); }
   }
-  const missing = wanted.filter(b => !fs.existsSync(path.join(SITE, b.img)) || !fs.existsSync(path.join(SITE, b.loop)));
+  const missing = wanted.filter(b => !fs.existsSync(path.join(SITE, b.img)) || !fs.existsSync(path.join(SITE, b.loop)) || (b.tile && !fs.existsSync(path.join(SITE, `${AUTO}/${b.key}-m.json`))));
   if (process.argv.includes('--check')) { console.log(missing.length ? `bubble previews missing for: ${missing.map(b => b.group).join(', ')}` : 'bubble previews up to date'); process.exit(missing.length ? 1 : 0); }
   const ff = ffmpegPath();
   for (const b of missing) { const t = make(b, ff); const kb = f => Math.round(fs.statSync(path.join(SITE, f)).size / 1024); console.log(`${b.group}: frame at ${t.toFixed(2)} s, still ${kb(b.img)} KB, loop ${kb(b.loop)} KB`); }
   // remove previews no group uses any more
-  const keep = new Set(wanted.flatMap(b => [path.basename(b.img), path.basename(b.loop)]));
+  const keep = new Set(wanted.flatMap(b => [path.basename(b.img), path.basename(b.loop), ...(b.tile ? [`${b.key}-m.json`, ...Array.from({ length: MOMENTS }, (_, k) => `${b.key}-m${k}.webp`)] : [])]));
   const autoDir = path.join(SITE, AUTO);
   for (const f of fs.existsSync(autoDir) ? fs.readdirSync(autoDir) : []) if (!keep.has(f)) { fs.rmSync(path.join(autoDir, f)); console.log(`removed unused ${f}`); }
   if (!missing.length) console.log('bubble previews up to date');
