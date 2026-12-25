@@ -203,6 +203,9 @@ window.bitzLoader = (() => {
     <p id="discLead"></p>
     <p class="meta" id="discMeta"></p>
     <a class="cv" id="discCv" hidden></a>
+    <!-- Contact only: the form stays behind this button; app.js moves #ask in after the text (on phones into the sheet below the circle) -->
+    <button type="button" id="cfToggle" class="dbtn" aria-expanded="false" aria-controls="ask" hidden></button>
+    <p class="meta or" id="discOr" hidden></p>
     <ul class="links" id="discLinks"></ul>
   </div>
 </div>
@@ -258,7 +261,7 @@ window.bitzLoader = (() => {
           <div class="row"><input name="name" autocomplete="name" required><input name="email" type="email" autocomplete="email" required></div>
           <textarea name="message" rows="3" required></textarea>
           <input class="hp" type="checkbox" name="hp_agree" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit"></button>
+          <div class="acts"><button type="submit"></button><button type="button" id="cfHide" class="cfhide" hidden></button></div>
           <p class="note" aria-live="polite"></p>
         </form>
       </div>
