@@ -37,7 +37,7 @@
     ],
     "cover": "/assets/img/tenmar-cover.webp",
     "coverVideo": {
-      "video": "",
+      "video": "/assets/video/projects/tenmar-cover.mp4",
       "webm": "",
       "sound": false
     },
@@ -161,7 +161,7 @@
     ],
     "home": {
       "img": "/assets/home/tenmar-home.webp",
-      "video": "",
+      "video": "/assets/video/projects/tenmar-home.mp4",
       "webm": ""
     },
     "seo": {
