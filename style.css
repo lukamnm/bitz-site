@@ -408,7 +408,7 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   /* Profile / Contact: no GL lens on phones, a plain black disc */
   /* Profile / Contact on phones (reference): the glass lens of the desktop, drawn by #mlens over a snapshot of the list; the circle is a bit
      wider than the screen, so the rim runs off both sides. The text column is fitted inside the round shape by app.js fitDisc() */
-  .disc{width:80vw;max-width:none;background:transparent;border-radius:50%;opacity:0;transition:opacity .5s}
+  .disc{width:104vw;max-width:none;background:transparent;border-radius:50%;opacity:0;transition:opacity .5s}
   .disc.on{opacity:1}
   .discIn{width:68%;gap:16px}
   .discIn p{font-size:14px;line-height:1.42;letter-spacing:-.02em}   /* app.js fitDisc() steps it down on small screens */
