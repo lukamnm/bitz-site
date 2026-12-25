@@ -81,21 +81,22 @@ export function createGlobe({ gsap, RM, host, tip, lang }) {
   // from that second. play() is called inside the tap, so the phones allow the sound
   function useTex(m, v) {
     m.userData.vt?.dispose();
-    const t = new THREE.VideoTexture(v); t.minFilter = THREE.LinearFilter; t.generateMipmaps = false;
+    const t = new THREE.VideoTexture(v); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true;
     m.userData.vt = t; m.material.uniforms.map.value = t;
   }
   function playOn(m, { loop, clip, at = 0, sound = false }) {
     stopOn(m);
     const vids = [], mk = (src, muted, looping) => { const v = document.createElement('video'); v.muted = muted; v.loop = looping; v.playsInline = true; v.preload = 'auto'; v.src = src; vids.push(v); return v; };
     m.userData.vids = vids; m.userData.clipOn = false;
-    if (loop) {
+    if (loop && !clip) {
       const lv = mk(loop, true, true);
       lv.addEventListener('loadeddata', () => { if (m.userData.vids === vids && !m.userData.clipOn) useTex(m, lv); }, { once: true });
       lv.play().catch(() => {});
     }
     if (clip) {
       const cv = mk(clip + (at ? `#t=${at}` : ''), !sound, false);
-      cv.addEventListener('playing', () => { if (m.userData.vids !== vids) return; m.userData.clipOn = true; useTex(m, cv); for (const v of vids) if (v !== cv) v.pause(); }, { once: true });
+      m.userData.pulse = gsap.to(m.material.uniforms.uO, { value: 0.45, duration: 0.6, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: 0.25 });
+      cv.addEventListener('playing', () => { if (m.userData.vids !== vids) return; m.userData.clipOn = true; useTex(m, cv); m.userData.pulse?.kill(); m.userData.pulse = null; gsap.to(m.material.uniforms.uO, { value: 1, duration: 0.25, overwrite: 'auto' }); }, { once: true });
       cv.addEventListener('ended', () => { if (m.userData.vids !== vids) return; try { cv.currentTime = at || 0; } catch {} cv.play().catch(() => {}); });
       cv.play().catch(() => { cv.muted = true; cv.play().catch(() => {}); });     // a browser that refuses the sound still shows the motion
     }
@@ -103,6 +104,7 @@ export function createGlobe({ gsap, RM, host, tip, lang }) {
   function stopOn(m) {
     const vids = m.userData.vids; if (!vids) return;
     m.material.uniforms.map.value = m.userData.still; m.userData.vt?.dispose(); m.userData.vt = null; m.userData.vids = null; m.userData.clipOn = false;
+    if (m.userData.pulse) { m.userData.pulse.kill(); m.userData.pulse = null; }
     for (const v of vids) { v.pause(); v.removeAttribute('src'); v.load(); }
   }
   const hit = () => { ray.setFromCamera(ptr, camera); const h = ray.intersectObjects(G.tiles, false); return h.length ? h[0].object : null; };
@@ -142,7 +144,7 @@ export function createGlobe({ gsap, RM, host, tip, lang }) {
     pointerPos(e);
     if (drag.on && e.pointerId === drag.id) {
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.x = e.clientX; drag.y = e.clientY; drag.moved += Math.abs(dx) + Math.abs(dy);
-      if (drag.moved > 4) { G.tween = false; gsap.killTweensOf(rot); rot.vy = dx * 0.0045; rot.vx = dy * 0.0035; }
+      if (drag.moved > 4) { G.tween = false; gsap.killTweensOf(rot); rot.vy = dx * 0.0045; rot.vx = dy * 0.0035; if (G.focused && drag.moved > 10) unfocus(); }
       return;
     }
     if (e.pointerType === 'mouse') { setHover(hit()); tip.style.transform = `translate(${e.clientX + 14}px, ${e.clientY + 18}px)`; }
