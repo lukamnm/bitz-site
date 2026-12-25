@@ -408,17 +408,18 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   /* Profile / Contact: no GL lens on phones, a plain black disc */
   /* Profile / Contact on phones (reference): the glass lens of the desktop, drawn by #mlens over a snapshot of the list; the circle is a bit
      wider than the screen, so the rim runs off both sides. The text column is fitted inside the round shape by app.js fitDisc() */
-  .disc{width:104vw;max-width:none;background:transparent;border-radius:50%;opacity:0;transition:opacity .5s}
+  .disc{width:80vw;max-width:none;background:transparent;border-radius:50%;opacity:0;transition:opacity .5s}
   .disc.on{opacity:1}
   .discIn{width:68%;gap:16px}
   .discIn p{font-size:14px;line-height:1.42;letter-spacing:-.02em}   /* app.js fitDisc() steps it down on small screens */
   .discIn .meta,.discIn .links{font-size:10px}
   .discIn .links{gap:8px 16px}
   /* Contact on phones: the circle moves up and the form gets a black sheet that scrolls under it */
-  .disc.withform{width:84vw;top:max(190px,28svh)}
-  .discForm{display:block;position:fixed;left:0;right:0;bottom:0;top:calc(max(190px,28svh) + 42vw + 44px);z-index:26;overflow:hidden;border-radius:24px 24px 0 0;
+  .disc.withform{width:72vw;top:max(190px,28svh)}
+  .discForm{display:block;position:fixed;left:0;right:0;bottom:0;top:calc(max(190px,28svh) + 36vw + 56px);z-index:26;overflow:hidden;border-radius:24px 24px 0 0;
     background:#000;color:#fff;opacity:0;pointer-events:none;transition:opacity .5s ease-out}
-  .discForm .dfs{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:20px 15px 32px}
+  .discForm .dfs{height:100%;overflow-y:auto;overscroll-behavior:contain;padding:20px 15px 72px}
+  body:has(.discForm.on) .nav{z-index:27}   /* the bottom bar (Featured / Blog / Close) stays above the form sheet */
   .discForm.on{opacity:1;pointer-events:auto;transition-delay:.35s}
   .discForm:not(.fopen){display:none}
   .dbtn,.cf button.cfhide{font-size:11px;padding:0 20px}
@@ -429,7 +430,7 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   .discForm .ask p{margin-bottom:14px}
   .discForm .cf{gap:12px}
   .discForm .cf textarea{min-height:3.6em}
-  body.nolens .disc.withform{width:84vw;top:max(190px,28svh)}
+  body.nolens .disc.withform{width:72vw;top:max(190px,28svh)}
   .ask{padding:0 15px;font-size:14px;line-height:1.45}
   .ask h3{font-size:10px;margin-bottom:8px}
   .ask p{margin-bottom:14px}
