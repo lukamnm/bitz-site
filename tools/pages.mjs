@@ -254,7 +254,20 @@ const goneRules = BASE === '/' ? [
   `RedirectMatch 301 ^/ge/portfolio/(${gone.join('|')})/?$ https://bitz.ge/ge/`,
   '',
 ] : [];
-fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
+// old WordPress archives and files that still answer 200 and are indexed (T-0335, T-0381): 301 to the nearest live page.
+// Anchored so /blog/yyyy/mm/dd/<slug>/ posts, /stories/, real /portfolio/<slug>/ and the WordPress leftovers are untouched.
+const archiveRules = BASE === '/' ? [
+  '# old WordPress archives and resume files: 301 (T-0335, T-0381)',
+  'RedirectMatch 301 ^/blog/(category|tag)/ https://bitz.ge/stories/',
+  'RedirectMatch 301 ^/blog/portfolio_category/ https://bitz.ge/',
+  'RedirectMatch 301 ^/ge/portfolio_category/ https://bitz.ge/ge/',
+  'RedirectMatch 301 ^/bitz-resume-en\\.pdf$ https://bitz.ge/assets/docs/resume-en-2026.pdf',
+  'RedirectMatch 301 ^/bitz-resume-ge\\.pdf$ https://bitz.ge/assets/docs/resume-ge-2026.pdf',
+  'RedirectMatch 301 ^/wp-content/uploads/2023/10/resume-ge-2026\\.pdf$ https://bitz.ge/assets/docs/resume-ge-2026.pdf',
+  'RedirectMatch 301 ^/portfolio/kredo-banki/?$ https://bitz.ge/',
+  '',
+] : [];
+fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, ...archiveRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
 // sitemap with language pairs and images
 const urlEntry = pg => {
   const alts = ['en', 'ka'].filter(k => pg.alt[k] != null).map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${esc(abs(pg.alt[k]))}"/>`);
