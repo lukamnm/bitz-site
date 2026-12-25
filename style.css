@@ -373,7 +373,7 @@ body.preload .logo img{visibility:hidden}                   /* the header logo a
   #stack #shotsNav{position:static;transform:none;display:flex;gap:clamp(10px,(100vw - 330px)/4,18px);padding:4px 0 18px}
   #stack .bub{width:min(58px,calc((100vw - 80px)/5));height:auto;aspect-ratio:1}      /* five bubbles always fit the narrowest phone */
   #stack .bub .lbl{display:block;opacity:.62;transform:translate(-50%,8px);font-size:10px;text-transform:uppercase;font-feature-settings:"case" on}
-  #stack .bub.all .lbl{left:auto;right:0;transform:translate(0,8px)}   /* the last label ("ყველა კლიპი" is wider than its 58 px circle) ends at the circle's edge, in line with the cards, instead of running 10 px from the screen edge */
+  #stack .bub.all .lbl{white-space:normal;width:100%;text-align:center;line-height:1.25}   /* the last label ("ყველა კლიპი" is wider than its 58 px circle) wraps to two lines under the circle instead of running 10 px from the screen edge or touching its neighbour */
   #stack .bub:hover{transform:none}
   #stack .bub:active{transform:scale(.94)}
   /* the opened project (reference: a white sheet 20 / 15 px from the edges, radius 15, 34 px title, images 10 px in and 30 px apart) */
