@@ -207,6 +207,10 @@ for (const pg of pages) {
 const nf = { ...pages[0], path: '404.html', title: 'Page not found | bitz', description: 'This page does not exist. The work, the blog and the profile are one click away.',
   doc: `<h1>Page not found</h1><p>This address does not exist on bitz.ge.</p>` };
 fs.writeFileSync(path.join(OUT, '404.html'), render(nf).replace(/<link rel="canonical"[^>]*>\n?/, '').replace(/<link rel="alternate"[^>]*>\n?/g, '').replace(/<meta name="robots"[^>]*>\n?/, '').replace('<!--seo-->', '<!--seo-->\n<meta name="robots" content="noindex">'));
+// Georgian twin under /ge/ (strings from T-0337, two-pass Georgian)
+const nfKa = { ...pages.find(p => p.path === pre('ka')), path: 'ge/404.html', title: 'გვერდი ვერ მოიძებნა | Bitz', description: 'ასეთი გვერდი არ არსებობს. ნამუშევრები, ბლოგი და პროფილი ერთ კლიკზეა.',
+  doc: `<h1>გვერდი ვერ მოიძებნა</h1><p>ეს მისამართი bitz.ge-ზე არ არსებობს.</p>` };
+fs.writeFileSync(path.join(OUT, 'ge', '404.html'), render(nfKa).replace(/<link rel="canonical"[^>]*>\n?/, '').replace(/<link rel="alternate"[^>]*>\n?/g, '').replace(/<meta name="robots"[^>]*>\n?/, '').replace('<!--seo-->', '<!--seo-->\n<meta name="robots" content="noindex">'));
 // .htaccess: on the preview (a sub-folder) a small file of its own; at the root (live) our directives are ADDED to the WordPress one
 // kept in tools/root-htaccess.txt (copied from the server), so WordPress keeps serving every address that is not a real folder of ours
 // (/derci-labs/, /privacy-policy/, /cookie-policy/, its admin, the /ge/ multisite paths): its rules pass real files and folders through
@@ -215,6 +219,9 @@ const ours = [
   '# no rewriting of our own: every address is a real folder with an index.html',
   'DirectoryIndex index.html index.php',
   `ErrorDocument 404 ${BASE}404.html`,
+  `<If "%{REQUEST_URI} =~ m#^${BASE}ge/#">`,
+  `  ErrorDocument 404 ${BASE}ge/404.html`,
+  '</If>',
   '<IfModule mod_headers.c>',
   '  <FilesMatch "\\.html$">',
   '    Header set Cache-Control "no-cache"',
@@ -267,7 +274,23 @@ const archiveRules = BASE === '/' ? [
   'RedirectMatch 301 ^/portfolio/kredo-banki/?$ https://bitz.ge/',
   '',
 ] : [];
-fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, ...archiveRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
+// unknown addresses (T-0441): WordPress's last rule (RewriteRule . index.php) answered every miss with the old Colega 404. Before the WordPress block,
+// anything that is not a real file or folder and not a WordPress leftover answers 404 itself, so the ErrorDocument lines below serve our static pages.
+// WordPress keeps: /derci-labs/ (+ privacy, terms), /privacy-policy/, /cookie-policy/, its admin, login, json, content, includes, cron, xmlrpc, feeds, ms-files and any .php, also under /ge/.
+const notFoundRules = BASE === '/' ? [
+  '# unknown addresses: static 404 pages, not the WordPress theme (T-0441)',
+  '<IfModule mod_rewrite.c>',
+  'RewriteEngine On',
+  'RewriteCond %{REQUEST_FILENAME} !-f',
+  'RewriteCond %{REQUEST_FILENAME} !-d',
+  'RewriteCond %{REQUEST_URI} !^/(ge/)?(derci-labs|privacy-policy|cookie-policy|wp-admin|wp-login\\.php|wp-json|wp-content|wp-includes|wp-cron\\.php|xmlrpc\\.php|feed|comments|files)(/|$)',
+  'RewriteCond %{REQUEST_URI} !^/(ge/)?\\.well-known/',
+  'RewriteCond %{REQUEST_URI} !\\.php$',
+  'RewriteRule ^ - [R=404,L]',
+  '</IfModule>',
+  '',
+] : [];
+fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, ...archiveRules, ...notFoundRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
 // sitemap with language pairs and images
 const urlEntry = pg => {
   const alts = ['en', 'ka'].filter(k => pg.alt[k] != null).map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${esc(abs(pg.alt[k]))}"/>`);
