@@ -1,6 +1,6 @@
 <?php
 // contact.php - the Contact overlay's form posts here (JSON: name, email, message, lang, page, t, website).
-// Sends the message to TO through WordPress's mailer (its SMTP plugin) when WordPress lives on this server, else PHP's own mail().
+// Sends the message to TO through the Brevo API (key file outside the web root); until that key is placed, falls back to WordPress's mailer, then PHP's mail().
 // Replies: {"ok":true} or {"ok":false,"error":"method|origin|fields|rate|send"}.
 declare(strict_types=1);
 const TO = 'chat@bitz.ge';
@@ -37,7 +37,37 @@ $hits[] = time();
 $subject = "bitz.ge: message from $name";
 $body = "Name: $name\nEmail: $email\nLanguage: $lang\nPage: " . $line('page', 300) . "\nSource: site\nIP: $ip\n\n$message\n";
 $sent = false;
-for ($dir = __DIR__, $i = 0; $i < 4; $i++, $dir = dirname($dir)) {                            // WordPress above this folder?
+// 1. Brevo transactional API. The key is a file OUTSIDE the web root (never in the repo): bitz-secrets/brevo.json
+//    next to or above the web folder, {"apiKey":"..."}; or the BREVO_API_KEY environment variable.
+$key = (string) (getenv('BREVO_API_KEY') ?: '');
+for ($dir = dirname(__DIR__), $i = 0; $key === '' && $i < 3; $i++, $dir = dirname($dir)) {
+  $f = "$dir/bitz-secrets/brevo.json";
+  if (is_file($f)) { $j = json_decode((string) @file_get_contents($f), true); $key = is_array($j) ? trim((string) ($j['apiKey'] ?? '')) : ''; }
+}
+if ($key !== '') {
+  $payload = json_encode([
+    'sender' => ['name' => "$name via bitz.ge", 'email' => 'chat@' . FROM_DOMAIN],
+    'to' => [['email' => TO]],
+    'replyTo' => ['name' => $name, 'email' => $email],
+    'subject' => $subject,
+    'textContent' => $body,
+    'tags' => ['site-contact'],
+  ], JSON_UNESCAPED_UNICODE);
+  $hdr = ['api-key: ' . $key, 'accept: application/json', 'content-type: application/json'];
+  $code = 0;
+  if (function_exists('curl_init')) {
+    $c = curl_init('https://api.brevo.com/v3/smtp/email');
+    curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $payload, CURLOPT_HTTPHEADER => $hdr, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 12]);
+    $res = curl_exec($c); $code = (int) curl_getinfo($c, CURLINFO_HTTP_CODE); curl_close($c);
+  } else {
+    $res = @file_get_contents('https://api.brevo.com/v3/smtp/email', false, stream_context_create(['http' => ['method' => 'POST', 'header' => implode("\r\n", $hdr), 'content' => $payload, 'timeout' => 12, 'ignore_errors' => true]]));
+    if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) $code = (int) $m[1];
+  }
+  $sent = $code >= 200 && $code < 300;
+  if (!$sent) error_log("bitz contact: brevo answered $code: " . substr((string) $res, 0, 200));   // never logs the key
+}
+// 2. Fallback while no key is placed: WordPress's mailer if it still lives above this folder, then PHP mail().
+for ($dir = __DIR__, $i = 0; !$sent && $i < 4; $i++, $dir = dirname($dir)) {                            // WordPress above this folder?
   if (!is_file("$dir/wp-load.php")) continue;
   if (!defined('WP_USE_THEMES')) define('WP_USE_THEMES', false);
   ob_start();
