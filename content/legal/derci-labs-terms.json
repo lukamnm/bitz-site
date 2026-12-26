@@ -1,0 +1,20 @@
+{
+  "path": "derci-labs/terms",
+  "noindex": true,
+  "en": {
+    "title": "Derci Labs - Terms of Service",
+    "description": "Terms of service of Derci Labs, a personal tool for publishing original short-form video content.",
+    "blocks": [
+      { "p": "_Last updated: September 26, 2026_" },
+      { "p": "Derci Labs is a personal tool operated by Luka Gabidzashvili (Tbilisi, Georgia) for publishing original short-form video content to the operator’s own TikTok account." },
+      { "ol": [
+        "**Use.** The tool is used solely by its operator. It is not offered to the public and no accounts are created for third parties.",
+        "**Content.** All videos and captions uploaded through the tool are original content created by the operator. AI-generated content is labeled as such.",
+        "**Third-party services.** The tool uses the TikTok Content Posting API under TikTok’s Developer Terms. Use of TikTok is governed by TikTok’s own Terms of Service.",
+        "**Liability.** The tool is provided as is, without warranty of any kind.",
+        "**Contact.** {email}"
+      ] }
+    ]
+  },
+  "ka": null
+}

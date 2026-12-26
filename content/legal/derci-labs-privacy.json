@@ -1,0 +1,16 @@
+{
+  "path": "derci-labs/privacy",
+  "noindex": true,
+  "en": {
+    "title": "Derci Labs - Privacy Policy",
+    "description": "Privacy policy of Derci Labs, a personal tool for publishing original short-form video content.",
+    "blocks": [
+      { "p": "_Last updated: September 26, 2026_" },
+      { "p": "Derci Labs does not collect, store, or share any personal data from TikTok users." },
+      { "p": "The only data processed is the operator’s own TikTok OAuth access token, stored locally on the operator’s computer and used exclusively to upload the operator’s own videos. It is never transmitted to any third party other than TikTok." },
+      { "p": "No cookies, analytics, or tracking are used." },
+      { "p": "To request deletion of any data, contact {email}." }
+    ]
+  },
+  "ka": null
+}

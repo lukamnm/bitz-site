@@ -1,0 +1,12 @@
+{
+  "path": "derci-labs",
+  "noindex": true,
+  "en": {
+    "title": "Derci Labs",
+    "description": "Derci Labs is a personal tool operated by Luka Gabidzashvili for publishing original short-form video content.",
+    "blocks": [
+      { "p": "Derci Labs is a personal tool operated by Luka Gabidzashvili for publishing original short-form video content." }
+    ]
+  },
+  "ka": null
+}

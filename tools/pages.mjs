@@ -108,10 +108,17 @@ function head(pg) {
 }
 // the readable version: plain semantic HTML, no images (they would download in the background; images reach Google via the sitemap and JSON-LD)
 const a = (href, text) => `<a href="${esc(href || './')}" tabindex="-1">${esc(text)}</a>`;   // "" would mean "this page" under <base>: the home is "./"
+// footer links to the two policies (T-0445), in the readable version of every page; /ge/ links to the Georgian twin once content/legal has it, else to the English page
+const LEGAL_KEYS = [['privacy-policy', 'Privacy Policy', 'კონფიდენციალურობის პოლიტიკა'], ['cookie-policy', 'Cookie Policy', 'ქუქი-ფაილების პოლიტიკა']];
+const legalLinks = L => {
+  const items = LEGAL_KEYS.map(([k, en, ka]) => { const has = L === 'ka' && legalHasKa(k); return `<li${L === 'ka' && !has ? ' lang="en"' : ''}>${a((has ? 'ge/' : '') + k + '/', has ? ka : en)}</li>`; });
+  return `<footer><ul>${items.join('')}</ul></footer>`;
+};
 function siteNav(L, pg) {
   const w = W[L], other = pg.alt[L === 'ka' ? 'en' : 'ka'];
   return `<nav aria-label="bitz"><ul><li>${a(pre(L), w.home)}</li><li>${a(pre(L) + 'stories/', w.blog)}</li><li>${a(pre(L) + 'shots/', w.shots)}</li><li>${a(pre(L) + 'about/', w.profile)}</li><li>${a(pre(L) + 'contact/', w.contact)}</li>`
-    + (other != null ? `<li lang="${L === 'ka' ? 'en' : 'ka'}">${a(other, w.lang)}</li>` : '') + '</ul></nav>';
+    + (other != null ? `<li lang="${L === 'ka' ? 'en' : 'ka'}">${a(other, w.lang)}</li>` : '') + '</ul></nav>'
+    + legalLinks(L);
 }
 // a section's text is one string (projects) or a list of paragraphs (blog posts; "• " marks a list item)
 const paras = list => (list || []).map(s => (s.h ? `<h2>${esc(s.h)}</h2>` : '')
@@ -185,6 +192,60 @@ for (const L of ['en', 'ka']) {
   }
 }
 // the Georgian home / list / profile pages always exist; a page whose Georgian twin is missing (a post without a translation) has alt.ka = null
+
+// ---------------------------------------------------------------- legal pages (T-0445)
+// content/legal/*.json: the text of /privacy-policy/, /cookie-policy/ and the three /derci-labs/ pages, carried over from WordPress as it was.
+// Plain static pages (own stylesheet legal.css, no app, no analytics). "ka" is null until the Georgian Editor writes it; a page with a ka block also gets /ge/<path>/.
+// The addresses stay the same as on WordPress, so a TikTok app registration pointing at /derci-labs/... keeps working.
+const LEGAL_DIR = new URL('../content/legal/', import.meta.url);
+const legal = fs.existsSync(LEGAL_DIR) ? fs.readdirSync(LEGAL_DIR).filter(f => f.endsWith('.json')).sort().map(f => JSON.parse(fs.readFileSync(new URL(f, LEGAL_DIR), 'utf8'))) : [];
+const LEGAL_UI = { en: { home: 'Home', privacy: 'Privacy Policy', cookie: 'Cookie Policy', contact: 'Contact', derci: 'Derci Labs', dprivacy: 'Privacy', terms: 'Terms', back: 'Back to bitz.ge' },
+  ka: { home: 'მთავარი', privacy: 'კონფიდენციალურობის პოლიტიკა', cookie: 'ქუქი-ფაილების პოლიტიკა', contact: 'კონტაქტი', derci: 'Derci Labs', dprivacy: 'კონფიდენციალურობა', terms: 'პირობები', back: 'bitz.ge-ზე დაბრუნება' } };
+const legalHasKa = key => legal.some(e => e.path === key && e.ka);
+const MAIL = 'chat@bitz.ge';
+const inline = s => esc(s).replace(/\{email\}/g, `<a href="mailto:${MAIL}">${MAIL}</a>`)
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/^_(.+)_$/, '<em>$1</em>')
+  .replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (m, t, u) => `<a href="${u.replace(/^\//, '')}">${t}</a>`);   // site links are relative to <base>
+const legalBody = blocks => blocks.map(b => b.h ? `<h2>${inline(b.h)}</h2>` : b.ol ? `<ol>${b.ol.map(i => `<li>${inline(i)}</li>`).join('')}</ol>` : `<p>${inline(b.p)}</p>`).join('\n');
+function legalPage(e, L) {
+  const t = e[L], u = LEGAL_UI[L], p = (L === 'ka' ? 'ge/' : '') + e.path + '/', can = abs(p), isDerci = e.path.startsWith('derci-labs');
+  const links = isDerci
+    ? [['derci-labs/', u.derci], ['derci-labs/privacy/', u.dprivacy], ['derci-labs/terms/', u.terms], ['', u.back]]
+    : [[pre(L), u.home], [pre(L) + 'privacy-policy/', u.privacy], [pre(L) + 'cookie-policy/', u.cookie], [pre(L) + 'contact/', u.contact]];
+  const alt = e.ka ? `<link rel="alternate" hreflang="en" href="${esc(abs(e.path + '/'))}">\n<link rel="alternate" hreflang="ka" href="${esc(abs('ge/' + e.path + '/'))}">\n<link rel="alternate" hreflang="x-default" href="${esc(abs(e.path + '/'))}">` : '';
+  return `<!doctype html>
+<html lang="${L}">
+<head>
+<meta charset="utf-8">
+<base href="${BASE}">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(t.title)} | Bitz</title>
+<meta name="description" content="${esc(t.description)}">
+${e.noindex || !INDEX ? '<meta name="robots" content="noindex, nofollow">' : ''}
+<link rel="canonical" href="${esc(can)}">
+${alt}
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="legal.css">
+</head>
+<body>
+<header class="lh"><a href="${pre(L) || './'}" class="lg" aria-label="Bitz"><img src="assets/img/logo.svg" alt="Bitz" width="72"></a></header>
+<main class="lm">
+<h1>${esc(t.title)}</h1>
+${legalBody(t.blocks)}
+</main>
+<footer class="lf"><nav aria-label="Footer">${links.map(([h, l]) => `<a href="${h || './'}">${esc(l)}</a>`).join('')}</nav></footer>
+</body>
+</html>
+`;
+}
+const legalOut = [];
+for (const e of legal) for (const L of ['en', 'ka']) {
+  if (!e[L]) continue;
+  const d = path.join(OUT, (L === 'ka' ? 'ge/' : '') + e.path); fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, 'index.html'), legalPage(e, L)); legalOut.push((L === 'ka' ? 'ge/' : '') + e.path + '/');
+}
 
 // ---------------------------------------------------------------- write
 function render(pg) {
@@ -305,4 +366,5 @@ fs.writeFileSync(path.join(OUT, 'sitemap.xml'), ['<?xml version="1.0" encoding="
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">',
   ...pages.map(urlEntry), '</urlset>', ''].join('\n'));
 fs.writeFileSync(path.join(OUT, 'robots.txt'), INDEX ? `User-agent: *\nAllow: /\nDisallow: ${BASE}admin/\n\nSitemap: ${abs('sitemap.xml')}\n` : 'User-agent: *\nDisallow: /\n');
+console.log(`legal pages: ${legalOut.join(' ')}`);
 console.log(`pages: ${n} addresses (${pages.filter(p => p.lang === 'en').length} English, ${pages.filter(p => p.lang === 'ka').length} Georgian) + 404, sitemap.xml, robots.txt, .htaccess; base ${BASE}${INDEX ? '' : ' (noindex preview)'}`);

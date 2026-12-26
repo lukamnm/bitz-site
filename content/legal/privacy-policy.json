@@ -1,0 +1,43 @@
+{
+  "path": "privacy-policy",
+  "noindex": false,
+  "en": {
+    "title": "Privacy Policy",
+    "description": "How Bitz.ge collects, uses and protects personal data.",
+    "blocks": [
+      { "p": "_Last updated: August 12, 2026_" },
+      { "h": "Introduction" },
+      { "p": "This Privacy Policy explains how Bitz.ge, the portfolio website of Luka Gabidzashvili, a full-stack designer based in Tbilisi, Georgia, collects, uses, and protects your personal data when you visit this website or get in touch with us. We serve clients across the EU and internationally and this policy complies with the EU GDPR. For cookie-specific detail, see our Cookie Policy at bitz.ge/cookie-policy." },
+      { "h": "Who We Are" },
+      { "p": "Bitz.ge is operated by Luka Gabidzashvili, a freelance full-stack designer working in branding, graphic design, 3D, motion, and UI/UX. For any privacy-related question, reach us at {email}." },
+      { "h": "What Personal Data We Collect" },
+      { "p": "**Contact form submissions** - name, email, and message content when you use the contact form." },
+      { "p": "**Analytics data** - Google Analytics collects aggregate data on page views, time on site, general location, device/browser type, and referral source. Not used to identify you personally, and only runs after you consent via the cookie banner." },
+      { "p": "**Cookies** - see our Cookie Policy for full detail." },
+      { "p": "We do not run e-commerce, do not process payment details, and do not offer visitor accounts or logins." },
+      { "h": "Why We Process Your Data" },
+      { "p": "**Consent** - for analytics cookies, activated only after you accept via the cookie banner." },
+      { "p": "**Legitimate interest** - for responding to contact form inquiries." },
+      { "p": "**Contract / pre-contractual steps** - if your inquiry relates to a potential design project, to discuss and prepare a work agreement." },
+      { "h": "How Long We Keep Your Data" },
+      { "p": "We keep contact form messages and analytics data for as long as reasonably necessary to respond to inquiries, maintain any resulting business relationship, and meet reasonable record-keeping needs, after which it is deleted or anonymized. Analytics data also follows Google Analytics’ own standard retention settings." },
+      { "h": "Who We Share Your Data With" },
+      { "p": "We do not sell your personal data. We share limited data with service providers who act as processors on our behalf: our hosting provider (stores site and form data), Google Analytics (processes anonymized/aggregated analytics data, may transfer data outside the EU under its own GDPR safeguards), our contact form service, and our email provider. We may also disclose data where required by law." },
+      { "h": "International Data Transfers" },
+      { "p": "Because some providers (such as Google) operate globally, your data may be processed outside the EEA. Where this happens, we rely on the provider’s own GDPR-compliant safeguards such as Standard Contractual Clauses." },
+      { "h": "Your Rights Under GDPR" },
+      { "p": "You have the right to: access your data, request correction, request erasure, restrict processing, object to processing (including analytics), request data portability, withdraw consent at any time via the cookie preferences panel, and complain to a supervisory authority (in Georgia, the Personal Data Protection Service; in the EU, your national authority). To exercise any of these, contact {email}." },
+      { "h": "Cookies" },
+      { "p": "This site uses cookies, including analytics cookies that only activate after consent. Full detail is in our Cookie Policy at bitz.ge/cookie-policy." },
+      { "h": "Data Security" },
+      { "p": "We take reasonable technical and organizational measures to protect your data, including relying on reputable hosting and service providers, though no method of transmission is 100 percent secure." },
+      { "h": "Children’s Privacy" },
+      { "p": "This site is not directed at children and we do not knowingly collect data from them." },
+      { "h": "Changes to This Policy" },
+      { "p": "We may update this policy from time to time. Changes will be posted here with an updated revision date." },
+      { "h": "Contact Us" },
+      { "p": "Questions about this policy or your data - contact us at {email}." }
+    ]
+  },
+  "ka": null
+}

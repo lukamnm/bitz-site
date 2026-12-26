@@ -1,0 +1,40 @@
+{
+  "path": "cookie-policy",
+  "noindex": false,
+  "en": {
+    "title": "Cookie Policy (EU)",
+    "description": "How Bitz.ge uses cookies and similar technologies, and the choices you have.",
+    "blocks": [
+      { "p": "_Last updated: August 12, 2026_" },
+      { "h": "What This Policy Covers" },
+      { "p": "This Cookie Policy explains how Bitz.ge (“we,” “us,” or “the site”), the portfolio website of Luka Gabidzashvili, a full-stack designer based in Tbilisi, Georgia, uses cookies and similar tracking technologies when you visit this website. It explains what these technologies are, why we use them, and the choices you have." },
+      { "p": "This policy should be read alongside our Privacy Policy, which explains in more detail how we handle personal data." },
+      { "h": "What Are Cookies" },
+      { "p": "Cookies are small text files placed on your device (computer, tablet, or mobile) when you visit a website. They are widely used to make websites work, work more efficiently, and to provide information to the site owner. Similar technologies include local storage and pixels, and this policy covers those as well." },
+      { "p": "Cookies can be “session” cookies, which are deleted when you close your browser, or “persistent” cookies, which remain on your device for a set period or until you delete them. They can also be “first-party” cookies (set by this site) or “third-party” cookies (set by another service we use, such as an analytics or embed provider)." },
+      { "h": "Why We Use Cookies" },
+      { "p": "We use cookies to keep the site functioning properly, to remember your cookie consent choices, to understand how visitors use the site so we can improve it, and, where applicable, to support embedded content from third-party platforms (such as social media posts or videos shown on portfolio pages)." },
+      { "h": "Categories of Cookies We Use" },
+      { "p": "**Necessary / Functional Cookies**" },
+      { "p": "These cookies are essential for the website to operate correctly. They include cookies that remember your cookie consent preferences (set by our consent management tool) and cookies needed for core functionality such as submitting the contact form. These cookies do not require your consent because the site cannot function properly without them, but we still disclose them here for transparency." },
+      { "p": "**Analytics Cookies**" },
+      { "p": "We use Google Analytics to understand how visitors interact with the site - for example, which pages are visited, how long visitors stay, and which country or device they are using. This helps us improve the site’s content and performance. These cookies collect information in an aggregated, and where possible anonymized, form. Analytics cookies are only set after you give consent through our cookie banner." },
+      { "p": "**Marketing and Social Media Cookies**" },
+      { "p": "Some pages on this site may include embedded content from third-party platforms, such as social media posts, video players, or design showcases (for example from Behance, Instagram, LinkedIn, or Vimeo). These providers may set their own cookies when their content is displayed, which can be used to track your activity across other websites you visit. We do not control these cookies directly - they are governed by the third party’s own privacy and cookie policies. These cookies, where present, are only activated after you give consent." },
+      { "h": "How We Manage Your Consent" },
+      { "p": "When you first visit Bitz.ge, a cookie consent banner appears asking you to accept or decline non-essential cookies (analytics, marketing, and embedded content). This banner is powered by a GDPR-compliant consent management platform that records your choice and ensures cookies outside the “necessary” category are only placed after you have given explicit consent, in line with EU GDPR and ePrivacy requirements." },
+      { "p": "You can change your mind at any time. Most consent banners of this kind include a small tab or icon (usually in a corner of the screen) that lets you reopen your cookie preferences and update or withdraw your consent whenever you like." },
+      { "h": "How to Manage or Withdraw Consent" },
+      { "p": "You have several ways to control cookies on this site:" },
+      { "p": "Use the cookie preferences panel available via the consent banner (or its reopening icon) to accept, decline, or customize cookie categories at any time." },
+      { "p": "Adjust your browser settings to block or delete cookies. Most browsers let you see what cookies are stored and delete them individually or entirely - check your browser’s help section for instructions, as the steps vary between Chrome, Firefox, Safari, and Edge." },
+      { "p": "Opt out of Google Analytics specifically using the Google Analytics Opt-out Browser Add-on, available from Google." },
+      { "p": "Please note that blocking or deleting necessary cookies may affect how parts of this website function." },
+      { "h": "Changes to This Policy" },
+      { "p": "We may update this Cookie Policy from time to time to reflect changes in the cookies we use or for legal, operational, or regulatory reasons. Any changes will be posted on this page with an updated revision date." },
+      { "h": "Contact Us" },
+      { "p": "If you have any questions about this Cookie Policy or how we use cookies, please contact us through our [contact page](/contact/)." }
+    ]
+  },
+  "ka": null
+}
