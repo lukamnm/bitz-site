@@ -1397,7 +1397,7 @@ function closeProject() {
         .to(g.querySelectorAll('.nm, i'), { opacity: 1, duration: 0.25 * D }, 0.8 * D)
         .add(() => { el.style.visibility = ''; g.remove(); }, 0.98 * D);
     } else {
-      tl.to(panel, { opacity: 0, y: 30, duration: 0.45 * D, ease: 'power2.in', onComplete: () => gsap.set(panel, { y: 0 }) }, 0.15 * D);
+      tl.to(panel, { opacity: 0, y: 30, duration: 0.45 * D, ease: 'power2.in', onComplete: () => gsap.set(panel, { clearProps: 'transform' }) }, 0.15 * D);   // a leftover transform would make the fixed #close scroll with the sheet
     }
     if (RM) tl.progress(1);
     return;
@@ -1425,7 +1425,7 @@ function switchProject(dir) {
     gsap.timeline({ onComplete: () => { busy = false; } })
       .to(panel, { opacity: 0, x: -dir * 28, duration: 0.25 * D, ease: 'power2.in' })
       .add(() => { S.open = ni; syncUrl(false); fill(L[ni]); gsap.set(fades, { opacity: 1 }); })
-      .fromTo(panel, { x: dir * 28 }, { opacity: 1, x: 0, duration: 0.5 * D, ease: 'power3.out' });
+      .fromTo(panel, { x: dir * 28 }, { opacity: 1, x: 0, duration: 0.5 * D, ease: 'power3.out', clearProps: 'transform' });   // no transform left on the sheet: #close stays fixed
     return;
   }
   if (busy || S.open === null || !sides.next) return; busy = true;
