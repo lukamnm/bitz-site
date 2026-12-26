@@ -279,22 +279,34 @@ const archiveRules = BASE === '/' ? [
   '',
 ] : [];
 // unknown addresses (T-0441): WordPress's last rule (RewriteRule . index.php) answered every miss with the old Colega 404. Before the WordPress block,
-// anything that is not a real file or folder and not a WordPress leftover answers 404 itself, so the ErrorDocument lines below serve our static pages.
-// WordPress keeps: /derci-labs/ (+ privacy, terms), /privacy-policy/, /cookie-policy/, its admin, login, json, content, includes, cron, xmlrpc, feeds, ms-files and any .php, also under /ge/.
+// anything that is not a real file or folder answers 404 itself, so the ErrorDocument lines below serve our static pages.
+// Since T-0448 nothing is left to WordPress: only .well-known stays outside this rule.
 const notFoundRules = BASE === '/' ? [
   '# unknown addresses: static 404 pages, not the WordPress theme (T-0441)',
   '<IfModule mod_rewrite.c>',
   'RewriteEngine On',
   'RewriteCond %{REQUEST_FILENAME} !-f',
   'RewriteCond %{REQUEST_FILENAME} !-d',
-  'RewriteCond %{REQUEST_URI} !^/(ge/)?(derci-labs|privacy-policy|cookie-policy|wp-admin|wp-login\\.php|wp-json|wp-content|wp-includes|wp-cron\\.php|xmlrpc\\.php|feed|comments|files)(/|$)',
   'RewriteCond %{REQUEST_URI} !^/(ge/)?\\.well-known/',
-  'RewriteCond %{REQUEST_URI} !\\.php$',
   'RewriteRule ^ - [R=404,L]',
   '</IfModule>',
   '',
 ] : [];
-fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, ...archiveRules, ...notFoundRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
+// WordPress retired (T-0448). Goes live only AFTER T-0445 (static legal pages) and T-0446 (contact mail), or /privacy-policy/ and the contact form break.
+// Old admin, login, json and xmlrpc addresses answer 410; /feed/ and /comments/ go to /stories/; zip files and error_log in the web root are not served.
+// wp-content/uploads stays as plain files (nine images still use it).
+const wpGoneRules = BASE === '/' ? [
+  '# WordPress retired (T-0448)',
+  'RedirectMatch 410 ^/(ge/)?(wp-admin|wp-json)(/|$)',
+  'RedirectMatch 410 ^/(ge/)?(wp-login|xmlrpc|wp-cron)\\.php$',
+  'RedirectMatch 301 ^/(ge/)?(feed|comments)(/.*)?$ https://bitz.ge/stories/',
+  '<IfModule mod_rewrite.c>',
+  'RewriteEngine On',
+  'RewriteRule ^([^/]+\\.zip|error_log|wp-config\\.php|wp-config-sample\\.php)$ - [R=404,L]',
+  '</IfModule>',
+  '',
+] : [];
+fs.writeFileSync(path.join(OUT, '.htaccess'), (rootRules ? [...goRules, ...goneRules, ...archiveRules, ...wpGoneRules, ...notFoundRules, rootRules, '', ...ours] : ['RewriteEngine On', ...ours]).join('\n') + '\n');
 // sitemap with language pairs and images
 const urlEntry = pg => {
   const alts = ['en', 'ka'].filter(k => pg.alt[k] != null).map(k => `    <xhtml:link rel="alternate" hreflang="${k}" href="${esc(abs(pg.alt[k]))}"/>`);
