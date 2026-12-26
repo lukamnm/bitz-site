@@ -18,7 +18,7 @@
     "seo": {
       "title": "CGI Rendering for Packaging vs. Photography | Bitz",
       "description": "CGI rendering for packaging vs. photography: how we built the Palipop cola can in 3D, and when a render beats a photo shoot for a product launch.",
-      "image": "https://bitz.ge/wp-content/uploads/2023/10/cgi-vs-photography-hero.jpg"
+      "image": "/assets/img/wp-cgi-vs-photography-hero.jpg"
     },
     "url": "blog/2026/09/06/cgi-product-renders-vs-photography-packaging/"
   },
@@ -35,7 +35,7 @@
     "seo": {
       "title": "შეფუთვის CGI რენდერი თუ პროდუქტის ფოტოგადაღება | Bitz",
       "description": "შეფუთვის CGI რენდერი თუ ფოტოგადაღება? ნახეთ, როგორ შეიქმნა Palipop-ის კოლას ქილა 3D-ში და როდის ჯობია რენდერი ფოტოსესიას ახალი პროდუქტის გამოშვებისას.",
-      "image": "https://bitz.ge/wp-content/uploads/2023/10/cgi-vs-photography-hero.jpg"
+      "image": "/assets/img/wp-cgi-vs-photography-hero.jpg"
     },
     "url": "ge/2026/09/06/cgi-tu-potogadageba-ratom-gadadis-shefutva-3d-ze/"
   }
