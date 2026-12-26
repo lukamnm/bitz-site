@@ -33,7 +33,7 @@ const kaOf = { project: p => p.url.ge, post: s => s.url.ge };
 // ---------------------------------------------------------------- shared bits
 const people = (() => {
   const links = (overlays.profile?.links || []).concat(overlays.contact?.links || []).map(l => l.href?.en).filter(h => /^https?:/.test(h || ''));
-  return { '@type': 'Person', '@id': `${ORIGIN}/#luka`, name: 'Luka Gabidzashvili', alternateName: 'Bitz', jobTitle: 'Full-stack designer', description: 'Full-stack designer with 10+ years of experience in branding, 3D, animation, UI/UX and websites. Runs Bitz, a one-person design studio.', url: abs(''),
+  return { '@type': 'Person', '@id': `${ORIGIN}/#luka`, name: 'Luka Gabidzashvili', worksFor: { '@id': `${ORIGIN}/#org` }, jobTitle: 'Full-stack designer', description: 'Full-stack designer with 10+ years of experience in branding, 3D, animation, UI/UX and websites. Runs Bitz, a one-person design studio.', url: abs(''),
     address: { '@type': 'PostalAddress', addressCountry: 'GE' }, sameAs: [...new Set(links)] };
 })();
 // the Person block in the page's language: /ge/ pages get the Georgian job title and description (T-0273)
@@ -42,8 +42,12 @@ const cover = p => (p.home?.img || p.cover || 'assets/img/logo.svg');
 // gallery items are image paths (strings) or video objects { video, poster, sound }; for image lists a video stands in by its poster, never as the object itself
 const galleryImg = g => (typeof g === 'string' ? g : g && typeof g === 'object' ? (g.poster || g.image || null) : null);
 const projectImages = p => [p.cover, ...(p.gallery || []).map(galleryImg)].filter(Boolean);
-const org = { '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'Bitz', alternateName: 'bitz', url: abs(''), logo: abs('assets/img/logo.svg'),
-  founder: { '@id': people['@id'] }, sameAs: people.sameAs };
+// the Organization block in the page's language (T-0318): description in step with the Person's, same three profiles
+const org = L => ({ '@type': 'Organization', '@id': `${ORIGIN}/#org`, name: 'Bitz', alternateName: 'bitz', url: abs(''), logo: abs('assets/img/logo.svg'),
+  description: L === 'ka' ? 'Bitz ლუკა გაბიძაშვილის ერთკაციანი დიზაინ სტუდიაა: ბრენდინგი, 3D, ანიმაცია, UI/UX და საიტები.' : 'Bitz is a one-person design studio run by Luka Gabidzashvili: branding, 3D, animation, UI/UX and websites.',
+  founder: { '@id': people['@id'] }, sameAs: people.sameAs });
+// 1200x630 share variant of a project cover, when assets/og/<name>.jpg exists (made with tools/image.js cover); else the cover itself
+const ogVariant = img => { const n = path.basename(String(img || '').split(/[?#]/)[0]).replace(/\.[a-z0-9]+$/i, ''); const r = `assets/og/${n}.jpg`; return n && fs.existsSync(path.join(OUT, r)) ? r : img; };
 
 // share image of a site page (home, blog, about, contact): the page's own "og" for the language, else the English one, else the file-wide default, else null (the caller keeps today's cover)
 const ogOf = (key, L) => {
@@ -90,7 +94,7 @@ function head(pg) {
     alt.en != null ? `<link rel="alternate" hreflang="en" href="${esc(abs(alt.en))}">` : '',
     alt.ka != null ? `<link rel="alternate" hreflang="ka" href="${esc(abs(alt.ka))}">` : '',
     alt.en != null ? `<link rel="alternate" hreflang="x-default" href="${esc(abs(alt.en))}">` : '',
-    `<meta property="og:type" content="${pg.type}">`, `<meta property="og:site_name" content="bitz">`,
+    `<meta property="og:type" content="${pg.type}">`, `<meta property="og:site_name" content="Bitz">`,
     `<meta property="og:title" content="${esc(pg.title)}">`, `<meta property="og:description" content="${esc(pg.description)}">`,
     `<meta property="og:url" content="${esc(can)}">`, `<meta property="og:image" content="${esc(abs(pg.image))}">`,
     `<meta property="og:image:alt" content="${esc(pg.title)}">`,
@@ -125,7 +129,7 @@ for (const L of ['en', 'ka']) {
   // home
   pages.push({ path: pre(L), lang: L, alt: { en: '', ka: 'ge/' }, type: 'website', title: sp.title, description: sp.description, image: ogOf('home', L) || cover(featured[0] || projects[0]),
     images: [ogOf('home', L), ...featured.map(cover)].filter(Boolean),
-    ld: [person(L), org, { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'Bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
+    ld: [person(L), org(L), { '@type': 'WebSite', '@id': `${ORIGIN}/#site`, url: abs(pre(L)), name: 'Bitz', inLanguage: L, publisher: { '@id': people['@id'] } }],
     doc: `<h1>${esc(short(sp.title))}</h1><p>${esc(pick(overlays.profile?.lead, L))}</p>`
       + `<section><h2>${w.work}</h2><ul>${featured.map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)} - ${esc(P(p, L).blurb)}</li>`).join('')}</ul></section>`
       + `<section><h2>${w.all}</h2><ul>${projects.filter(p => !p.featured).map(p => `<li>${a(p.url[L === 'ka' ? 'ge' : 'en'] || p.url.en, P(p, L).title)}</li>`).join('')}</ul></section>`
@@ -161,7 +165,7 @@ for (const L of ['en', 'ka']) {
     const t = P(p, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.blurb;
     const client = (L === 'ka' && p.i18n?.ge?.client) || p.client;   // the Georgian name of the client when ka.client is set (T-0248)
     const meta = [client && `<li>${w.client}: ${esc(client)}</li>`, p.year && `<li>${w.year}: ${esc(p.year)}</li>`, p.cats?.length && `<li>${esc(p.cats.map(c => catL(c, L)).join(', '))}</li>`].filter(Boolean).join('');
-    pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: cover(p), images: projectImages(p),
+    pages.push({ path: u, lang: L, alt: { en: p.url.en, ka: p.url.ge }, type: 'article', title, description: desc, image: ogVariant(cover(p)), images: projectImages(p),
       ld: [person(L), { '@type': 'CreativeWork', '@id': abs(u) + '#work', url: abs(u), name: t.title, headline: t.title, description: desc, inLanguage: L,
         image: projectImages(p).slice(0, 12).map(abs), dateCreated: p.year || undefined, datePublished: p.year || undefined, keywords: (p.cats || []).map(c => catL(c, L)).join(', ') || undefined,
         creator: { '@id': people['@id'] }, ...(p.client ? { sourceOrganization: { '@type': 'Organization', name: p.client } } : {}), ...(p.link ? { sameAs: p.link } : {}) },
@@ -175,7 +179,7 @@ for (const L of ['en', 'ka']) {
     const t = Sx(s, L), title = t.seo.title || `${t.title} | bitz`, desc = t.seo.description || t.excerpt;
     pages.push({ path: u, lang: L, alt: { en: s.url.en, ka: s.url.ge }, type: 'article', title, description: desc, image: (t.seo.image && !/^https?:/.test(t.seo.image) ? t.seo.image : null) || s.cover || cover(projects[0]), published: s.date, images: [s.cover].filter(Boolean),
       ld: [person(L), { '@type': 'BlogPosting', '@id': abs(u) + '#post', url: abs(u), mainEntityOfPage: abs(u), headline: title.replace(/ \| (Bitz|bitz)$/, ''), description: desc, inLanguage: L,
-        image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, dateModified: s.modified || s.date, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).map(c => catL(c, L)).join(', ') || undefined },
+        image: s.cover ? [abs(s.cover)] : undefined, datePublished: s.date, dateModified: s.modified || undefined, author: { '@id': people['@id'] }, publisher: { '@id': people['@id'] }, keywords: (s.categories || []).map(c => catL(c, L)).join(', ') || undefined },
         { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: w.blog, item: abs(pre(L) + 'stories/') }, { '@type': 'ListItem', position: 2, name: t.title, item: abs(u) }] }],
       doc: `<article><h1>${esc(t.title)}</h1><time datetime="${esc(s.date)}">${esc(dateL(s.date, L))}</time><p>${esc(t.excerpt)}</p>${paras(t.sections)}</article><p>${a(pre(L) + 'stories/', w.blog)}</p>` });
   }
