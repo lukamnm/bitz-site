@@ -1,7 +1,7 @@
 {
   "en": {
     "title": "TENMAR",
-    "featured": false,
+    "featured": true,
     "order": 10,
     "year": "2025",
     "client": "TENMAR",
