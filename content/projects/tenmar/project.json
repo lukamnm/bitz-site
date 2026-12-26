@@ -1,0 +1,205 @@
+{
+  "en": {
+    "title": "TENMAR",
+    "featured": false,
+    "order": 10,
+    "year": "2025",
+    "client": "TENMAR",
+    "cats": [
+      "3D Design",
+      "Graphic Design",
+      "Branding"
+    ],
+    "link": "https://www.behance.net/gallery/226230151/TENMAR",
+    "blurb": "Branding, graphic design and 3D animation for TENMAR.",
+    "about": "I made this project while I was Chief Design Officer at Moncero, together with the Moncero team. The full case study is on [Behance](https://www.behance.net/gallery/226230151/TENMAR).",
+    "credits": [
+      {
+        "role": "Head of Design",
+        "name": "Lika Akhvlediani",
+        "link": ""
+      },
+      {
+        "role": "Senior Graphic Designer",
+        "name": "Davit Bikashvili",
+        "link": ""
+      },
+      {
+        "role": "Graphic Designer",
+        "name": "Mariam Ninoshvili",
+        "link": ""
+      },
+      {
+        "role": "3D Artist",
+        "name": "Gio Berianidze",
+        "link": ""
+      }
+    ],
+    "cover": "/assets/img/tenmar-cover.webp",
+    "coverVideo": {
+      "video": "/assets/video/projects/tenmar-cover.mp4",
+      "webm": "",
+      "sound": false
+    },
+    "gallery": [
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-01-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-02-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-03-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-04-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-05-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-06-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-07-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-08-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-09-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-10-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-11-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-12-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-13-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-14-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-15-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-16-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-17-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-18-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-19-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-20-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-21-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-22-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-23-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-24-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-25-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-26-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-27-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-28-module.webp"
+      },
+      {
+        "type": "image",
+        "image": "/assets/img/tenmar-29-module.webp"
+      }
+    ],
+    "home": {
+      "img": "/assets/home/tenmar-home.webp",
+      "video": "/assets/video/projects/tenmar-home.mp4",
+      "webm": ""
+    },
+    "seo": {
+      "title": "TENMAR - Branding, Graphic Design & 3D | Bitz Portfolio",
+      "description": "Branding, graphic design and 3D animation for TENMAR, made by Luka Gabidzashvili as Chief Design Officer at Moncero, with the Moncero team.",
+      "image": "https://bitz.ge/assets/img/tenmar-cover.webp"
+    }
+  },
+  "ka": {
+    "title": "TENMAR",
+    "client": "ტენმარ კაპიტალი",
+    "blurb": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია.",
+    "about": "ეს პროექტი Moncero-ში დიზაინის დირექტორად მუშაობისას შევქმენი, Moncero-ის გუნდთან ერთად. სრული ქეისი იხილეთ [Behance-ზე](https://www.behance.net/gallery/226230151/TENMAR).",
+    "credits": [
+      {
+        "role": "დიზაინის ხელმძღვანელი",
+        "name": "Lika Akhvlediani",
+        "link": ""
+      },
+      {
+        "role": "Senior გრაფიკული დიზაინერი",
+        "name": "Davit Bikashvili",
+        "link": ""
+      },
+      {
+        "role": "გრაფიკული დიზაინერი",
+        "name": "Mariam Ninoshvili",
+        "link": ""
+      },
+      {
+        "role": "3D არტისტი",
+        "name": "Gio Berianidze",
+        "link": ""
+      }
+    ],
+    "seo": {
+      "title": "TENMAR - ბრენდინგი, გრაფიკული დიზაინი და 3D | Bitz პორტფოლიო",
+      "description": "TENMAR-ისთვის შექმნილი ბრენდინგი, გრაფიკული დიზაინი და 3D ანიმაცია. ავტორი: ლუკა გაბიძაშვილი, Moncero-ის დიზაინის დირექტორი, კომპანიის გუნდთან ერთად."
+    }
+  }
+}
