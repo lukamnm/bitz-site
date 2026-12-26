@@ -962,6 +962,8 @@ function liftCard(el, r) {
 // ---------------------------------------------------------------- panel
 const panel = $('#panel'), ghost = $('#ghost'), dimEl = $('#dim'), hero = $('#pHero'), fades = panel.querySelectorAll('.fade');
 const pr = $('#pScroll'), prc = $('#pContent'), spin = $('#ring'), slivers = [$('#prevP'), $('#nextP')];
+// T-0393: a very wide spec card (3840x1280 with 5 px text on a phone) gets the class "wide"; the phone CSS lets it scroll sideways at a readable size
+prc.addEventListener('load', e => { const i = e.target; if (i.tagName === 'IMG' && i.naturalWidth / i.naturalHeight > 2.5) i.closest('figure')?.classList.add('wide'); }, true);
 const ringArc = spin.querySelector('.arc'), ringGho = spin.querySelector('.gho'), RING_C = 100.53;
 // the gallery column loops (reference): a second copy, one viewport tall, follows the content, so Lenis' infinite range is exactly one period
 // a gallery video marked "sound" in the admin starts silent (browsers allow no other autoplay) and carries this button; one video
